@@ -125,6 +125,20 @@
   .cta:hover{background:#F57A6B}
   .cta.secundario{background:transparent;border:2.5px solid var(--crema);box-shadow:none;font-size:16px;padding:12px 24px}
   .cta.secundario:hover{background:rgba(255,255,255,.08)}
+  .yt{display:inline-flex;align-items:center;justify-content:center;gap:10px}
+  @media (max-width:560px){.yt-banda .cta{width:100%;font-size:16px;padding:13px 18px}}
+  .yt-ico{width:28px;height:20px;flex:none}
+  .hero .yt{margin-top:24px}
+  .yt-banda{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;background:#fff;border:2.5px dashed var(--mostaza);border-radius:24px;padding:20px 26px;margin-top:24px}
+  .yt-banda h3{font-size:19px}
+  .yt-banda p{margin:4px 0 0;color:var(--tinta-suave);font-size:15.5px}
+  .yt-fija{position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--petroleo);box-shadow:0 -6px 20px rgba(27,43,52,.15);transform:translateY(110%);transition:transform .25s}
+  .yt-fija.on{transform:none}
+  .yt-fija .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-top:10px;padding-bottom:10px}
+  .yt-fija p{margin:0;color:#fff;font:600 15px var(--titulos)}
+  .yt-fija .cta{font-size:15px;padding:10px 20px;box-shadow:0 3px 0 var(--coral-sombra);white-space:nowrap}
+  #appContent{padding-bottom:80px}
+  @media (max-width:560px){.yt-fija p{display:none}.yt-fija .wrap{justify-content:center}.yt-fija .cta{width:100%}}
   footer{padding:0 0 46px;text-align:center;color:var(--tinta-suave);font-size:15px}
 
   @media (max-width:760px){
@@ -191,6 +205,7 @@
           <svg viewBox="0 0 300 14" preserveAspectRatio="none" aria-hidden="true"><path d="M3 9 C 30 2, 55 13, 85 7 S 140 3, 170 8 S 235 12, 297 5" fill="none" stroke="#F26B5B" stroke-width="4" stroke-linecap="round"/></svg>
         </span></h1>
         <p class="lead">Listos para copiar, pegar y rellenar. Para profesoras y profesores de cualquier materia, aunque nunca hayas usado la IA.</p>
+        <a class="cta yt" href="https://www.youtube.com/@i.a.para.profesores?sub_confirmation=1" target="_blank" rel="noopener"><svg class="yt-ico" viewBox="0 0 28 20" aria-hidden="true"><rect width="28" height="20" rx="6" fill="#fff"/><path d="M11 5.5 L19 10 L11 14.5Z" fill="#F26B5B"/></svg> Suscríbete en YouTube</a>
       </div>
       <div class="robi" aria-hidden="true">
         <svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
@@ -264,11 +279,12 @@ Para cada parte indica qué hago yo, qué hacen ellos y cuántos minutos dura.</
       <p>Elige uno solo y úsalo esta semana. Y si quieres aprender el paso a paso, cada semana subo un video nuevo a YouTube donde te enseño, sin tecnicismos, a usar la IA para preparar tus clases.</p>
     </div>
     <div class="cierre-botones">
-      <a class="cta" href="https://www.youtube.com/@i.a.para.profesores" target="_blank" rel="noopener">Ver el canal en YouTube</a>
+      <a class="cta yt" href="https://www.youtube.com/@i.a.para.profesores?sub_confirmation=1" target="_blank" rel="noopener"><svg class="yt-ico" viewBox="0 0 28 20" aria-hidden="true"><rect width="28" height="20" rx="6" fill="#fff"/><path d="M11 5.5 L19 10 L11 14.5Z" fill="#F26B5B"/></svg> Suscribirme en YouTube</a>
       <a class="cta secundario" href="https://www.instagram.com/i.a.para.profesores/" target="_blank" rel="noopener">Seguir @i.a.para.profesores</a>
     </div>
   </section>
 </main>
+<div class="yt-fija" id="ytFija"><div class="wrap"><p>Cada semana, un video nuevo paso a paso para usar la IA en tus clases.</p><a class="cta yt" href="https://www.youtube.com/@i.a.para.profesores?sub_confirmation=1" target="_blank" rel="noopener"><svg class="yt-ico" viewBox="0 0 28 20" aria-hidden="true"><rect width="28" height="20" rx="6" fill="#fff"/><path d="M11 5.5 L19 10 L11 14.5Z" fill="#F26B5B"/></svg> Suscríbete en YouTube</a></div></div>
 
 <footer>
   <div class="wrap">IA en mi aula · La IA ayuda, el profe decide. · <a href="/politica-tratamiento-datos.html">Política de Tratamiento de Datos Personales</a></div>
@@ -312,7 +328,21 @@ y la política de datos no deben cambiarse sin que la autora lo pida. -->
       sec.appendChild(el);
     });
     bloques.appendChild(sec);
+    if(i===1 || i===3){
+      var banda = document.createElement('aside'); banda.className = 'yt-banda';
+      banda.innerHTML = '<div><h3>¿Prefieres verlo en video?</h3><p>En YouTube te enseño, paso a paso y sin tecnicismos, a usar estos prompts en tu clase.</p></div>'+
+        '<a class="cta yt" href="https://www.youtube.com/@i.a.para.profesores?sub_confirmation=1" target="_blank" rel="noopener"><svg class="yt-ico" viewBox="0 0 28 20" aria-hidden="true"><rect width="28" height="20" rx="6" fill="#fff"/><path d="M11 5.5 L19 10 L11 14.5Z" fill="#F26B5B"/></svg> Suscríbete en YouTube</a>';
+      bloques.appendChild(banda);
+    }
   });
+  var fija = document.getElementById('ytFija'), cierre = document.querySelector('.cierre'), heroBtn = document.querySelector('.hero .yt');
+  function verFija(){
+    if(!fija) return;
+    var pasoHero = heroBtn ? heroBtn.getBoundingClientRect().bottom < 0 : window.scrollY > 500;
+    var vecierre = cierre ? cierre.getBoundingClientRect().top < window.innerHeight : false;
+    fija.classList.toggle('on', pasoHero && !vecierre);
+  }
+  window.addEventListener('scroll', verFija, {passive:true}); window.addEventListener('resize', verFija); verFija();
   function copiar(texto, cb){
     if(navigator.clipboard && window.isSecureContext){
       navigator.clipboard.writeText(texto).then(function(){cb(true);},function(){viejo();});
