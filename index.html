@@ -45,6 +45,7 @@
   .access-submit:disabled{opacity:.65;cursor:wait}
   .access-status{min-height:24px;margin:0;color:var(--tinta-suave);font-size:14px}
   .access-foot{margin:18px 0 0!important;font-size:14px}
+  .access-spam{padding:14px 16px;border:2px solid #F2B544;border-radius:14px;background:#fff;color:var(--tinta)!important}
   .access-trap{position:absolute!important;left:-10000px!important;width:1px!important;height:1px!important;overflow:hidden!important}
   @media(max-width:560px){.access-card{padding:24px 20px}}
 
@@ -160,7 +161,7 @@
 </head>
 <body>
 <div id="accessGate" class="access-gate" role="dialog" aria-modal="true" aria-labelledby="accessTitle">
-  <section class="access-card">
+  <section class="access-card" id="accessCard">
     <span class="pill">Kit de domingo · Gratis</span>
     <h1 id="accessTitle">Recibe gratis el Kit de domingo</h1>
     <p>25 prompts para preparar tu semana de clases en 1 hora. Escribe tu nombre y correo para entrar.</p>
@@ -189,6 +190,13 @@
       <button class="access-submit" id="accessSubmit" type="submit">Quiero mi kit de domingo</button>
       <p class="access-status" id="accessStatus" role="status" aria-live="polite"></p>
     </form>
+    <p class="access-foot">IA en mi aula · La IA ayuda, el profe decide.</p>
+  </section>
+  <section class="access-card" id="accessThanks" hidden>
+    <span class="pill">Kit de domingo · Gratis</span>
+    <h1>¡Listo! Ya te enviamos el kit de domingo a tu correo</h1>
+    <p>Lo enviamos a <b id="thanksEmail"></b>. Ábrelo y pulsa el botón para entrar al kit.</p>
+    <p class="access-spam"><b>¿No lo ves?</b> Búscalo en spam y márcalo como <b>«No es spam»</b>. Hazlo para que te lleguen los próximos: te estaremos enviando más recursos de inteligencia artificial para tus clases.</p>
     <p class="access-foot">IA en mi aula · La IA ayuda, el profe decide.</p>
   </section>
 </div>
@@ -383,7 +391,18 @@ y la política de datos no deben cambiarse sin que la autora lo pida. -->
   function hasAccess(){
     try{return localStorage.getItem(storageKey)==='1';}catch(e){return false;}
   }
-  if(hasAccess()) showLibrary();
+  function showThanks(){
+    document.getElementById('thanksEmail').textContent=document.getElementById('accessEmail').value.trim();
+    document.getElementById('accessCard').hidden=true;
+    document.getElementById('accessThanks').hidden=false;
+    gate.scrollTop=0;
+  }
+  var viaEmail=false;
+  try{
+    viaEmail=new URLSearchParams(window.location.search).get('acceso')==='kit-domingo';
+    if(viaEmail) window.history.replaceState(null,'',window.location.pathname);
+  }catch(e){}
+  if(viaEmail || hasAccess()) showLibrary();
   else{
     gate.hidden=false;
     app.hidden=true;
@@ -427,8 +446,8 @@ y la política de datos no deben cambiarse sin que la autora lo pida. -->
     if(timer) clearTimeout(timer);
     submit.disabled=false;
     if(data.ok===true){
-      status.textContent='Acceso registrado.';
-      showLibrary();
+      status.textContent='';
+      showThanks();
     }else{
       status.textContent=data.message || 'No se pudo registrar. Revisa los datos e inténtalo de nuevo.';
     }
