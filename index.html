@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Biblioteca de Recursos IA para profes · IA en mi aula</title>
-<meta name="description" content="Recursos prácticos para aplicar inteligencia artificial en el aula, preparar mejores clases y ahorrar tiempo. Por IA en mi aula.">
+<title>Kit de domingo · 25 prompts para preparar tu semana de clases · IA en mi aula</title>
+<meta name="description" content="Kit de domingo: 25 prompts gratis para preparar tu semana de clases en 1 hora. Para profesoras y profesores de cualquier materia. Por IA en mi aula.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Poppins:wght@600;800&display=swap" rel="stylesheet">
@@ -48,7 +48,6 @@
   .access-trap{position:absolute!important;left:-10000px!important;width:1px!important;height:1px!important;overflow:hidden!important}
   @media(max-width:560px){.access-card{padding:24px 20px}}
 
-
   /* Cabecera */
   header{padding:44px 0 8px}
   .top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
@@ -56,73 +55,91 @@
   .marca{font-family:var(--titulos);font-weight:600;font-size:15px;text-align:right;line-height:1.35}
   .marca small{display:block;font-family:var(--texto);font-weight:400;color:var(--tinta-suave);font-size:14px}
   .hero{display:grid;grid-template-columns:1.5fr 1fr;gap:20px;align-items:center;margin-top:22px}
-  h1{font-family:var(--titulos);font-weight:800;color:var(--petroleo);font-size:clamp(32px,5.4vw,52px);line-height:1.1;margin:0 0 14px;letter-spacing:-.5px}
+  .kicker{font-family:var(--titulos);font-weight:600;color:var(--coral);font-size:20px;margin:0 0 6px}
+  h1{font-family:var(--titulos);font-weight:800;color:var(--petroleo);font-size:clamp(32px,5.4vw,50px);line-height:1.1;margin:0 0 14px;letter-spacing:-.5px}
   h1 .subr{position:relative;white-space:nowrap}
   h1 .subr svg{position:absolute;left:0;bottom:-10px;width:100%;height:14px}
-  .lead{color:var(--tinta-suave);font-size:19px;margin:22px 0 0;max-width:520px}
+  .lead{color:var(--tinta-suave);font-size:19px;margin:22px 0 0;max-width:540px}
   .robi{justify-self:center;width:min(300px,70%)}
   .robi svg{width:100%;height:auto;display:block}
 
-  /* Buscador */
-  .buscar{margin:34px 0 14px;position:relative}
-  .buscar label{position:absolute;left:-9999px}
-  .buscar svg{position:absolute;left:22px;top:50%;transform:translateY(-50%);width:24px;height:24px;pointer-events:none}
-  .buscar input{width:100%;font:600 18px var(--texto);color:var(--tinta);background:#fff;border:2.5px solid var(--linea);border-radius:999px;padding:18px 56px 18px 58px;box-shadow:0 8px 24px rgba(31,111,139,.08);outline:none;transition:border-color .15s,box-shadow .15s}
-  .buscar input::placeholder{color:#8B979D;font-weight:400}
-  .buscar input:focus{border-color:var(--petroleo);box-shadow:0 8px 24px rgba(31,111,139,.18)}
-  .limpiar{position:absolute;right:14px;top:50%;transform:translateY(-50%);border:0;background:var(--crema);color:var(--petroleo);width:34px;height:34px;border-radius:50%;font-size:20px;line-height:1;cursor:pointer;display:none}
-  .limpiar.on{display:block}
-  .limpiar:focus-visible,.chip:focus-visible,.btn:focus-visible,.cta:focus-visible,summary:focus-visible{outline:3px solid var(--mostaza);outline-offset:2px}
+  /* Bloques de contenido */
+  .bloque{background:#fff;border-radius:28px;padding:30px 32px;box-shadow:0 10px 30px rgba(27,43,52,.07);margin:28px 0}
+  .bloque>p{margin:10px 0 0}
+  .label{font-family:var(--titulos);font-weight:600;letter-spacing:2.5px;font-size:13px;color:var(--petroleo);text-transform:uppercase;margin:0}
+  h2{font-family:var(--titulos);font-weight:800;color:var(--petroleo);font-size:clamp(26px,4vw,34px);line-height:1.15;margin:6px 0 6px;letter-spacing:-.3px}
+  h3{font-family:var(--titulos);font-weight:600;color:var(--petroleo);font-size:19px;line-height:1.25;margin:0}
+  .hl{background:linear-gradient(transparent 60%, var(--mostaza) 60%, var(--mostaza) 92%, transparent 92%);padding:0 2px}
+  .ph{background:var(--mostaza);border-radius:5px;padding:0 4px;font-weight:700;color:var(--tinta)}
+  .fill{background:#FBD3CC;border-radius:5px;padding:0 4px;font-weight:700;color:var(--tinta)}
+  .pasos{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:12px}
+  .mini{background:var(--crema);border-radius:20px;padding:18px 20px}
+  .mini p{margin:8px 0 0;font-size:16px;color:var(--tinta-suave)}
+  .bola{display:inline-flex;width:32px;height:32px;border-radius:50%;background:var(--mostaza);font:800 16px var(--titulos);align-items:center;justify-content:center;margin-bottom:8px}
+  .nota{margin-top:16px!important;color:var(--petroleo);font-size:16px}
 
-  .chips{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 6px}
-  .chip{font:700 15px var(--texto);border:2px solid var(--petroleo);background:transparent;color:var(--petroleo);padding:7px 16px;border-radius:999px;cursor:pointer;transition:background .15s,color .15s}
-  .chip:hover{background:#fff}
-  .chip[aria-pressed="true"]{background:var(--petroleo);color:#fff}
-  .conteo{color:var(--tinta-suave);font-size:15px;margin:14px 0 18px;min-height:24px}
+  .prompt{margin-top:12px;border:2.5px solid var(--petroleo);border-radius:16px;overflow:hidden}
+  .barra{background:var(--petroleo);padding:8px 14px;display:flex;align-items:center;gap:7px}
+  .barra i{width:10px;height:10px;border-radius:50%;display:block;background:var(--crema)}
+  .barra i:first-child{background:var(--coral)}.barra i:nth-child(2){background:var(--mostaza)}
+  .barra span{margin-left:auto;font:600 12px var(--titulos);color:var(--crema);letter-spacing:1.5px;text-transform:uppercase;text-align:right}
+  .txt{padding:16px 18px;white-space:pre-wrap;font-size:16.5px;line-height:1.6;background:#FFFDF8}
 
-  /* Tarjetas */
-  .grid{display:grid;gap:20px;padding-bottom:28px}
-  .card{background:#fff;border-radius:28px;padding:26px 28px 24px;box-shadow:0 10px 30px rgba(27,43,52,.07);border:2px solid transparent}
-  .acciones .btn.compartir{background:var(--petroleo);box-shadow:0 4px 0 #15566C;color:#fff}
-  .acciones .btn.compartir:hover{background:#287F9D}
-  .card .portada{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:20px;margin:0 0 20px;background:var(--crema)}
-  .video-recurso{position:relative;width:100%;aspect-ratio:16/9;margin:18px 0;border-radius:20px;overflow:hidden;background:#1B2B34}
-  .video-recurso iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-  .card h2{font-family:var(--titulos);font-weight:600;color:var(--petroleo);font-size:23px;line-height:1.25;margin:0 0 6px}
-  .card .desc{margin:0 0 14px;color:var(--tinta-suave)}
-  .tags{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
-  .tag{background:var(--crema);color:var(--petroleo);font-weight:700;font-size:13.5px;padding:3px 12px;border-radius:999px}
-  .tag.cat{background:var(--petroleo);color:#fff}
-  .acciones{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
-  .btn{font:800 16px var(--titulos);cursor:pointer;border-radius:999px;padding:11px 22px;border:2.5px solid var(--petroleo);background:transparent;color:var(--petroleo)}
-  .btn:hover{background:var(--crema)}
-  .btn.copiar{background:var(--coral);border-color:var(--coral);color:#fff;box-shadow:0 4px 0 var(--coral-sombra)}
-  .btn.copiar:hover{background:#F57A6B}
-  .btn.copiar:active{transform:translateY(3px);box-shadow:0 1px 0 var(--coral-sombra)}
-  .btn.copiar.ok{background:var(--petroleo);border-color:var(--petroleo);box-shadow:0 4px 0 #14516A}
-  .cuerpo{margin-top:18px;background:var(--crema);border-radius:20px;padding:20px 22px;white-space:pre-wrap;font-size:17px;border-left:6px solid var(--mostaza)}
-  .cuerpo[hidden]{display:none}
-  mark{background:rgba(242,181,68,.45);color:inherit;border-radius:4px;padding:0 2px}
+  /* Índice */
+  .indice{display:grid;gap:10px;margin-top:16px}
+  .indice a{display:flex;align-items:center;gap:16px;background:var(--crema);border-radius:18px;padding:14px 20px;text-decoration:none;color:var(--tinta);border:2px solid transparent;transition:border-color .15s}
+  .indice a:hover{border-color:var(--mostaza)}
+  .indice .min{flex:none;width:58px;text-align:center;font:800 24px/1 var(--titulos);color:var(--petroleo)}
+  .indice .min small{display:block;font-size:11px;letter-spacing:1px;margin-top:3px}
+  .indice .sep{width:3px;align-self:stretch;background:var(--mostaza);border-radius:3px}
+  .indice h3{font-size:17px}
+  .indice p{margin:2px 0 0;font-size:14px;color:var(--tinta-suave)}
 
-  .vacio{text-align:center;background:#fff;border-radius:28px;padding:38px 24px;box-shadow:0 10px 30px rgba(27,43,52,.07)}
-  .vacio h2{font-family:var(--titulos);color:var(--petroleo);margin:0 0 6px}
-  .vacio p{margin:0 0 16px;color:var(--tinta-suave)}
+  /* Categorías */
+  .cat{margin:40px 0 0;scroll-margin-top:20px}
+  .cathead{display:flex;align-items:center;gap:18px;background:var(--petroleo);border-radius:26px;padding:22px 28px;color:var(--crema)}
+  .cathead .num{font:800 46px/1 var(--titulos);color:var(--mostaza)}
+  .cathead h2{color:var(--crema);margin:0;font-size:clamp(22px,3.4vw,28px)}
+  .cathead p{margin:4px 0 0;color:#E3F0F4;font-size:16px}
+  .cathead .mins{margin-left:auto;flex:none;background:var(--crema);color:var(--petroleo);font:600 14px var(--titulos);padding:8px 16px;border-radius:999px}
+  .card{background:#fff;border-radius:24px;padding:24px 28px;box-shadow:0 10px 30px rgba(27,43,52,.07);margin-top:18px}
+  .card .hd{display:flex;align-items:center;gap:12px}
+  .card .n{flex:none;width:36px;height:36px;border-radius:50%;background:var(--petroleo);color:var(--crema);font:800 16px var(--titulos);display:flex;align-items:center;justify-content:center}
+  .card .uso{margin:6px 0 0 48px;color:var(--tinta-suave);font-size:15.5px}
+  .card .truco{margin:14px 0 0;color:var(--petroleo);font-size:15.5px}
+  .card .truco b{font-family:var(--titulos);font-weight:600}
+  .acciones{display:flex;gap:12px;margin-top:14px}
+  .btn{font:800 16px var(--titulos);cursor:pointer;border-radius:999px;padding:11px 22px;border:2.5px solid var(--coral);background:var(--coral);color:#fff;box-shadow:0 4px 0 var(--coral-sombra)}
+  .btn:hover{background:#F57A6B}
+  .btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--coral-sombra)}
+  .btn.ok{background:var(--petroleo);border-color:var(--petroleo);box-shadow:0 4px 0 #14516A}
+  .btn:focus-visible,.cta:focus-visible,.indice a:focus-visible{outline:3px solid var(--mostaza);outline-offset:2px}
 
   /* Cierre */
-  .cierre{background:var(--petroleo);color:#fff;border-radius:32px;padding:34px 34px;margin:10px 0 40px;display:flex;gap:24px;align-items:center;justify-content:space-between;flex-wrap:wrap}
-  .cierre h2{font-family:var(--titulos);font-weight:800;font-size:26px;line-height:1.2;margin:0 0 6px}
+  .cierre{background:var(--petroleo);color:#fff;border-radius:32px;padding:34px 34px;margin:44px 0 40px;display:flex;gap:24px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+  .cierre h2{color:#fff;font-size:28px;margin:0 0 8px}
   .cierre h2 span{color:var(--mostaza)}
-  .cierre p{margin:0;max-width:520px;color:#E3F0F4}
-  .cta{display:inline-block;background:var(--coral);color:#fff;font:800 18px var(--titulos);text-decoration:none;padding:15px 30px;border-radius:999px;box-shadow:0 5px 0 var(--coral-sombra)}
+  .cierre p{margin:0;max-width:540px;color:#E3F0F4}
+  .cierre-botones{display:flex;flex-direction:column;gap:14px}
+  .cta{display:inline-block;text-align:center;background:var(--coral);color:#fff;font:800 18px var(--titulos);text-decoration:none;padding:15px 30px;border-radius:999px;box-shadow:0 5px 0 var(--coral-sombra)}
   .cta:hover{background:#F57A6B}
+  .cta.secundario{background:transparent;border:2.5px solid var(--crema);box-shadow:none;font-size:16px;padding:12px 24px}
+  .cta.secundario:hover{background:rgba(255,255,255,.08)}
   footer{padding:0 0 46px;text-align:center;color:var(--tinta-suave);font-size:15px}
 
   @media (max-width:760px){
     .hero{grid-template-columns:1fr}
     .robi{order:-1;width:170px;justify-self:start}
     .marca{text-align:left}
-    .card{padding:22px 20px}
+    .pasos{grid-template-columns:1fr}
+    .bloque{padding:24px 20px}
+    .card{padding:20px 18px}
+    .card .uso{margin-left:0}
+    .cathead{flex-wrap:wrap;padding:20px}
+    .cathead .mins{margin-left:0}
     .cierre{padding:28px 22px}
+    .cierre-botones{width:100%}
+    .txt{font-size:15.5px;padding:14px}
   }
   @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
@@ -130,9 +147,9 @@
 <body>
 <div id="accessGate" class="access-gate" role="dialog" aria-modal="true" aria-labelledby="accessTitle">
   <section class="access-card">
-    <span class="pill">Biblioteca de Recursos IA para profes</span>
-    <h1 id="accessTitle">Deja tus datos para entrar</h1>
-    <p>Escribe tu nombre y correo para registrar tu acceso a la biblioteca.</p>
+    <span class="pill">Kit de domingo · Gratis</span>
+    <h1 id="accessTitle">Recibe gratis el Kit de domingo</h1>
+    <p>25 prompts para preparar tu semana de clases en 1 hora. Escribe tu nombre y correo para entrar.</p>
     <form id="accessForm" class="access-form" action="https://script.google.com/macros/s/AKfycbwG14bnZrNBKEKQmKyD9rfXTcR16jgW8bVlv5ruv1fV9HpSeElGNkBT8wyL9Pj44H7N/exec" method="post" target="registrationFrame">
       <label class="access-label" for="accessName">Nombre
         <input class="access-input" id="accessName" name="nombre" type="text" maxlength="120" autocomplete="name" required>
@@ -152,7 +169,7 @@
       <label class="access-trap" aria-hidden="true">Sitio web
         <input name="website" type="text" tabindex="-1" autocomplete="off">
       </label>
-      <button class="access-submit" id="accessSubmit" type="submit">Entrar a la biblioteca</button>
+      <button class="access-submit" id="accessSubmit" type="submit">Entrar al Kit de domingo</button>
       <p class="access-status" id="accessStatus" role="status" aria-live="polite"></p>
     </form>
     <p class="access-foot">IA en mi aula · La IA ayuda, el profe decide.</p>
@@ -164,16 +181,16 @@
 <header>
   <div class="wrap">
     <div class="top">
-      <span class="pill">Biblioteca de Recursos IA para profes</span>
+      <span class="pill">Kit de domingo · Gratis</span>
       <div class="marca">IA en mi aula<small>Prepara mejores clases y en menos tiempo</small></div>
     </div>
-
     <div class="hero">
       <div>
-        <h1>Recursos para profes, <span class="subr">listos para pegar
+        <p class="kicker">Kit de domingo</p>
+        <h1>25 prompts para preparar tu semana de clases <span class="subr">en 1 hora
           <svg viewBox="0 0 300 14" preserveAspectRatio="none" aria-hidden="true"><path d="M3 9 C 30 2, 55 13, 85 7 S 140 3, 170 8 S 235 12, 297 5" fill="none" stroke="#F26B5B" stroke-width="4" stroke-linecap="round"/></svg>
         </span></h1>
-        <p class="lead">Busca, copia y pégalo en tu asistente de IA favorito. Sin tecnicismos y contigo siempre al mando: la IA ayuda, el profe decide.</p>
+        <p class="lead">Listos para copiar, pegar y rellenar. Para profesoras y profesores de cualquier materia, aunque nunca hayas usado la IA.</p>
       </div>
       <div class="robi" aria-hidden="true">
         <svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
@@ -196,27 +213,60 @@
         </svg>
       </div>
     </div>
-
-    <div class="buscar" role="search">
-      <label for="q">Buscar recursos</label>
-      <svg viewBox="0 0 24 24" fill="none" stroke="#1F6F8B" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 L21 21"/></svg>
-      <input id="q" type="search" placeholder="Busca por tema, materia o palabra clave…" autocomplete="off">
-      <button class="limpiar" id="limpiar" type="button" aria-label="Borrar búsqueda">×</button>
-    </div>
-    <div class="chips" id="chips" role="group" aria-label="Filtrar por categoría"></div>
-    <div class="conteo" id="conteo" aria-live="polite"></div>
   </div>
 </header>
 
 <main class="wrap">
-  <div class="grid" id="lista"></div>
+  <section class="bloque" aria-labelledby="hola">
+    <p class="label">Antes de empezar</p>
+    <h2 id="hola">Hola, profe</h2>
+    <p>Soy profe de español y, como tú, sé lo que es pasar el domingo preparando clases. Desde que uso la IA como asistente, ese trabajo me lleva <b>mucho menos tiempo</b> y llego al lunes con la cabeza más tranquila.</p>
+    <p>Aquí te dejo los <b>25 prompts que más me sirven</b>. Mis ejemplos salen de mis clases de español, pero los escribí para que funcionen en <b>cualquier materia</b>: matemáticas, historia, ciencias, inglés o lo que tú enseñes.</p>
 
-  <section class="cierre" aria-label="Más recursos">
-    <div>
-      <h2>Vienen más recursos. <span>Y pronto, talleres en vivo.</span></h2>
-      <p>Sigue a IA en mi aula en Instagram y avísame qué recurso te gustaría encontrar aquí.</p>
+    <p class="label" style="margin-top:30px">Cómo usarlo, en 3 pasos</p>
+    <div class="pasos">
+      <div class="mini"><span class="bola">1</span><h3>Copia</h3><p>el prompt que necesitas con el botón «Copiar prompt».</p></div>
+      <div class="mini"><span class="bola">2</span><h3>Rellena</h3><p>lo que está entre <span class="ph">[corchetes]</span> con los datos de tu clase.</p></div>
+      <div class="mini"><span class="bola">3</span><h3>Pégalo</h3><p>en ChatGPT, Gemini o Claude. La versión gratis sirve.</p></div>
     </div>
-    <a class="cta" href="https://www.instagram.com/i.a.para.profesores/" target="_blank" rel="noopener">Seguir @i.a.para.profesores</a>
+
+    <p class="label" style="margin-top:30px">Así lo relleno yo</p>
+    <div class="prompt">
+      <div class="barra"><i></i><i></i><i></i><span>Prompt rellenado · mi clase de español</span></div>
+      <div class="txt">Diseña una clase de <span class="fill">60</span> minutos de <span class="fill">español</span> sobre <span class="fill">el pretérito imperfecto</span> para <span class="fill">adultos de nivel B1</span>.
+Objetivo: al final, mis estudiantes podrán <span class="fill">describir cómo era su vida cuando eran niños</span>.
+
+Divídela en: inicio, explicación, práctica guiada, práctica individual y cierre.
+Para cada parte indica qué hago yo, qué hacen ellos y cuántos minutos dura.</div>
+    </div>
+    <p class="nota"><b>¿No te convence la respuesta?</b> Pídele cambios en el mismo chat: «más corto», «para un grupo de 35», «sin tecnología», «con un ejemplo de fútbol». Es una conversación, no una sola pregunta.</p>
+  </section>
+
+  <section class="bloque" aria-labelledby="plan">
+    <p class="label">El plan</p>
+    <h2 id="plan">Tu domingo en <span class="hl">1 hora</span></h2>
+    <p>Sigue este orden con un café al lado. Cada bloque tiene 5 prompts: no necesitas usarlos todos, elige los que te hagan falta esa semana.</p>
+    <nav class="indice" id="indice" aria-label="Bloques del kit"></nav>
+
+    <p class="label" style="margin-top:30px">Mis 3 reglas de oro</p>
+    <div class="pasos">
+      <div class="mini"><h3>Protege a tu grupo</h3><p>Nunca pegues nombres, notas ni datos personales de tus estudiantes. La IA no los necesita.</p></div>
+      <div class="mini"><h3>Revisa siempre</h3><p>La IA propone y a veces se equivoca. Tú decides qué llega al aula.</p></div>
+      <div class="mini"><h3>Guarda lo que funciona</h3><p>Copia tus prompts ya rellenados en un documento: será tu banco personal.</p></div>
+    </div>
+  </section>
+
+  <div id="bloques"></div>
+
+  <section class="cierre" aria-label="Siguiente paso">
+    <div>
+      <h2>¿Cuál vas a probar <span>primero?</span></h2>
+      <p>Elige uno solo y úsalo esta semana. Y si quieres aprender el paso a paso, cada semana subo un video nuevo a YouTube donde te enseño, sin tecnicismos, a usar la IA para preparar tus clases.</p>
+    </div>
+    <div class="cierre-botones">
+      <a class="cta" href="https://www.youtube.com/@i.a.para.profesores" target="_blank" rel="noopener">Ver el canal en YouTube</a>
+      <a class="cta secundario" href="https://www.instagram.com/i.a.para.profesores/" target="_blank" rel="noopener">Seguir @i.a.para.profesores</a>
+    </div>
   </section>
 </main>
 
@@ -225,199 +275,44 @@
 </footer>
 </div>
 
-<script src="prompts.js"></script>
-<!-- INSTRUCCIONES PERMANENTES PARA IA QUE MANTENGA O AMPLÍE ESTA WEB:
-
-ESTRUCTURA OBLIGATORIA DE CADA NUEVO RECURSO
-Usa como modelo la entrada publicada «Planear una clase en 30 minutos con ayuda de IA».
-Todas las nuevas entradas deben conservar la misma estructura, orden y nivel de detalle:
-
-1. PORTADA: siempre debe existir una portada propia y pertinente para el recurso.
-   Créala y guárdala dentro de assets/; utiliza una ruta relativa en el campo "portada".
-   No publiques una entrada sin portada y no reutilices una portada que no corresponda
-   al contenido. Muestra la portada al principio de la tarjeta, antes del título.
-
-2. TÍTULO: claro, específico y orientado al resultado que obtiene el docente.
-
-3. DESCRIPCIÓN: explica de forma concreta qué permite hacer el recurso, para qué sirve
-   y qué obtiene el profesor al utilizarlo. Debe aparecer debajo del título.
-
-4. VIDEO EXPLICATIVO: antes de finalizar cada nueva entrada, pregunta a la autora si
-   tiene un video explicativo para ese recurso. Si proporciona un enlace o identificador
-   de YouTube, Vimeo u otra plataforma compatible, intégralo visible en la tarjeta,
-   después de la descripción y antes de las etiquetas. Si no tiene video, continúa sin
-   video; no inventes enlaces ni dejes reproductores vacíos. Mantén el reproductor
-   adaptable a móviles.
-
-5. PALABRAS CLAVE PARA BÚSQUEDA: incluye siempre un conjunto amplio y pertinente de
-   palabras clave en el campo "etiquetas". Piensa en las expresiones que un docente
-   escribiría en el buscador para encontrar ese recurso: tema, necesidad, actividad,
-   área, herramienta, tipo de material y sinónimos. Usa términos naturales y específicos,
-   evita etiquetas genéricas o repetidas sin utilidad. Estas etiquetas deben participar
-   en el buscador y mostrarse en la tarjeta.
-
-6. CONTENIDO COMPLETO: incorpora el recurso listo para utilizar, con instrucciones,
-   pasos, ejemplos o material descargable cuando corresponda. Debe poder consultarse
-   con «Ver completo» y copiarse con «Copiar recurso».
-
-7. COMPARTIR: cada recurso debe tener un botón «Compartir» funcional. Asigna un "id"
-   único y estable. El botón debe generar un enlace directo con ?recurso=ID_UNICO para
-   abrir esa entrada concreta, no solo la página principal. Usa Web Share API cuando
-   esté disponible y, si no, copia el enlace al portapapeles. Si ninguna opción está
-   disponible, oculta o deshabilita el botón; nunca simules que se compartió.
-
-CAMPOS DE CADA ENTRADA
-Cada objeto debe incluir como mínimo:
-- id: identificador único, estable y legible.
-- titulo: nombre del recurso.
-- categoria: categoría temática.
-- etiquetas: palabras clave de búsqueda.
-- descripcion: explicación breve y útil.
-- portada: ruta de la imagen de portada creada para esa entrada.
-- texto: contenido completo del recurso.
-- video: identificador o URL válida solo si la autora confirma que tiene video.
-
-PRESENTACIÓN Y CONTROL DE CALIDAD
-Respeta el orden visual de la entrada modelo: portada, título, descripción, video
-(si existe), etiquetas, acciones para copiar/consultar/compartir y contenido completo.
-Mantén la identidad visual, los estilos responsive y las funciones existentes de la web.
-Comprueba que la portada carga, que el video se reproduce si se añadió, que las etiquetas
-se pueden buscar, que copiar funciona y que el enlace compartido abre la entrada correcta.
-No elimines ni alteres recursos existentes al añadir uno nuevo.
-
-Estas instrucciones son comentarios internos de mantenimiento: no deben mostrarse
-a los visitantes de la biblioteca.
--->
+<script src="kit.js"></script>
+<!-- MANTENIMIENTO: el contenido del Kit de domingo está en kit.js (5 bloques × 5 prompts).
+Para cambiar un prompt, edita kit.js; lo que va entre [corchetes] se resalta solo.
+El formulario de acceso (nombre, correo, casillas de autorización y envío a Google Apps Script)
+y la política de datos no deben cambiarse sin que la autora lo pida. -->
 <script>
 (function(){
-  var datos = (window.PROMPTS || []).slice();
-  var $q = document.getElementById('q'), $lista = document.getElementById('lista'),
-      $chips = document.getElementById('chips'), $conteo = document.getElementById('conteo'),
-      $limpiar = document.getElementById('limpiar');
-  var cat = 'Todos';
-
-  function norm(s){ return (s||'').toString().normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase(); }
-  function esc(s){ return s.replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
-
-  // Resalta las palabras buscadas respetando acentos (compara sin tildes, escribe el original)
-  function resaltar(texto, palabras){
-    if(!palabras.length) return esc(texto);
-    var plano = '', mapa = [];
-    for (var i=0;i<texto.length;i++){
-      var base = texto[i].normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
-      for (var j=0;j<base.length;j++){ plano += base[j]; mapa.push(i); }
-    }
-    var marcas = new Array(texto.length+1).fill(false);
-    palabras.forEach(function(p){
-      var pos = 0;
-      while((pos = plano.indexOf(p,pos)) !== -1){
-        for (var k=pos;k<pos+p.length;k++) marcas[mapa[k]] = true;
-        pos += p.length;
-      }
-    });
-    var out='', dentro=false;
-    for (var n=0;n<texto.length;n++){
-      if(marcas[n] && !dentro){ out+='<mark>'; dentro=true; }
-      if(!marcas[n] && dentro){ out+='</mark>'; dentro=false; }
-      out += esc(texto[n]);
-    }
-    if(dentro) out+='</mark>';
-    return out;
-  }
-
-  function categorias(){
-    var set = {}; datos.forEach(function(d){ set[d.categoria]=1; });
-    return ['Todos'].concat(Object.keys(set));
-  }
-  function pintarChips(){
-    $chips.innerHTML = '';
-    var cs = categorias();
-    if(cs.length<=2){ $chips.style.display='none'; return; }
-    cs.forEach(function(c){
-      var b = document.createElement('button');
-      b.type='button'; b.className='chip'; b.textContent=c;
-      b.setAttribute('aria-pressed', c===cat ? 'true':'false');
-      b.addEventListener('click', function(){ cat=c; pintarChips(); render(); });
-      $chips.appendChild(b);
-    });
-  }
-
-  function render(){
-    var q = $q.value.trim();
-    $limpiar.classList.toggle('on', q.length>0);
-    var palabras = norm(q).split(/\s+/).filter(Boolean);
-    // Los enlaces compartidos usan ?recurso=ID para abrir directamente una entrada.
-    var recursoCompartido = new URLSearchParams(location.search).get('recurso');
-    var res = datos.filter(function(d){
-      if(recursoCompartido && d.id!==recursoCompartido) return false;
-      if(cat!=='Todos' && d.categoria!==cat) return false;
-      var pajar = norm([d.titulo,d.descripcion,d.categoria,(d.etiquetas||[]).join(' '),d.texto].join(' '));
-      return palabras.every(function(p){ return pajar.indexOf(p)!==-1; });
-    });
-    $conteo.textContent = res.length===0 ? '' :
-      (q||cat!=='Todos' ? res.length+(res.length===1?' recurso encontrado':' recursos encontrados')
-                         : datos.length+(datos.length===1?' recurso en la biblioteca':' recursos en la biblioteca'));
-    $lista.innerHTML = '';
-    if(!res.length){
-      $lista.innerHTML = '<div class="vacio"><h2>No encontré ese recurso todavía</h2><p>Prueba con otra palabra o dime en Instagram qué recurso te gustaría encontrar.</p><button class="btn" type="button" id="reset">Ver todos los recursos</button></div>';
-      document.getElementById('reset').addEventListener('click', function(){ $q.value=''; cat='Todos'; pintarChips(); render(); $q.focus(); });
-      return;
-    }
-    res.forEach(function(d){
-      var el = document.createElement('article'); el.className='card';
-      var tags = '<span class="tag cat">'+resaltar(d.categoria,palabras)+'</span>' +
-        (d.etiquetas||[]).map(function(t){return '<span class="tag">'+resaltar(t,palabras)+'</span>';}).join('');
-      var abierto = palabras.length>0 && norm(d.texto).indexOf(palabras[0])!==-1 && !palabras.every(function(p){return norm(d.titulo+' '+d.descripcion+' '+(d.etiquetas||[]).join(' ')).indexOf(p)!==-1;});
-      el.innerHTML =
-        (d.portada ? '<img class="portada" src="'+esc(d.portada)+'" alt="Portada: '+esc(d.titulo)+'" loading="lazy">' : '')+
-        '<h2>'+resaltar(d.titulo,palabras)+'</h2>'+
-        '<p class="desc">'+resaltar(d.descripcion||'',palabras)+'</p>'+
-        (d.video ? '<div class="video-recurso"><iframe src="https://www.youtube-nocookie.com/embed/'+encodeURIComponent(d.video)+'" title="Video explicativo: '+esc(d.titulo)+'" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>' : '')+
-        '<div class="tags">'+tags+'</div>'+
-        '<div class="acciones">'+
-          '<button class="btn copiar" type="button">Copiar recurso</button>'+
-          '<button class="btn ver" type="button" aria-expanded="'+(abierto?'true':'false')+'">'+(abierto?'Ocultar':'Ver completo')+'</button>'+
-          '<button class="btn compartir" type="button" aria-label="Compartir '+esc(d.titulo)+'">Compartir</button>'+
-        '</div>'+
-        '<div class="cuerpo" '+(abierto?'':'hidden')+'>'+resaltar(d.texto,palabras)+'</div>';
-      var cuerpo = el.querySelector('.cuerpo'), ver = el.querySelector('.ver'), cop = el.querySelector('.copiar'), compartir = el.querySelector('.compartir');
-      var urlRecurso = new URL(location.pathname, location.origin);
-      urlRecurso.searchParams.set('recurso', d.id);
-      if(!navigator.share && !(navigator.clipboard && window.isSecureContext)) compartir.hidden=true;
-      compartir.addEventListener('click', async function(){
-        var datosCompartir = {title:d.titulo, text:d.descripcion||'Recurso de IA en mi aula', url:urlRecurso.href};
-        if(navigator.share){
-          try{ await navigator.share(datosCompartir); }catch(error){
-            if(error && error.name!=='AbortError' && navigator.clipboard && window.isSecureContext){
-              try{ await navigator.clipboard.writeText(urlRecurso.href); compartir.textContent='¡Enlace copiado!'; setTimeout(function(){compartir.textContent='Compartir';},2200); }
-              catch(copyError){ compartir.textContent='No se pudo compartir'; }
-            }
-          }
-        }else if(navigator.clipboard && window.isSecureContext){
-          try{ await navigator.clipboard.writeText(urlRecurso.href); compartir.textContent='¡Enlace copiado!'; setTimeout(function(){compartir.textContent='Compartir';},2200); }
-          catch(error){ compartir.textContent='No se pudo compartir'; }
-        }else{
-          compartir.textContent='Compartir no disponible';
-        }
-      });
-      ver.addEventListener('click', function(){
-        var h = cuerpo.hasAttribute('hidden');
-        if(h) cuerpo.removeAttribute('hidden'); else cuerpo.setAttribute('hidden','');
-        ver.setAttribute('aria-expanded', h?'true':'false');
-        ver.textContent = h ? 'Ocultar' : 'Ver completo';
-      });
-      cop.addEventListener('click', function(){
-        copiar(d.texto, function(ok){
-          cop.textContent = ok ? '¡Copiado!' : 'Selecciona y copia';
-          cop.classList.add('ok');
-          if(!ok && cuerpo.hasAttribute('hidden')) ver.click();
-          setTimeout(function(){ cop.textContent='Copiar recurso'; cop.classList.remove('ok'); }, 2200);
+  var cats = window.KIT || [];
+  function esc(s){ return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
+  function ph(s){ return esc(s).replace(/\[([^\]]+)\]/g,'<span class="ph">[$1]</span>'); }
+  var indice = document.getElementById('indice'), bloques = document.getElementById('bloques'), n = 0;
+  cats.forEach(function(c, i){
+    var a = document.createElement('a'); a.href = '#' + c.key;
+    a.innerHTML = '<span class="min">'+c.mins+'<small>MIN</small></span><span class="sep"></span><span><h3>'+(i+1)+'. '+esc(c.title)+'</h3><p>Prompts '+(i*5+1)+' a '+(i*5+5)+'</p></span>';
+    indice.appendChild(a);
+    var sec = document.createElement('section'); sec.className = 'cat'; sec.id = c.key;
+    sec.setAttribute('aria-labelledby', c.key + '-t');
+    sec.innerHTML = '<div class="cathead"><span class="num">'+(i+1)+'</span><div><h2 id="'+c.key+'-t">'+esc(c.title)+'</h2><p>'+esc(c.intro)+'</p></div><span class="mins">'+c.mins+' min</span></div>';
+    c.prompts.forEach(function(p){
+      n++;
+      var el = document.createElement('article'); el.className = 'card'; el.id = 'prompt-' + n;
+      el.innerHTML = '<div class="hd"><span class="n">'+n+'</span><h3>'+esc(p.title)+'</h3></div>'+
+        '<p class="uso">Úsalo para: '+esc(p.use)+'</p>'+
+        '<div class="prompt"><div class="barra"><i></i><i></i><i></i><span>Copia y pega</span></div><div class="txt">'+ph(p.prompt)+'</div></div>'+
+        '<div class="acciones"><button class="btn" type="button">Copiar prompt</button></div>'+
+        '<p class="truco"><b>Truco:</b> '+esc(p.tip)+'</p>';
+      var b = el.querySelector('.btn');
+      b.addEventListener('click', function(){
+        copiar(p.prompt, function(ok){
+          b.textContent = ok ? '¡Copiado!' : 'Selecciona el texto y cópialo';
+          b.classList.add('ok');
+          setTimeout(function(){ b.textContent = 'Copiar prompt'; b.classList.remove('ok'); }, 2200);
         });
       });
-      $lista.appendChild(el);
+      sec.appendChild(el);
     });
-  }
-
+    bloques.appendChild(sec);
+  });
   function copiar(texto, cb){
     if(navigator.clipboard && window.isSecureContext){
       navigator.clipboard.writeText(texto).then(function(){cb(true);},function(){viejo();});
@@ -429,11 +324,6 @@ a los visitantes de la biblioteca.
       document.body.removeChild(t); cb(ok);
     }
   }
-
-  $q.addEventListener('input', render);
-  $limpiar.addEventListener('click', function(){ $q.value=''; render(); $q.focus(); });
-  var inicial = new URLSearchParams(location.search).get('q'); if(inicial) $q.value = inicial;
-  pintarChips(); render();
 })();
 </script>
 <script>
