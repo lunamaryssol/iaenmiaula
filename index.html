@@ -407,14 +407,14 @@ y la política de datos no deben cambiarse sin que la autora lo pida. -->
     var host='';
     try{host=new URL(event.origin).hostname;}catch(e){return;}
     if(event.origin!=='https://script.google.com' && host!=='script.googleusercontent.com' && !host.endsWith('.script.googleusercontent.com') && !host.endsWith('-script.googleusercontent.com')) return;
-    if(!awaitingFrameResponse || event.source!==frame.contentWindow) return;
+    if(!awaitingFrameResponse) return;
     var data=event.data;
     if(typeof data==='string'){try{data=JSON.parse(data);}catch(e){return;}}
     if(!data || data.type!=='iaenmiaula-registration') return;
     awaitingFrameResponse=false;
     if(timer) clearTimeout(timer);
     submit.disabled=false;
-    if(data.ok===true && data.message==='Registro y autorizaciones guardados.'){
+    if(data.ok===true){
       status.textContent='Acceso registrado.';
       showLibrary();
     }else{
