@@ -171,6 +171,9 @@
       <label class="access-label" for="accessEmail">¿A qué correo te envío el kit de domingo?
         <input class="access-input" id="accessEmail" name="correo" type="email" maxlength="254" autocomplete="email" required>
       </label>
+      <label class="access-label" for="accessEmail2">Escribe tu correo otra vez
+        <input class="access-input" id="accessEmail2" type="email" maxlength="254" autocomplete="off" required>
+      </label>
       <label class="access-consent">
         <input name="consentimiento_comunicaciones" type="checkbox" value="si" required>
         <span>Quiero unirme a la lista de espera de los Talleres en vivo de IA para profesores y recibir por correo ideas y recursos de IA para mis clases. Puedo darme de baja cuando quiera. (<a href="/politica-tratamiento-datos.html" target="_blank" rel="noopener">Política de datos</a>).</span>
@@ -387,6 +390,15 @@ y la política de datos no deben cambiarse sin que la autora lo pida. -->
     document.body.style.overflow='hidden';
     document.getElementById('accessName').focus({preventScroll:true});
   }
+
+  var email1=document.getElementById('accessEmail');
+  var email2=document.getElementById('accessEmail2');
+  function revisarCorreos(){
+    var igual=email1.value.trim().toLowerCase()===email2.value.trim().toLowerCase();
+    email2.setCustomValidity(igual?'':'Los dos correos no coinciden. Revísalos.');
+  }
+  email1.addEventListener('input',revisarCorreos);
+  email2.addEventListener('input',revisarCorreos);
 
   form.addEventListener('submit',function(){
     originInput.value=window.location.origin;
