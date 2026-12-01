@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kit de domingo · 25 prompts para preparar tu semana de clases · IA en mi aula</title>
+<meta name="description" content="Kit de domingo: 25 prompts gratis para preparar tu semana de clases en 1 hora. Para profesoras y profesores de cualquier materia. Por IA en mi aula.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Poppins:wght@600;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --petroleo:#1F6F8B;
+    --mostaza:#F2B544;
+    --crema:#FFF8EC;
+    --coral:#F26B5B;
+    --coral-sombra:#CF4F40;
+    --tinta:#1B2B34;
+    --tinta-suave:#4A5A63;
+    --linea:#EFE3CC;
+    --titulos:'Poppins',system-ui,sans-serif;
+    --texto:'Nunito',system-ui,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--crema);color:var(--tinta);font-family:var(--texto);font-size:17px;line-height:1.6}
+  a{color:var(--petroleo)}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+
+  /* Acceso al kit */
+  [hidden]{display:none!important}
+  .access-notice{max-width:1040px;margin:14px auto;padding:12px 18px;border:1px solid #F2B544;border-radius:14px;background:#FFF3D5;color:#1B2B34;font-size:15px}
+  .access-gate{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;overflow-y:auto;padding:24px;background:var(--crema)}
+  .access-card{width:min(100%,520px);padding:30px;background:#fff;border:2px solid var(--linea);border-radius:28px;box-shadow:0 14px 40px rgba(27,43,52,.12)}
+  .access-card h1{margin:22px 0 10px;font-size:clamp(28px,6vw,38px)}
+  .access-card>p{margin:0 0 22px;color:var(--tinta-suave)}
+  .access-form{display:grid;gap:14px}
+  .access-label{display:grid;gap:6px;font-weight:700}
+  .access-input{width:100%;padding:13px 15px;border:2px solid var(--linea);border-radius:14px;background:#fff;color:var(--tinta);font:600 17px var(--texto)}
+  .access-input:focus{outline:3px solid rgba(31,111,139,.2);border-color:var(--petroleo)}
+  .access-consent{display:flex;align-items:flex-start;gap:10px;color:var(--tinta-suave);font-size:14px;line-height:1.45}
+  .access-consent input{flex:0 0 auto;width:20px;height:20px;margin:2px 0 0;accent-color:var(--petroleo)}
+  .access-submit{width:100%;border:0;border-radius:999px;padding:14px 20px;background:var(--coral);color:#fff;font:800 17px var(--titulos);cursor:pointer;box-shadow:0 4px 0 var(--coral-sombra)}
+  .access-submit:hover{background:#F57A6B}
+  .access-submit:disabled{opacity:.65;cursor:wait}
+  .access-status{min-height:24px;margin:0;color:var(--tinta-suave);font-size:14px}
+  .access-foot{margin:18px 0 0!important;font-size:14px}
+  .social{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin:20px 0 0}
+  .social a{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border:2px solid var(--linea);border-radius:999px;background:#fff;color:var(--petroleo);font:800 15px var(--titulos);text-decoration:none}
+  .social a:hover{border-color:var(--petroleo)}
+  .social svg{width:22px;height:22px;flex:0 0 auto}
+  .access-spam{padding:14px 16px;border:2px solid #F2B544;border-radius:14px;background:#fff;color:var(--tinta)!important}
+  .access-trap{position:absolute!important;left:-10000px!important;width:1px!important;height:1px!important;overflow:hidden!important}
+  @media(max-width:560px){.access-card{padding:24px 20px}}
+
+  /* Cabecera */
+  header{padding:44px 0 8px}
+  .top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+  .pill{display:inline-block;background:var(--mostaza);color:var(--tinta);font-family:var(--titulos);font-weight:600;font-size:14px;padding:7px 16px;border-radius:999px}
+  .marca{font-family:var(--titulos);font-weight:600;font-size:15px;text-align:right;line-height:1.35}
+  .marca small{display:block;font-family:var(--texto);font-weight:400;color:var(--tinta-suave);font-size:14px}
+  .hero{display:grid;grid-template-columns:1.5fr 1fr;gap:20px;align-items:center;margin-top:22px}
+  .kicker{font-family:var(--titulos);font-weight:600;color:var(--coral);font-size:20px;margin:0 0 6px}
+  h1{font-family:var(--titulos);font-weight:800;color:var(--petroleo);font-size:clamp(32px,5.4vw,50px);line-height:1.1;margin:0 0 14px;letter-spacing:-.5px}
+  h1 .subr{position:relative;white-space:nowrap}
+  h1 .subr svg{position:absolute;left:0;bottom:-10px;width:100%;height:14px}
+  .lead{color:var(--tinta-suave);font-size:19px;margin:22px 0 0;max-width:540px}
+  .robi{justify-self:center;width:min(300px,70%)}
+  .robi svg{width:100%;height:auto;display:block}
+
+  /* Bloques de contenido */
+  .bloque{background:#fff;border-radius:28px;padding:30px 32px;box-shadow:0 10px 30px rgba(27,43,52,.07);margin:28px 0}
+  .bloque>p{margin:10px 0 0}
+  .label{font-family:var(--titulos);font-weight:600;letter-spacing:2.5px;font-size:13px;color:var(--petroleo);text-transform:uppercase;margin:0}
+  h2{font-family:var(--titulos);font-weight:800;color:var(--petroleo);font-size:clamp(26px,4vw,34px);line-height:1.15;margin:6px 0 6px;letter-spacing:-.3px}
+  h3{font-family:var(--titulos);font-weight:600;color:var(--petroleo);font-size:19px;line-height:1.25;margin:0}
+  .hl{background:linear-gradient(transparent 60%, var(--mostaza) 60%, var(--mostaza) 92%, transparent 92%);padding:0 2px}
+  .ph{background:var(--mostaza);border-radius:5px;padding:0 4px;font-weight:700;color:var(--tinta)}
+  .fill{background:#FBD3CC;border-radius:5px;padding:0 4px;font-weight:700;color:var(--tinta)}
+  .pasos{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:12px}
+  .mini{background:var(--crema);border-radius:20px;padding:18px 20px}
+  .mini p{margin:8px 0 0;font-size:16px;color:var(--tinta-suave)}
+  .bola{display:inline-flex;width:32px;height:32px;border-radius:50%;background:var(--mostaza);font:800 16px var(--titulos);align-items:center;justify-content:center;margin-bottom:8px}
+  .nota{margin-top:16px!important;color:var(--petroleo);font-size:16px}
+
+  .prompt{margin-top:12px;border:2.5px solid var(--petroleo);border-radius:16px;overflow:hidden}
+  .barra{background:var(--petroleo);padding:8px 14px;display:flex;align-items:center;gap:7px}
+  .barra i{width:10px;height:10px;border-radius:50%;display:block;background:var(--crema)}
+  .barra i:first-child{background:var(--coral)}.barra i:nth-child(2){background:var(--mostaza)}
+  .barra span{margin-left:auto;font:600 12px var(--titulos);color:var(--crema);letter-spacing:1.5px;text-transform:uppercase;text-align:right}
+  .txt{padding:16px 18px;white-space:pre-wrap;font-size:16.5px;line-height:1.6;background:#FFFDF8}
+
+  /* Índice */
+  .indice{display:grid;gap:10px;margin-top:16px}
+  .indice a{display:flex;align-items:center;gap:16px;background:var(--crema);border-radius:18px;padding:14px 20px;text-decoration:none;color:var(--tinta);border:2px solid transparent;transition:border-color .15s}
+  .indice a:hover{border-color:var(--mostaza)}
+  .indice .min{flex:none;width:58px;text-align:center;font:800 24px/1 var(--titulos);color:var(--petroleo)}
+  .indice .min small{display:block;font-size:11px;letter-spacing:1px;margin-top:3px}
+  .indice .sep{width:3px;align-self:stretch;background:var(--mostaza);border-radius:3px}
+  .indice h3{font-size:17px}
+  .indice p{margin:2px 0 0;font-size:14px;color:var(--tinta-suave)}
+
+  /* Categorías */
+  .cat{margin:40px 0 0;scroll-margin-top:20px}
+  .cathead{display:flex;align-items:center;gap:18px;background:var(--petroleo);border-radius:26px;padding:22px 28px;color:var(--crema)}
+  .cathead .num{font:800 46px/1 var(--titulos);color:var(--mostaza)}
+  .cathead h2{color:var(--crema);margin:0;font-size:clamp(22px,3.4vw,28px)}
+  .cathead p{margin:4px 0 0;color:#E3F0F4;font-size:16px}
+  .cathead .mins{margin-left:auto;flex:none;background:var(--crema);color:var(--petroleo);font:600 14px var(--titulos);padding:8px 16px;border-radius:999px}
+  .card{background:#fff;border-radius:24px;padding:24px 28px;box-shadow:0 10px 30px rgba(27,43,52,.07);margin-top:18px}
+  .card .hd{display:flex;align-items:center;gap:12px}
+  .card .n{flex:none;width:36px;height:36px;border-radius:50%;background:var(--petroleo);color:var(--crema);font:800 16px var(--titulos);display:flex;align-items:center;justify-content:center}
+  .card .uso{margin:6px 0 0 48px;color:var(--tinta-suave);font-size:15.5px}
+  .card .truco{margin:14px 0 0;color:var(--petroleo);font-size:15.5px}
+  .card .truco b{font-family:var(--titulos);font-weight:600}
+  .acciones{display:flex;gap:12px;margin-top:14px}
+  .btn{font:800 16px var(--titulos);cursor:pointer;border-radius:999px;padding:11px 22px;border:2.5px solid var(--coral);background:var(--coral);color:#fff;box-shadow:0 4px 0 var(--coral-sombra)}
+  .btn:hover{background:#F57A6B}
+  .btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--coral-sombra)}
+  .btn.ok{background:var(--petroleo);border-color:var(--petroleo);box-shadow:0 4px 0 #14516A}
+  .btn:focus-visible,.cta:focus-visible,.indice a:focus-visible{outline:3px solid var(--mostaza);outline-offset:2px}
+
+  /* Cierre */
+  .cierre{background:var(--petroleo);color:#fff;border-radius:32px;padding:34px 34px;margin:44px 0 40px;display:flex;gap:24px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+  .cierre h2{color:#fff;font-size:28px;margin:0 0 8px}
+  .cierre h2 span{color:var(--mostaza)}
+  .cierre p{margin:0;max-width:540px;color:#E3F0F4}
+  .cierre-botones{display:flex;flex-direction:column;gap:14px}
+  .cta{display:inline-block;text-align:center;background:var(--coral);color:#fff;font:800 18px var(--titulos);text-decoration:none;padding:15px 30px;border-radius:999px;box-shadow:0 5px 0 var(--coral-sombra)}
+  .cta:hover{background:#F57A6B}
+  .cta.secundario{background:transparent;border:2.5px solid var(--crema);box-shadow:none;font-size:16px;padding:12px 24px}
+  .cta.secundario:hover{background:rgba(255,255,255,.08)}
+  .yt{display:inline-flex;align-items:center;justify-content:center;gap:10px}
+  @media (max-width:560px){.yt-banda .cta{width:100%;font-size:16px;padding:13px 18px}}
+  .yt-ico{width:28px;height:20px;flex:none}
+  .hero .yt{margin-top:24px}
+  .yt-banda{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;background:#fff;border:2.5px dashed var(--mostaza);border-radius:24px;padding:20px 26px;margin-top:24px}
+  .yt-banda h3{font-size:19px}
+  .yt-banda p{margin:4px 0 0;color:var(--tinta-suave);font-size:15.5px}
+  .yt-fija{position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--petroleo);box-shadow:0 -6px 20px rgba(27,43,52,.15);transform:translateY(110%);transition:transform .25s}
+  .yt-fija.on{transform:none}
+  .yt-fija .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-top:10px;padding-bottom:10px}
+  .yt-fija p{margin:0;color:#fff;font:600 15px var(--titulos)}
+  .yt-fija .cta{font-size:15px;padding:10px 20px;box-shadow:0 3px 0 var(--coral-sombra);white-space:nowrap}
+  #appContent{padding-bottom:80px}
+  @media (max-width:560px){.yt-fija p{display:none}.yt-fija .wrap{justify-content:center}.yt-fija .cta{width:100%}}
+  footer{padding:0 0 46px;text-align:center;color:var(--tinta-suave);font-size:15px}
+
+  @media (max-width:760px){
+    .hero{grid-template-columns:1fr}
+    .robi{order:-1;width:170px;justify-self:start}
+    .marca{text-align:left}
+    .pasos{grid-template-columns:1fr}
+    .bloque{padding:24px 20px}
+    .card{padding:20px 18px}
+    .card .uso{margin-left:0}
+    .cathead{flex-wrap:wrap;padding:20px}
+    .cathead .mins{margin-left:0}
+    .cierre{padding:28px 22px}
+    .cierre-botones{width:100%}
+    .txt{font-size:15.5px;padding:14px}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div id="accessGate" class="access-gate" role="dialog" aria-modal="true" aria-labelledby="accessTitle">
+  <section class="access-card" id="accessCard">
+    <span class="pill">Kit de domingo · Gratis</span>
+    <h1 id="accessTitle">Recibe gratis el Kit de domingo</h1>
+    <p>25 prompts para preparar tu semana de clases en 1 hora. Escribe tu nombre y correo para entrar.</p>
+    <form id="accessForm" class="access-form" action="https://script.google.com/macros/s/AKfycbwG14bnZrNBKEKQmKyD9rfXTcR16jgW8bVlv5ruv1fV9HpSeElGNkBT8wyL9Pj44H7N/exec" method="post" target="registrationFrame">
+      <label class="access-label" for="accessName">Nombre
+        <input class="access-input" id="accessName" name="nombre" type="text" maxlength="120" autocomplete="name" required>
+      </label>
+      <label class="access-label" for="accessEmail">¿A qué correo te envío el kit de domingo?
+        <input class="access-input" id="accessEmail" name="correo" type="email" maxlength="254" autocomplete="email" required>
+      </label>
+      <label class="access-label" for="accessEmail2">Escribe tu correo otra vez
+        <input class="access-input" id="accessEmail2" type="email" maxlength="254" autocomplete="off" required>
+      </label>
+      <label class="access-consent">
+        <input name="consentimiento_comunicaciones" type="checkbox" value="si" required>
+        <span>Quiero unirme a la lista de espera de los Talleres en vivo de IA para profesores y recibir por correo ideas y recursos de IA para mis clases. Puedo darme de baja cuando quiera. (<a href="/politica-tratamiento-datos.html" target="_blank" rel="noopener">Política de datos</a>).</span>
+      </label>
+      <label class="access-consent">
+        <input name="consentimiento" type="checkbox" value="si" required>
+        <span>Autorizo el tratamiento de mi nombre y correo para gestionar mi registro y acceso al Kit de domingo, de acuerdo con la <a href="/politica-tratamiento-datos.html" target="_blank" rel="noopener">Política de Tratamiento de Datos Personales</a>.</span>
+      </label>
+      <input id="parentOrigin" name="parentOrigin" type="hidden" value="">
+      <label class="access-trap" aria-hidden="true">Sitio web
+        <input name="website" type="text" tabindex="-1" autocomplete="off">
+      </label>
+      <button class="access-submit" id="accessSubmit" type="submit">Quiero mi kit de domingo</button>
+      <p class="access-status" id="accessStatus" role="status" aria-live="polite"></p>
+    </form>
+    <div class="social">
+      <a href="https://www.youtube.com/@i.a.para.profesores?sub_confirmation=1" target="_blank" rel="noopener"><svg viewBox="0 0 28 20" aria-hidden="true"><rect width="28" height="20" rx="6" fill="#FF0000"/><path d="M11 5.5 L19 10 L11 14.5Z" fill="#fff"/></svg>YouTube</a>
+      <a href="https://www.instagram.com/i.a.para.profesores?bqrl=MTBteXVrM3VodHoyeA%3D%3D&amp;utm_source=qr" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#E1306C" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1" fill="#E1306C" stroke="none"/></svg>Instagram</a>
+    </div>
+    <p class="access-foot">IA en mi aula · La IA ayuda, el profe decide.</p>
+  </section>
+  <section class="access-card" id="accessThanks" hidden>
+    <span class="pill">Kit de domingo · Gratis</span>
+    <h1>¡Listo! Ya te enviamos el kit de domingo a tu correo</h1>
+    <p>Lo enviamos a <b id="thanksEmail"></b>. Ábrelo y pulsa el botón para entrar al kit.</p>
+    <p class="access-spam"><b>¿No lo ves?</b> Búscalo en spam y márcalo como <b>«No es spam»</b>. Hazlo para que te lleguen los próximos: te estaremos enviando más recursos de inteligencia artificial para tus clases.</p>
+    <div class="social">
+      <a href="https://www.youtube.com/@i.a.para.profesores?sub_confirmation=1" target="_blank" rel="noopener"><svg viewBox="0 0 28 20" aria-hidden="true"><rect width="28" height="20" rx="6" fill="#FF0000"/><path d="M11 5.5 L19 10 L11 14.5Z" fill="#fff"/></svg>YouTube</a>
+      <a href="https://www.instagram.com/i.a.para.profesores?bqrl=MTBteXVrM3VodHoyeA%3D%3D&amp;utm_source=qr" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#E1306C" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1" fill="#E1306C" stroke="none"/></svg>Instagram</a>
+    </div>
+    <p class="access-foot">IA en mi aula · La IA ayuda, el profe decide.</p>
+  </section>
+</div>
+<iframe name="registrationFrame" id="registrationFrame" title="Respuesta del registro" style="position:absolute;left:-10000px;width:1px;height:1px;border:0;opacity:0;pointer-events:none;"></iframe>
+<script>
+(function(){
+  var gate=document.getElementById('accessGate');
+  var form=document.getElementById('accessForm');
+  var submit=document.getElementById('accessSubmit');
+  var status=document.getElementById('accessStatus');
+  var originInput=document.getElementById('parentOrigin');
+  var email1=document.getElementById('accessEmail');
+  var email2=document.getElementById('accessEmail2');
+  var timer=null;
+  var awaitingFrameResponse=false;
+
+  document.getElementById('accessName').focus({preventScroll:true});
+
+  function revisarCorreos(){
+    var igual=email1.value.trim().toLowerCase()===email2.value.trim().toLowerCase();
+    email2.setCustomValidity(igual?'':'Los dos correos no coinciden. Revísalos.');
+  }
+  email1.addEventListener('input',revisarCorreos);
+  email2.addEventListener('input',revisarCorreos);
+
+  function showThanks(){
+    document.getElementById('thanksEmail').textContent=email1.value.trim();
+    document.getElementById('accessCard').hidden=true;
+    document.getElementById('accessThanks').hidden=false;
+    gate.scrollTop=0;
+  }
+
+  form.addEventListener('submit',function(){
+    originInput.value=window.location.origin;
+    awaitingFrameResponse=true;
+    status.textContent='Registrando tu acceso…';
+    submit.disabled=true;
+    if(timer) clearTimeout(timer);
+    timer=setTimeout(function(){
+      if(submit.disabled){
+        awaitingFrameResponse=false;
+        submit.disabled=false;
+        status.textContent='No pudimos confirmar el registro. Revisa tu conexión e inténtalo de nuevo.';
+      }
+    },20000);
+  });
+
+  window.addEventListener('message',function(event){
+    var host='';
+    try{host=new URL(event.origin).hostname;}catch(e){return;}
+    if(event.origin!=='https://script.google.com' && host!=='script.googleusercontent.com' && !host.endsWith('.script.googleusercontent.com') && !host.endsWith('-script.googleusercontent.com')) return;
+    if(!awaitingFrameResponse) return;
+    var data=event.data;
+    if(typeof data==='string'){try{data=JSON.parse(data);}catch(e){return;}}
+    if(!data || data.type!=='iaenmiaula-registration') return;
+    awaitingFrameResponse=false;
+    if(timer) clearTimeout(timer);
+    submit.disabled=false;
+    if(data.ok===true){
+      status.textContent='';
+      showThanks();
+    }else{
+      status.textContent=data.message || 'No se pudo registrar. Revisa los datos e inténtalo de nuevo.';
+    }
+  });
+})();
+</script>
+</body>
+</html>
