@@ -45,6 +45,10 @@
   .access-submit:disabled{opacity:.65;cursor:wait}
   .access-status{min-height:24px;margin:0;color:var(--tinta-suave);font-size:14px}
   .access-foot{margin:18px 0 0!important;font-size:14px}
+  .social{display:flex;gap:12px;flex-wrap:wrap;margin:20px 0 0}
+  .social a{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border:2px solid var(--linea);border-radius:999px;background:#fff;color:var(--petroleo);font:800 15px var(--titulos);text-decoration:none}
+  .social a:hover{border-color:var(--petroleo)}
+  .social svg{width:22px;height:22px;flex:0 0 auto}
   .access-spam{padding:14px 16px;border:2px solid #F2B544;border-radius:14px;background:#fff;color:var(--tinta)!important}
   .access-trap{position:absolute!important;left:-10000px!important;width:1px!important;height:1px!important;overflow:hidden!important}
   @media(max-width:560px){.access-card{padding:24px 20px}}
@@ -190,6 +194,10 @@
       <button class="access-submit" id="accessSubmit" type="submit">Quiero mi kit de domingo</button>
       <p class="access-status" id="accessStatus" role="status" aria-live="polite"></p>
     </form>
+    <div class="social">
+      <a href="https://www.youtube.com/@i.a.para.profesores?sub_confirmation=1" target="_blank" rel="noopener"><svg viewBox="0 0 28 20" aria-hidden="true"><rect width="28" height="20" rx="6" fill="#FF0000"/><path d="M11 5.5 L19 10 L11 14.5Z" fill="#fff"/></svg>YouTube</a>
+      <a href="https://www.instagram.com/i.a.para.profesores/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#E1306C" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1" fill="#E1306C" stroke="none"/></svg>Instagram</a>
+    </div>
     <p class="access-foot">IA en mi aula · La IA ayuda, el profe decide.</p>
   </section>
   <section class="access-card" id="accessThanks" hidden>
@@ -197,6 +205,10 @@
     <h1>¡Listo! Ya te enviamos el kit de domingo a tu correo</h1>
     <p>Lo enviamos a <b id="thanksEmail"></b>. Ábrelo y pulsa el botón para entrar al kit.</p>
     <p class="access-spam"><b>¿No lo ves?</b> Búscalo en spam y márcalo como <b>«No es spam»</b>. Hazlo para que te lleguen los próximos: te estaremos enviando más recursos de inteligencia artificial para tus clases.</p>
+    <div class="social">
+      <a href="https://www.youtube.com/@i.a.para.profesores?sub_confirmation=1" target="_blank" rel="noopener"><svg viewBox="0 0 28 20" aria-hidden="true"><rect width="28" height="20" rx="6" fill="#FF0000"/><path d="M11 5.5 L19 10 L11 14.5Z" fill="#fff"/></svg>YouTube</a>
+      <a href="https://www.instagram.com/i.a.para.profesores/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#E1306C" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1" fill="#E1306C" stroke="none"/></svg>Instagram</a>
+    </div>
     <p class="access-foot">IA en mi aula · La IA ayuda, el profe decide.</p>
   </section>
 </div>
