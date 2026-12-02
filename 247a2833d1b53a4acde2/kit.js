@@ -38,7 +38,7 @@ Propón:
 – qué temas veo cada semana,
 – una tarea final que integre todo,
 – cómo la voy a evaluar.`,
-        tip: 'El contexto cambia todo. Cuanto más le cuentes de tu grupo real, menos tendrás que corregir.',
+        tip: 'Cuanto más le cuentes de tu grupo real, menos tendrás que corregir.',
       },
       {
         title: 'Explicar un tema difícil',
