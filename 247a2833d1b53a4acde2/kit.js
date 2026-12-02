@@ -68,7 +68,7 @@ Que no necesiten materiales ni tecnología.`,
     key: 'actividades',
     title: 'Crear actividades y dinámicas',
     mins: 15,
-    intro: 'Para que tus estudiantes hagan, hablen y se muevan, no solo que escuchen.',
+    intro: 'Para que tus estudiantes hagan, hablen y se muevan en clase.',
     prompts: [
       {
         title: 'Una actividad para cada formato',
@@ -138,7 +138,7 @@ Usa [número] criterios y 4 niveles (Excelente, Bien, Suficiente, Necesita mejor
 
 Cada descripción debe ser concreta y observable, en palabras que mis estudiantes entiendan.
 Puntaje total: [puntaje].`,
-        tip: 'Comparte la rúbrica antes de la tarea, no después. Así saben exactamente qué esperas.',
+        tip: 'Comparte la rúbrica antes de la tarea: así saben exactamente qué esperas.',
       },
       {
         title: 'Versión A y versión B',
@@ -234,7 +234,7 @@ Dame 5 retos para profundizar en el tema (no más ejercicios de lo mismo), que p
     prompts: [
       {
         title: 'Retroalimentación a un trabajo',
-        use: 'Comentarios útiles, no solo una nota.',
+        use: 'Comentarios útiles que acompañan la nota.',
         prompt: `Actúa como profe de [materia]. Este es el trabajo de un estudiante de [edad o nivel] sobre [tarea]:
 [pega aquí el trabajo, sin nombre]
 
@@ -280,7 +280,7 @@ Escribe un mensaje respetuoso de máximo 150 palabras que empiece con algo posit
 
 Cada comentario debe tener un logro, algo a mejorar y un consejo concreto.
 Evita frases genéricas como «buen trabajo».`,
-        tip: 'Describe perfiles, no personas: así no compartes datos y reutilizas los comentarios cada periodo.',
+        tip: 'Describe perfiles sin nombres de estudiantes: así no compartes datos y reutilizas los comentarios cada periodo.',
       },
     ],
   },
