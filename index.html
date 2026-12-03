@@ -5,8 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="index, follow">
 <script>
+/* Muro de registro: dentro de una entrada (?muro=1) el formulario se ve encima de la entrada, con fondo translúcido */
+try{if(new URLSearchParams(location.search).get('muro')==='1')document.documentElement.classList.add('muro');}catch(e){}
+</script>
+<style>html.muro body{background:rgba(255,250,240,.8)}html.muro .access-gate{background:transparent}</style>
+<script>
 /* Si ya se registró en este navegador, no se le pide el correo otra vez: va directo al blog o a la entrada */
-(function(){try{if(localStorage.getItem('iaenmiaula_registro')!=='ok')return;var d=new URLSearchParams(location.search).get('destino');if(!d||!/^[a-z0-9-]{1,60}$/.test(d))d='blog';document.documentElement.style.visibility='hidden';location.replace('/'+d+'/');}catch(e){}})();
+(function(){try{if(localStorage.getItem('iaenmiaula_registro')!=='ok')return;var d=new URLSearchParams(location.search).get('destino');if(!d||!/^[a-z0-9-]{1,60}$/.test(d))d='blog';document.documentElement.style.visibility='hidden';(window.top||window).location.replace('/'+d+'/');}catch(e){}})();
 </script>
 <title>Prompts gratis para preparar tus clases con IA · IA en mi aula</title>
 <meta name="description" content="Prompts listos para copiar y el paso a paso para preparar mejores clases en menos tiempo con IA, aunque la tecnología no sea lo tuyo. Gratis, para profes de cualquier materia.">
@@ -292,12 +297,12 @@
   try{var d=new URLSearchParams(location.search).get('destino');if(d && /^[a-z0-9-]{1,60}$/.test(d)) destino=d;}catch(e){}
   var urlDestino='/'+destino+'/';
   /* Quien ya se registró en este navegador entra directo, sin ver el formulario ni registrarse otra vez */
-  try{ if(localStorage.getItem('iaenmiaula_registro')==='ok'){ location.replace(urlDestino); return; } }catch(e){}
+  try{ if(localStorage.getItem('iaenmiaula_registro')==='ok'){ (window.top||window).location.replace(urlDestino); return; } }catch(e){}
 
   function showThanks(){
     try{localStorage.setItem('iaenmiaula_registro','ok');}catch(e){}
     status.textContent='Listo, abriendo el blog…';
-    location.href=urlDestino;
+    (window.top||window).location.href=urlDestino;
   }
 
   /* Envío en segundo plano: el registro sale hacia el Apps Script (sendBeacon o fetch keepalive,
