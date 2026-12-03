@@ -221,8 +221,6 @@
   var originInput=document.getElementById('parentOrigin');
   var email1=document.getElementById('accessEmail');
   var email2=document.getElementById('accessEmail2');
-  var timer=null;
-  var awaitingFrameResponse=false;
 
   document.getElementById('accessName').focus({preventScroll:true});
 
@@ -245,38 +243,20 @@
     location.href=urlDestino;
   }
 
-  form.addEventListener('submit',function(){
+  /* Envío en segundo plano: el registro sale hacia el Apps Script (sendBeacon o fetch keepalive,
+     que siguen aunque la página cambie) y el contenido se abre al instante, sin esperar respuesta. */
+  form.addEventListener('submit',function(event){
+    event.preventDefault();
     originInput.value=window.location.origin;
-    awaitingFrameResponse=true;
-    status.textContent='Registrando tu acceso…';
     submit.disabled=true;
-    if(timer) clearTimeout(timer);
-    timer=setTimeout(function(){
-      if(submit.disabled){
-        awaitingFrameResponse=false;
-        submit.disabled=false;
-        status.textContent='No pudimos confirmar el registro. Revisa tu conexión e inténtalo de nuevo.';
-      }
-    },20000);
-  });
-
-  window.addEventListener('message',function(event){
-    var host='';
-    try{host=new URL(event.origin).hostname;}catch(e){return;}
-    if(event.origin!=='https://script.google.com' && host!=='script.googleusercontent.com' && !host.endsWith('.script.googleusercontent.com') && !host.endsWith('-script.googleusercontent.com')) return;
-    if(!awaitingFrameResponse) return;
-    var data=event.data;
-    if(typeof data==='string'){try{data=JSON.parse(data);}catch(e){return;}}
-    if(!data || data.type!=='iaenmiaula-registration') return;
-    awaitingFrameResponse=false;
-    if(timer) clearTimeout(timer);
-    submit.disabled=false;
-    if(data.ok===true){
-      status.textContent='';
-      showThanks();
-    }else{
-      status.textContent=data.message || 'No se pudo registrar. Revisa los datos e inténtalo de nuevo.';
+    var datos=new URLSearchParams(new FormData(form));
+    var enviado=false;
+    try{ enviado=navigator.sendBeacon && navigator.sendBeacon(form.action,datos); }catch(e){}
+    if(!enviado){
+      try{ fetch(form.action,{method:'POST',mode:'no-cors',keepalive:true,body:datos}); enviado=true; }catch(e){}
     }
+    if(!enviado){ form.submit(); setTimeout(showThanks,1500); return; }
+    showThanks();
   });
 })();
 </script>
