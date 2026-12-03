@@ -235,7 +235,8 @@
   var destino='blog';
   try{var d=new URLSearchParams(location.search).get('destino');if(d && /^[a-z0-9-]{1,60}$/.test(d)) destino=d;}catch(e){}
   var urlDestino='/'+destino+'/';
-  try{ if(localStorage.getItem('iaenmiaula_registro')==='ok' && destino!=='blog'){ location.replace(urlDestino); return; } }catch(e){}
+  /* Quien ya se registró en este navegador entra directo, sin ver el formulario ni registrarse otra vez */
+  try{ if(localStorage.getItem('iaenmiaula_registro')==='ok'){ location.replace(urlDestino); return; } }catch(e){}
 
   function showThanks(){
     try{localStorage.setItem('iaenmiaula_registro','ok');}catch(e){}
