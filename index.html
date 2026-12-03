@@ -63,13 +63,16 @@
   .gate-h1 .subr svg{position:absolute;left:0;bottom:-10px;width:100%;height:14px}
   .gate-robi{justify-self:center;width:min(300px,70%)}
   .gate-robi svg{width:100%;height:auto;display:block}
-  .access-card{max-width:640px;margin-top:28px;padding:30px 32px 22px;background:#fff;border:2px solid var(--linea);border-radius:28px;box-shadow:0 10px 30px rgba(27,43,52,.07)}
+  .access-card{margin-top:28px;padding:30px 32px 22px;background:#fff;border:2px solid var(--linea);border-radius:28px;box-shadow:0 10px 30px rgba(27,43,52,.07)}
   .access-card>p{margin:0 0 22px;color:var(--tinta-suave)}
-  .access-form{display:grid;gap:12px}
+  .access-form{display:grid;gap:14px 18px;grid-template-columns:repeat(3,1fr)}
+  .access-form>*{grid-column:1/-1}
+  .access-form>.access-label{grid-column:auto}
+  .access-submit{max-width:420px;justify-self:start}
   .access-label{display:grid;gap:5px;font-weight:700;font-size:14.5px;color:var(--tinta)}
   .access-input{width:100%;padding:10px 13px;border:1px solid #DCD3C2;border-radius:10px;background:#fff;color:var(--tinta);font:600 15.5px var(--texto)}
   .access-input:focus{outline:3px solid rgba(31,111,139,.15);border-color:var(--petroleo)}
-  .access-consent{display:flex;align-items:flex-start;gap:9px;color:var(--tinta-suave);font-size:12.5px;line-height:1.45}
+  .access-consent{display:flex;align-items:flex-start;gap:9px;color:var(--tinta-suave);font-size:14px;line-height:1.5}
   .access-consent input{flex:0 0 auto;width:16px;height:16px;margin:2px 0 0;accent-color:var(--petroleo)}
   .access-submit{width:100%;margin-top:4px;border:0;border-radius:999px;padding:12px 20px;background:var(--coral);color:#fff;font:800 16px var(--titulos);cursor:pointer;box-shadow:0 3px 0 var(--coral-sombra)}
   .access-submit:hover{background:#F57A6B}
@@ -82,7 +85,7 @@
   .social svg{width:22px;height:22px;flex:0 0 auto}
   .access-spam{padding:14px 16px;border:2px solid #F2B544;border-radius:14px;background:#fff;color:var(--tinta)!important}
   .access-trap{position:absolute!important;left:-10000px!important;width:1px!important;height:1px!important;overflow:hidden!important}
-  @media(max-width:760px){.gate-hero{grid-template-columns:1fr}.gate-robi{order:-1;width:170px;justify-self:start}.gate-marca{text-align:left}.gate-h1 .subr{white-space:normal}.access-card{padding:22px 18px 18px}.gate-wrap{padding:0 16px}.gate-head{padding-top:24px}}
+  @media(max-width:760px){.gate-hero{grid-template-columns:1fr}.gate-robi{order:-1;width:170px;justify-self:start}.gate-marca{text-align:left}.gate-h1 .subr{white-space:normal}.access-card{padding:22px 18px 18px}.access-form{grid-template-columns:1fr}.access-submit{max-width:none}.gate-wrap{padding:0 16px}.gate-head{padding-top:24px}}
 
   /* Cabecera */
   header{padding:44px 0 8px}
