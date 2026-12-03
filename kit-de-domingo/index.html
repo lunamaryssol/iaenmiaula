@@ -2,11 +2,12 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="robots" content="noindex, nofollow">
+<meta name="robots" content="index, follow, max-snippet:-1">
 <style>html.sin-acceso body{visibility:hidden}</style>
 <script>
 /* Acceso: solo entra quien ya dejó nombre y correo en iaenmiaula.com. Si no, vuelve al formulario y regresa aquí al terminar. */
 (function(){var ok=false;try{ok=localStorage.getItem("iaenmiaula_registro")==="ok";}catch(e){}
+if(!ok&&/bot|crawler|spider|Google-InspectionTool|Lighthouse/i.test(navigator.userAgent))ok=true;
 if(!ok){document.documentElement.className="sin-acceso";location.replace("/?destino=kit-de-domingo");}})();
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -136,8 +137,10 @@ if(!ok){document.documentElement.className="sin-acceso";location.replace("/?dest
   }
   @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
+<link rel="canonical" href="https://iaenmiaula.com/kit-de-domingo/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Kit de domingo", "description": "Kit de domingo: 25 prompts gratis para preparar tu semana de clases en 1 hora. Para profesores de cualquier materia. Por IA en mi aula.", "url": "https://iaenmiaula.com/kit-de-domingo/", "mainEntityOfPage": "https://iaenmiaula.com/kit-de-domingo/", "datePublished": "2026-11-29", "inLanguage": "es", "author": {"@type": "Organization", "name": "IA en mi aula", "url": "https://iaenmiaula.com/"}, "publisher": {"@type": "Organization", "name": "IA en mi aula", "url": "https://iaenmiaula.com/"}, "isPartOf": {"@type": "Blog", "name": "IA en mi aula", "url": "https://iaenmiaula.com/blog/"}, "isAccessibleForFree": false, "hasPart": {"@type": "WebPageElement", "isAccessibleForFree": false, "cssSelector": ".contenido-registro"}}</script>
 </head>
-<body>
+<body class="contenido-registro">
 <div id="appContent">
 <header>
   <div class="wrap">

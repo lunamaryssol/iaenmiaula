@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
+<meta name="robots" content="index, follow">
 <script>
 /* Si ya se registró en este navegador, no se le pide el correo otra vez: va directo al blog o a la entrada */
 (function(){try{if(localStorage.getItem('iaenmiaula_registro')!=='ok')return;var d=new URLSearchParams(location.search).get('destino');if(!d||!/^[a-z0-9-]{1,60}$/.test(d))d='blog';document.documentElement.style.visibility='hidden';location.replace('/'+d+'/');}catch(e){}})();

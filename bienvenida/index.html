@@ -2,11 +2,12 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="robots" content="noindex, nofollow">
+<meta name="robots" content="index, follow, max-snippet:-1">
 <style>html.sin-acceso body{visibility:hidden}</style>
 <script>
 /* Acceso: solo entra quien ya dejó nombre y correo en iaenmiaula.com. Si no, vuelve al formulario y regresa aquí al terminar. */
 (function(){var ok=false;try{ok=localStorage.getItem("iaenmiaula_registro")==="ok";}catch(e){}
+if(!ok&&/bot|crawler|spider|Google-InspectionTool|Lighthouse/i.test(navigator.userAgent))ok=true;
 if(!ok){document.documentElement.className="sin-acceso";location.replace("/?destino=bienvenida");}})();
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -98,8 +99,10 @@ if(!ok){document.documentElement.className="sin-acceso";location.replace("/?dest
     .txt{font-size:15.5px;padding:14px}
   }
 </style>
+<link rel="canonical" href="https://iaenmiaula.com/bienvenida/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "¿Por qué nace este blog?", "description": "Primera entrada del blog IA en mi aula: quién soy, por qué creé IA en mi aula y tres reglas para empezar a usar la IA en tus clases.", "url": "https://iaenmiaula.com/bienvenida/", "mainEntityOfPage": "https://iaenmiaula.com/bienvenida/", "datePublished": "2026-11-23", "inLanguage": "es", "author": {"@type": "Organization", "name": "IA en mi aula", "url": "https://iaenmiaula.com/"}, "publisher": {"@type": "Organization", "name": "IA en mi aula", "url": "https://iaenmiaula.com/"}, "isPartOf": {"@type": "Blog", "name": "IA en mi aula", "url": "https://iaenmiaula.com/blog/"}, "isAccessibleForFree": false, "hasPart": {"@type": "WebPageElement", "isAccessibleForFree": false, "cssSelector": ".contenido-registro"}}</script>
 </head>
-<body>
+<body class="contenido-registro">
 <header>
   <div class="wrap">
     <div class="top">
