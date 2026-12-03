@@ -3,6 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+/* Si ya se registró en este navegador, no se le pide el correo otra vez: va directo al blog o a la entrada */
+(function(){try{if(localStorage.getItem('iaenmiaula_registro')!=='ok')return;var d=new URLSearchParams(location.search).get('destino');if(!d||!/^[a-z0-9-]{1,60}$/.test(d))d='blog';document.documentElement.style.visibility='hidden';location.replace('/'+d+'/');}catch(e){}})();
+</script>
 <title>Prompts gratis para preparar tus clases con IA · IA en mi aula</title>
 <meta name="description" content="Prompts listos para copiar y el paso a paso para preparar mejores clases en menos tiempo con IA, aunque la tecnología no sea lo tuyo. Gratis, para profes de cualquier materia.">
 <meta property="og:type" content="website">
@@ -46,28 +50,34 @@
   /* Acceso al kit */
   [hidden]{display:none!important}
   .access-notice{max-width:1040px;margin:14px auto;padding:12px 18px;border:1px solid #F2B544;border-radius:14px;background:#FFF3D5;color:#1B2B34;font-size:15px}
-  .access-gate{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;overflow-y:auto;padding:24px;background:#fff}
-  .access-card{width:min(100%,520px);padding:30px;background:#fff;border:2px solid var(--linea);border-radius:28px;box-shadow:0 14px 40px rgba(27,43,52,.12)}
-  .access-card h1{margin:0 0 22px;font-size:clamp(28px,6vw,38px)}
+  .access-gate{position:fixed;inset:0;z-index:10000;display:flex;flex-direction:column;align-items:center;overflow-y:auto;padding:0 20px 40px;background:#fff}
+  .gate-head{width:100%;max-width:1040px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;padding:28px 2px 0}
+  .gate-pill{display:inline-block;background:var(--mostaza);color:var(--tinta);font:600 14px var(--titulos);padding:7px 16px;border-radius:999px}
+  .gate-marca{display:flex;align-items:center;gap:12px;font:600 15px/1.3 var(--titulos);color:var(--tinta)}
+  .gate-marca small{display:block;font:400 14px var(--texto);color:var(--tinta-suave)}
+  .gate-marca svg{width:54px;height:54px;flex:none}
+  .gate-centro{flex:1;display:flex;align-items:center;justify-content:center;width:100%;padding-top:28px}
+  .access-card{width:min(100%,430px);padding:28px 28px 22px;background:#fff;border:1px solid var(--linea);border-radius:20px;box-shadow:0 8px 28px rgba(27,43,52,.08)}
+  .access-card h1{margin:0 0 20px;font-size:clamp(23px,5vw,27px);line-height:1.2;letter-spacing:-.3px}
   .access-card>p{margin:0 0 22px;color:var(--tinta-suave)}
-  .access-form{display:grid;gap:14px}
-  .access-label{display:grid;gap:6px;font-weight:700}
-  .access-input{width:100%;padding:13px 15px;border:2px solid var(--linea);border-radius:14px;background:#fff;color:var(--tinta);font:600 17px var(--texto)}
-  .access-input:focus{outline:3px solid rgba(31,111,139,.2);border-color:var(--petroleo)}
-  .access-consent{display:flex;align-items:flex-start;gap:10px;color:var(--tinta-suave);font-size:14px;line-height:1.45}
-  .access-consent input{flex:0 0 auto;width:20px;height:20px;margin:2px 0 0;accent-color:var(--petroleo)}
-  .access-submit{width:100%;border:0;border-radius:999px;padding:14px 20px;background:var(--coral);color:#fff;font:800 17px var(--titulos);cursor:pointer;box-shadow:0 4px 0 var(--coral-sombra)}
+  .access-form{display:grid;gap:12px}
+  .access-label{display:grid;gap:5px;font-weight:700;font-size:14.5px;color:var(--tinta)}
+  .access-input{width:100%;padding:10px 13px;border:1px solid #DCD3C2;border-radius:10px;background:#fff;color:var(--tinta);font:600 15.5px var(--texto)}
+  .access-input:focus{outline:3px solid rgba(31,111,139,.15);border-color:var(--petroleo)}
+  .access-consent{display:flex;align-items:flex-start;gap:9px;color:var(--tinta-suave);font-size:12.5px;line-height:1.45}
+  .access-consent input{flex:0 0 auto;width:16px;height:16px;margin:2px 0 0;accent-color:var(--petroleo)}
+  .access-submit{width:100%;margin-top:4px;border:0;border-radius:999px;padding:12px 20px;background:var(--coral);color:#fff;font:800 16px var(--titulos);cursor:pointer;box-shadow:0 3px 0 var(--coral-sombra)}
   .access-submit:hover{background:#F57A6B}
   .access-submit:disabled{opacity:.65;cursor:wait}
   .access-status{min-height:24px;margin:0;color:var(--tinta-suave);font-size:14px}
-  .access-foot{margin:18px 0 0!important;font-size:14px}
+  .access-foot{margin:16px 0 0!important;font-size:13px;color:var(--tinta-suave);text-align:center}
   .social{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin:20px 0 0}
   .social a{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border:2px solid var(--linea);border-radius:999px;background:#fff;color:var(--petroleo);font:800 15px var(--titulos);text-decoration:none}
   .social a:hover{border-color:var(--petroleo)}
   .social svg{width:22px;height:22px;flex:0 0 auto}
   .access-spam{padding:14px 16px;border:2px solid #F2B544;border-radius:14px;background:#fff;color:var(--tinta)!important}
   .access-trap{position:absolute!important;left:-10000px!important;width:1px!important;height:1px!important;overflow:hidden!important}
-  @media(max-width:560px){.access-card{padding:24px 20px}}
+  @media(max-width:560px){.access-card{padding:22px 18px 18px}.gate-head{padding-top:20px}.gate-marca svg{width:46px;height:46px}.gate-centro{padding-top:20px}}
 
   /* Cabecera */
   header{padding:44px 0 8px}
@@ -181,8 +191,30 @@
 </head>
 <body>
 <div id="accessGate" class="access-gate" role="dialog" aria-modal="true" aria-labelledby="accessTitle">
+  <header class="gate-head">
+    <span class="gate-pill">Blog · IA para profes</span>
+    <div class="gate-marca">
+      <svg viewBox="40 30 230 245" aria-hidden="true">
+        <circle cx="160" cy="150" r="112" fill="#FFF1CC"/>
+        <rect x="145" y="42" width="10" height="34" rx="5" fill="#1F6F8B"/>
+        <circle cx="150" cy="38" r="15" fill="#F26B5B"/>
+        <rect x="82" y="72" width="136" height="110" rx="38" fill="#1F6F8B"/>
+        <rect x="100" y="94" width="100" height="66" rx="26" fill="#fff"/>
+        <circle cx="127" cy="123" r="9" fill="#1B2B34"/><circle cx="173" cy="123" r="9" fill="#1B2B34"/>
+        <circle cx="124" cy="120" r="3" fill="#fff"/><circle cx="170" cy="120" r="3" fill="#fff"/>
+        <circle cx="107" cy="143" r="7" fill="#F26B5B" opacity=".45"/><circle cx="193" cy="143" r="7" fill="#F26B5B" opacity=".45"/>
+        <path d="M135 142 q15 13 30 0" fill="none" stroke="#F26B5B" stroke-width="5" stroke-linecap="round"/>
+        <rect x="102" y="192" width="96" height="78" rx="30" fill="#1F6F8B"/>
+        <circle cx="150" cy="231" r="14" fill="#F2B544"/>
+        <rect x="52" y="200" width="30" height="16" rx="8" fill="#1F6F8B" transform="rotate(-30 67 208)"/>
+        <rect x="218" y="196" width="30" height="16" rx="8" fill="#1F6F8B" transform="rotate(30 233 204)"/>
+      </svg>
+      <div>IA en mi aula<small>Prepara mejores clases y en menos tiempo</small></div>
+    </div>
+  </header>
+  <div class="gate-centro">
   <section class="access-card" id="accessCard">
-    <h1 id="accessTitle">¿A qué correo te lo envío?</h1>
+    <h1 id="accessTitle">¿A qué correo te envío el prompt?</h1>
     <form id="accessForm" class="access-form" action="https://script.google.com/macros/s/AKfycbwG14bnZrNBKEKQmKyD9rfXTcR16jgW8bVlv5ruv1fV9HpSeElGNkBT8wyL9Pj44H7N/exec" method="post" target="registrationFrame">
       <label class="access-label" for="accessName">Nombre
         <input class="access-input" id="accessName" name="nombre" type="text" maxlength="120" autocomplete="name" required>
@@ -210,6 +242,7 @@
     </form>
     <p class="access-foot">IA en mi aula · La IA ayuda, el profe decide.</p>
   </section>
+  </div>
 </div>
 <iframe name="registrationFrame" id="registrationFrame" title="Respuesta del registro" style="position:absolute;left:-10000px;width:1px;height:1px;border:0;opacity:0;pointer-events:none;"></iframe>
 <script>
