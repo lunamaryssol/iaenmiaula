@@ -4,7 +4,7 @@
   var E={
     'bienvenida':['Lanzamiento','¿Por qué nace este blog?'],
     'primeros-prompts':['Empieza aquí','Tus primeros prompts para preparar clases con IA'],
-    'ficha-de-tu-clase':['Prompts','Haz que la IA te entreviste y crea la ficha de tu clase'],
+    'ficha-de-tu-clase':['Empieza aquí','Haz que la IA te entreviste y crea la ficha de tu clase'],
     'clase-completa-con-ia':['Clase en 20 minutos','Preparo una clase completa con IA: los 6 prompts'],
     'planificar-la-semana':['Prompts','El prompt que uso cada semana para planificar mis clases'],
     'errores-con-la-ia':['Prompts','7 errores que me hacían perder tiempo con la IA (y el prompt que los evita)'],
