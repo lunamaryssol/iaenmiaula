@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<style>html.sin-acceso body{visibility:hidden}</style>
+<script>
+/* Acceso: solo entra quien ya dejó nombre y correo en iaenmiaula.com. Si no, vuelve al formulario y regresa aquí al terminar. */
+(function(){var ok=false;try{ok=localStorage.getItem("iaenmiaula_registro")==="ok";}catch(e){}
+if(!ok){document.documentElement.className="sin-acceso";location.replace("/?destino=ficha-de-tu-clase");}})();
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Haz que la IA te entreviste y crea la ficha de tu clase · IA en mi aula</title>
+<meta name="description" content="El prompt para que la IA te entreviste y cree la ficha de tu clase, con el paso a paso para usarla en ChatGPT, Gemini o Claude. Para profesores de cualquier materia.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Poppins:wght@600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/blog/entrada.css">
+</head>
+<body>
+<div id="appContent">
+<header>
+  <div class="wrap">
+    <div class="top">
+      <a class="volver" href="/blog/">← Profe al día · el blog</a>
+      <div class="marca">Entrada del blog<small>3 de diciembre de 2026 · Lectura de 7 min</small></div>
+    </div>
+    <div class="hero">
+      <div>
+        <p class="kicker">Para que la IA deje de darte respuestas genéricas</p>
+        <h1>Haz que la IA te entreviste y crea <span class="subr">la ficha de tu clase
+          <svg viewBox="0 0 300 14" preserveAspectRatio="none" aria-hidden="true"><path d="M3 9 C 30 2, 55 13, 85 7 S 140 3, 170 8 S 235 12, 297 5" fill="none" stroke="#F26B5B" stroke-width="4" stroke-linecap="round"/></svg>
+        </span></h1>
+        <p class="lead">Un documento corto que pegas al empezar cualquier chat, para no explicarle todo cada vez. Y no lo escribes tú: la IA te hace las preguntas.</p>
+      </div>
+      <div class="robi" aria-hidden="true">
+        <svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="170" cy="150" r="125" fill="#FFF1CC"/>
+          <path d="M40 60 l8 -20 l8 20 l20 8 l-20 8 l-8 20 l-8 -20 l-20 -8z" fill="none" stroke="#1F6F8B" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+          <path d="M262 232 l6 -14 l6 14 l14 6 l-14 6 l-6 14 l-6 -14 l-14 -6z" fill="none" stroke="#F26B5B" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+          <rect x="145" y="42" width="10" height="34" rx="5" fill="#1F6F8B"/>
+          <circle cx="150" cy="38" r="15" fill="#F26B5B"/>
+          <rect x="82" y="72" width="136" height="110" rx="38" fill="#1F6F8B"/>
+          <rect x="100" y="94" width="100" height="66" rx="26" fill="#fff"/>
+          <circle cx="127" cy="123" r="9" fill="#1B2B34"/><circle cx="173" cy="123" r="9" fill="#1B2B34"/>
+          <circle cx="124" cy="120" r="3" fill="#fff"/><circle cx="170" cy="120" r="3" fill="#fff"/>
+          <circle cx="107" cy="143" r="7" fill="#F26B5B" opacity=".45"/><circle cx="193" cy="143" r="7" fill="#F26B5B" opacity=".45"/>
+          <path d="M135 142 q15 13 30 0" fill="none" stroke="#F26B5B" stroke-width="5" stroke-linecap="round"/>
+          <rect x="102" y="192" width="96" height="78" rx="30" fill="#1F6F8B"/>
+          <circle cx="150" cy="231" r="14" fill="#F2B544"/>
+          <rect x="52" y="200" width="30" height="16" rx="8" fill="#1F6F8B" transform="rotate(-30 67 208)"/>
+          <rect x="218" y="196" width="30" height="16" rx="8" fill="#1F6F8B" transform="rotate(30 233 204)"/>
+          <circle cx="262" cy="176" r="16" fill="#F2B544"/><rect x="255" y="190" width="14" height="9" rx="3" fill="#1F6F8B"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="bloque" aria-labelledby="hola">
+    <p class="label">Antes de empezar</p>
+    <h2 id="hola">Hola, profe</h2>
+    <p>Si la IA te da respuestas genéricas, casi siempre le falta lo mismo: saber quién eres y a quién enseñas. Eso se llama <b>contexto</b>.</p>
+    <p>Aquí tienes los 5 prompts del video, completos, y el paso a paso para crear tu ficha, mejorarla, usarla y hacer que ChatGPT la recuerde. Lo hago con ChatGPT gratis y la ficha te sirve igual en Gemini o en Claude.</p>
+    <p class="label" style="margin-top:30px">Lo que necesitas</p>
+    <div class="pasos">
+      <div class="mini"><h3>ChatGPT, Gemini o Claude</h3><p>En la versión gratis. Si nunca usaste ninguna, empieza con ChatGPT: solo necesitas tu correo.</p></div>
+      <div class="mini"><h3>Un documento</h3><p>Google Docs o el que uses, para guardar tu ficha. En el navegador, escribe docs.new y se abre uno nuevo.</p></div>
+      <div class="mini"><h3>15 minutos, una sola vez</h3><p>Para responder la entrevista con calma.</p></div>
+    </div>
+  </section>
+
+  <section class="cat" id="paso-a-paso" aria-labelledby="pap-t">
+    <div class="cathead"><span class="num">6</span><div><h2 id="pap-t">El paso a paso</h2><p>Crea tu ficha una vez y úsala en cada conversación.</p></div><span class="mins">15 min</span></div>
+<article class="card" id="paso-1">
+<div class="hd"><span class="n">1</span><h3>Mira lo que pasa sin contexto</h3></div>
+<p class="uso">Abre un chat temporal (en ChatGPT, botón arriba a la derecha), para que la IA no use nada que ya sepa de ti, y pídele una actividad en una sola frase.</p>
+<div class="prompt"><div class="barra"><i></i><i></i><i></i><span>Copia y pega</span></div><div class="txt">Dame una actividad de 15 minutos para practicar <span class="ph">[el pretérito imperfecto]</span>.</div></div><div class="acciones"><button class="btn copiar" type="button">Copiar prompt</button></div>
+<p class="uso">Te da algo correcto, pero pensado para nadie en particular. ¿Niños o adultos? ¿Ocho estudiantes o cuarenta? ¿Con computadores o solo con el tablero? La IA no lo sabe, así que adivina. Guarda esta respuesta: al final la vas a comparar.</p>
+</article>
+<article class="card" id="paso-2">
+<div class="hd"><span class="n">2</span><h3>Deja que la IA te entreviste</h3></div>
+<p class="uso">Abre un chat nuevo normal y pega este prompt. Cambia tu materia y tu grupo.</p>
+<div class="prompt"><div class="barra"><i></i><i></i><i></i><span>Copia y pega</span></div><div class="txt">Soy profe de <span class="ph">[español]</span> para <span class="ph">[adultos]</span>. Quiero que me entrevistes para crear la ficha de mi clase: un documento corto que voy a pegar al inicio de mis conversaciones con IA. Pregúntame sobre mi materia, mis grupos, cómo enseño, qué recursos tengo y qué me cuesta más. Hazme UNA pregunta a la vez y espera mi respuesta. Máximo <span class="ph">[10]</span> preguntas. Al final, escribe la ficha en una página, con títulos cortos.</div></div><div class="acciones"><button class="btn copiar" type="button">Copiar prompt</button></div>
+<p class="truco"><b>Consejo:</b> La línea más importante es «Hazme UNA pregunta a la vez». Sin ella, te suelta diez preguntas de golpe y parece un formulario. Con ella, se siente como una conversación.</p>
+</article>
+<article class="card" id="paso-3">
+<div class="hd"><span class="n">3</span><h3>Responde como a un colega</h3></div>
+<p class="uso">Frases cortas, sin preocuparte por escribir bonito. Si no sabes algo, escribe «no sé» y sigue.</p>
+<p class="uso">Nunca le escribas datos de tus estudiantes: ni nombres, ni notas, ni nada de su salud o de su familia. Describe al grupo en general, por ejemplo: «doce adultos, casi todos trabajan y vienen cansados por la noche».</p>
+<p class="truco"><b>Consejo:</b> La pregunta que más le sirve es «¿Qué te cuesta más?». Respóndela con toda sinceridad: así la IA sabe en qué ayudarte primero.</p>
+</article>
+<article class="card" id="paso-4">
+<div class="hd"><span class="n">4</span><h3>Mejora tu ficha y guárdala</h3></div>
+<p class="uso">La primera versión no va a quedar perfecta, y no pasa nada. Léela con calma y, si falta algo, pídelo en el mismo chat. Lo que más cambia las respuestas son tus preferencias: lo que a ti te funciona y ninguna IA puede adivinar.</p>
+<div class="prompt"><div class="barra"><i></i><i></i><i></i><span>Copia y pega</span></div><div class="txt">Añade a la ficha que <span class="ph">[mis estudiantes trabajan mejor en parejas]</span> y que <span class="ph">[prefiero actividades sin tecnología]</span>.</div></div><div class="acciones"><button class="btn copiar" type="button">Copiar prompt</button></div>
+<p class="uso">Cuando quede como quieres, cópiala con el botón de copiar y pégala en un documento nuevo con el título «Ficha de mi clase».</p>
+</article>
+<article class="card" id="paso-5">
+<div class="hd"><span class="n">5</span><h3>Úsala: pega la ficha y luego tu petición</h3></div>
+<p class="uso">Abre otro chat temporal. Pega tu ficha y, debajo, la misma petición del paso 1.</p>
+<div class="prompt"><div class="barra"><i></i><i></i><i></i><span>Copia y pega</span></div><div class="txt"><span class="ph">[Pega aquí la ficha de tu clase]</span>
+
+Con esta información, dame una actividad de 15 minutos para practicar <span class="ph">[el pretérito imperfecto]</span>.</div></div><div class="acciones"><button class="btn copiar" type="button">Copiar prompt</button></div>
+<p class="uso">Compara con la respuesta del paso 1. La petición es la misma: lo único nuevo es la ficha. Y esa ficha la pegas igual en ChatGPT, en Gemini o en Claude.</p>
+</article>
+<article class="card" id="paso-6">
+<div class="hd"><span class="n">6</span><h3>Haz que ChatGPT la recuerde</h3></div>
+<p class="uso">El espacio de personalización de ChatGPT es corto, así que primero pídele un resumen en el chat de la entrevista.</p>
+<div class="prompt"><div class="barra"><i></i><i></i><i></i><span>Copia y pega</span></div><div class="txt">Resume la ficha de mi clase en un máximo de 1.000 caracteres.</div></div><div class="acciones"><button class="btn copiar" type="button">Copiar prompt</button></div>
+<p class="uso">Copia el resumen. Ve a Configuración (tu nombre o foto, abajo a la izquierda) y después a Personalización. En el espacio para contarle a ChatGPT más sobre ti, pega el resumen y guarda. Desde ahora, cada chat nuevo empieza sabiendo a quién enseñas. Si usas Gemini o Claude, pega la ficha al inicio y te sirve igual.</p>
+<p class="truco"><b>Consejo:</b> ¿Tienes grupos muy distintos? Haz una ficha por grupo y pega la que toca. Cuando empiece un curso nuevo, abre el documento y actualízala.</p>
+</article>
+  </section>
+
+  <section class="bloque" aria-labelledby="reglas">
+    <p class="label">Antes de llevarlo al aula</p>
+    <h2 id="reglas">Mis 2 reglas de siempre</h2>
+    <div class="pasos" style="grid-template-columns:repeat(2,1fr)">
+      <div class="mini"><h3>Protege a tu grupo</h3><p>Nunca pegues nombres, notas ni datos personales de tus estudiantes. Describe al grupo en general: la IA no necesita más.</p></div>
+      <div class="mini"><h3>Revisa siempre</h3><p>La IA propone y a veces se equivoca, con mucha seguridad. Tú lees, compruebas y decides qué llega a tu clase.</p></div>
+    </div>
+  </section>
+
+  <section class="cierre" aria-label="Siguiente paso">
+    <div>
+      <h2>¿Qué pregunta te costó <span>más responder?</span></h2>
+      <p>Con la ficha lista, todo lo que le pidas a la IA sale pensado para tu grupo. Pruébala ahora preparando una clase completa, paso a paso.</p>
+    </div>
+    <div class="cierre-botones">
+      <a class="cta" href="/clase-completa-con-ia/">Preparar una clase completa</a>
+      <a class="cta secundario" href="https://www.youtube.com/@i.a.para.profesores?sub_confirmation=1" target="_blank" rel="noopener">Ver los videos en YouTube</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap"><a href="/blog/">Profe al día</a> · IA en mi aula · La IA ayuda, el profe decide. · <a href="/politica-tratamiento-datos.html">Política de Tratamiento de Datos Personales</a></div>
+</footer>
+</div>
+<script src="/blog/entrada.js"></script>
+</body>
+</html>
