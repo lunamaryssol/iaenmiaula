@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<style>html.sin-acceso body{visibility:hidden}</style>
+<script>
+/* Acceso: solo entra quien ya dejó nombre y correo en iaenmiaula.com. Si no, vuelve al formulario y regresa aquí al terminar. */
+(function(){var ok=false;try{ok=localStorage.getItem("iaenmiaula_registro")==="ok";}catch(e){}
+if(!ok){document.documentElement.className="sin-acceso";location.replace("/?destino=trabajo-hecho-con-ia");}})();
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Revisa si un trabajo lo hizo la IA: mi método sin detectores · IA en mi aula</title>
+<meta name="description" content="Mi método para revisar en pocos minutos si un trabajo lo hizo la IA, sin detectores: 5 prompts y una conversación de dos minutos. Para profesores de cualquier materia.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Poppins:wght@600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/blog/entrada.css">
+</head>
+<body>
+<div id="appContent">
+<header>
+  <div class="wrap">
+    <div class="top">
+      <a class="volver" href="/blog/">← Profe al día · el blog</a>
+      <div class="marca">Entrada del blog<small>3 de diciembre de 2026 · Lectura de 8 min</small></div>
+    </div>
+    <div class="hero">
+      <div>
+        <p class="kicker">Cuando piensas «esto no lo escribió mi estudiante»</p>
+        <h1>Revisa si un trabajo lo hizo la IA: <span class="subr">mi método sin detectores
+          <svg viewBox="0 0 300 14" preserveAspectRatio="none" aria-hidden="true"><path d="M3 9 C 30 2, 55 13, 85 7 S 140 3, 170 8 S 235 12, 297 5" fill="none" stroke="#F26B5B" stroke-width="4" stroke-linecap="round"/></svg>
+        </span></h1>
+        <p class="lead">Un texto escrito en clase, un chat de IA gratis y una conversación de dos minutos. La IA te ayuda a mirar mejor; la decisión es tuya.</p>
+      </div>
+      <div class="robi" aria-hidden="true">
+        <svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="170" cy="150" r="125" fill="#FFF1CC"/>
+          <path d="M40 60 l8 -20 l8 20 l20 8 l-20 8 l-8 20 l-8 -20 l-20 -8z" fill="none" stroke="#1F6F8B" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+          <path d="M262 232 l6 -14 l6 14 l14 6 l-14 6 l-6 14 l-6 -14 l-14 -6z" fill="none" stroke="#F26B5B" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+          <rect x="145" y="42" width="10" height="34" rx="5" fill="#1F6F8B"/>
+          <circle cx="150" cy="38" r="15" fill="#F26B5B"/>
+          <rect x="82" y="72" width="136" height="110" rx="38" fill="#1F6F8B"/>
+          <rect x="100" y="94" width="100" height="66" rx="26" fill="#fff"/>
+          <circle cx="127" cy="123" r="9" fill="#1B2B34"/><circle cx="173" cy="123" r="9" fill="#1B2B34"/>
+          <circle cx="124" cy="120" r="3" fill="#fff"/><circle cx="170" cy="120" r="3" fill="#fff"/>
+          <circle cx="107" cy="143" r="7" fill="#F26B5B" opacity=".45"/><circle cx="193" cy="143" r="7" fill="#F26B5B" opacity=".45"/>
+          <path d="M135 142 q15 13 30 0" fill="none" stroke="#F26B5B" stroke-width="5" stroke-linecap="round"/>
+          <rect x="102" y="192" width="96" height="78" rx="30" fill="#1F6F8B"/>
+          <circle cx="150" cy="231" r="14" fill="#F2B544"/>
+          <rect x="52" y="200" width="30" height="16" rx="8" fill="#1F6F8B" transform="rotate(-30 67 208)"/>
+          <rect x="218" y="196" width="30" height="16" rx="8" fill="#1F6F8B" transform="rotate(30 233 204)"/>
+          <circle cx="262" cy="176" r="16" fill="#F2B544"/><rect x="255" y="190" width="14" height="9" rx="3" fill="#1F6F8B"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="bloque" aria-labelledby="hola">
+    <p class="label">Antes de empezar</p>
+    <h2 id="hola">Hola, profe</h2>
+    <p>Este método <b>no lo uso con todos los trabajos</b>: me quitaría demasiado tiempo. Lo uso cuando se juntan dos cosas: un trabajo importante, de esos que deciden si alguien aprueba, y una duda de verdad.</p>
+    <p>¿Por qué sin detectores? Porque se equivocan, y con quien menos lo merece. OpenAI retiró su propio detector de textos en 2023 porque acertaba poco. Y un estudio de Stanford de ese mismo año encontró que varios detectores marcaban como hechos con IA más de la mitad de los textos de estudiantes que escribían en inglés como segunda lengua. Los habían escrito ellos. Un porcentaje no es una prueba.</p>
+    <p class="label" style="margin-top:30px">Lo que necesitas</p>
+    <div class="pasos">
+      <div class="mini"><h3>ChatGPT, Gemini o Claude</h3><p>En la versión gratis. Si nunca usaste ninguna, empieza con ChatGPT: solo necesitas tu correo.</p></div>
+      <div class="mini"><h3>Una muestra escrita en clase</h3><p>Un texto corto, sin ayuda, de cada estudiante. Diez minutos bastan.</p></div>
+      <div class="mini"><h3>Un chat temporal</h3><p>Y siempre sin el nombre del estudiante ni datos personales.</p></div>
+    </div>
+  </section>
+
+  <section class="cat" id="paso-a-paso" aria-labelledby="pap-t">
+    <div class="cathead"><span class="num">6</span><div><h2 id="pap-t">El paso a paso</h2><p>Seis pasos: cinco prompts en el mismo chat y una conversación.</p></div><span class="mins">10 min</span></div>
+<article class="card" id="paso-1">
+<div class="hd"><span class="n">1</span><h3>Compara con su texto de clase</h3></div>
+<p class="uso">Pide en clase un texto corto, sin ayuda: esa es tu muestra de cómo escribe de verdad cada estudiante. Cuando una tarea te haga dudar, abre un chat temporal, quita el nombre y pega los dos textos.</p>
+<div class="prompt"><div class="barra"><i></i><i></i><i></i><span>Copia y pega</span></div><div class="txt">Soy profe de <span class="ph">[español]</span> con <span class="ph">[adultos de nivel intermedio]</span>. Te paso dos textos del mismo estudiante. El texto A lo escribió en clase, sin ayuda. El texto B lo entregó como tarea. Compáralos: vocabulario, largo de las frases, tipo de errores y tono. Dime qué diferencias ves, con ejemplos de cada texto. No me digas si lo hizo la IA: solo describe las diferencias.
+
+Texto A: <span class="ph">[pega aquí el texto escrito en clase]</span>
+
+Texto B: <span class="ph">[pega aquí la tarea]</span></div></div><div class="acciones"><button class="btn copiar" type="button">Copiar prompt</button></div>
+<p class="truco"><b>Consejo:</b> Le pido que NO me diga si lo hizo la IA porque tampoco lo sabe: me daría un veredicto con mucha seguridad, aunque se equivoque. Quiero diferencias concretas para mirarlas yo. En historia, la muestra puede ser un párrafo de opinión; en matemáticas, cómo explica un problema con sus palabras.</p>
+</article>
+<article class="card" id="paso-2">
+<div class="hd"><span class="n">2</span><h3>Busca lo genérico</h3></div>
+<p class="uso">La mayor señal de alerta: un texto que podría haber escrito cualquiera. «Una experiencia verdaderamente enriquecedora» suena bien y no cuenta nada. «Comimos un pescado frito en la playa y fue lo mejor del viaje» sí lo vivió alguien. En el mismo chat:</p>
+<div class="prompt"><div class="barra"><i></i><i></i><i></i><span>Copia y pega</span></div><div class="txt">En el texto B, señala las frases generales que podrían estar en el trabajo de cualquier persona, y las partes donde el estudiante cuenta algo personal o concreto.</div></div><div class="acciones"><button class="btn copiar" type="button">Copiar prompt</button></div>
+<p class="truco"><b>Consejo:</b> Es solo una señal: te dice dónde mirar. Un estudiante también puede haber mejorado. En ciencias pasa igual: un informe sin los datos de su propio experimento.</p>
+</article>
+<article class="card" id="paso-3">
+<div class="hd"><span class="n">3</span><h3>Comprueba datos y fuentes</h3></div>
+<p class="uso">La IA puede inventar libros, autores y fechas que suenan muy reales. En el mismo chat:</p>
+<div class="prompt"><div class="barra"><i></i><i></i><i></i><span>Copia y pega</span></div><div class="txt">Haz una lista de los datos, fechas, nombres y fuentes del texto B que debo comprobar antes de ponerle nota.</div></div><div class="acciones"><button class="btn copiar" type="button">Copiar prompt</button></div>
+<p class="uso">Empieza por lo más fácil de buscar: una fecha, un nombre, el título de un libro. Si un libro no existe, ya tienes algo concreto de qué hablar. Si todo es correcto, pasa al siguiente paso.</p>
+</article>
+<article class="card" id="paso-4">
+<div class="hd"><span class="n">4</span><h3>Prepara tres preguntas sobre su texto</h3></div>
+<p class="uso">En el mismo chat:</p>
+<div class="prompt"><div class="barra"><i></i><i></i><i></i><span>Copia y pega</span></div><div class="txt">Escribe <span class="ph">[3]</span> preguntas cortas que pueda hacerle al estudiante, en <span class="ph">[2 minutos]</span>, sobre su propio texto B. Que solo pueda responderlas bien quien lo escribió y lo entendió. Que sean para <span class="ph">[un nivel intermedio]</span>.</div></div><div class="acciones"><button class="btn copiar" type="button">Copiar prompt</button></div>
+<p class="truco"><b>Consejo:</b> La que mejor funciona le pide explicar una frase de su propio texto: «¿Qué quisiste decir con “sumergirme en la riqueza cultural”?». En matemáticas: «¿Por qué hiciste este paso aquí?».</p>
+</article>
+<article class="card" id="paso-5">
+<div class="hd"><span class="n">5</span><h3>Háblalo sin acusar</h3></div>
+<p class="uso">Nunca empieces con «esto lo hiciste con ChatGPT». Si te equivocas, pierdes su confianza; y si tienes razón, lo más probable es que lo niegue. Empieza así:</p>
+<p class="uso"><b>«Me interesó mucho tu texto. Cuéntame cómo lo escribiste.»</b></p>
+<p class="uso">Luego haz tus tres preguntas y escucha. Si te dice que usó la IA, pídele que lo rehaga en clase y hablen de cuándo sí puede usarla y cuándo no. Si tu institución tiene una norma para esto, sigue esa norma.</p>
+</article>
+<article class="card" id="paso-6">
+<div class="hd"><span class="n">6</span><h3>Pide el proceso desde la tarea</h3></div>
+<p class="uso">La mejor revisión empieza antes de pedir el trabajo. Abre otro chat y pídele a la IA que rediseñe tu tarea.</p>
+<div class="prompt"><div class="barra"><i></i><i></i><i></i><span>Copia y pega</span></div><div class="txt">Soy profe de <span class="ph">[español]</span> con <span class="ph">[adultos de nivel intermedio]</span>. Reescribe esta tarea para que <span class="ph">[el borrador se empiece en clase]</span> y <span class="ph">[el estudiante cuente algo de su propia experiencia que no esté en internet]</span>: <span class="ph">[Escribe un texto sobre tu último viaje.]</span></div></div><div class="acciones"><button class="btn copiar" type="button">Copiar prompt</button></div>
+<p class="truco"><b>Consejo:</b> No evita del todo que usen la IA, pero ya no puede hacerla por ellos, y tú tienes un borrador para comparar. En historia: «entrevista a alguien de tu familia». En ciencias: «con los datos de tu experimento en clase».</p>
+</article>
+  </section>
+
+  <section class="bloque" aria-labelledby="reglas">
+    <p class="label">Antes de llevarlo al aula</p>
+    <h2 id="reglas">Mis 2 reglas de siempre</h2>
+    <div class="pasos" style="grid-template-columns:repeat(2,1fr)">
+      <div class="mini"><h3>Protege a tu grupo</h3><p>Nunca pegues nombres, notas ni datos personales de tus estudiantes. Describe al grupo en general: la IA no necesita más.</p></div>
+      <div class="mini"><h3>Revisa siempre</h3><p>La IA propone y a veces se equivoca, con mucha seguridad. Tú lees, compruebas y decides qué llega a tu clase.</p></div>
+    </div>
+  </section>
+
+  <section class="cierre" aria-label="Siguiente paso">
+    <div>
+      <h2>¿Tú cómo lo <span>revisas hoy?</span></h2>
+      <p>En cada prompt le expliqué a la IA quién es mi grupo y su nivel. Si no quieres escribírselo cada vez, crea la ficha de tu clase con una entrevista que te hace la IA.</p>
+    </div>
+    <div class="cierre-botones">
+      <a class="cta" href="/ficha-de-tu-clase/">Crear la ficha de mi clase</a>
+      <a class="cta secundario" href="https://www.youtube.com/@i.a.para.profesores?sub_confirmation=1" target="_blank" rel="noopener">Ver los videos en YouTube</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap"><a href="/blog/">Profe al día</a> · IA en mi aula · La IA ayuda, el profe decide. · <a href="/politica-tratamiento-datos.html">Política de Tratamiento de Datos Personales</a></div>
+</footer>
+</div>
+<script src="/blog/entrada.js"></script>
+</body>
+</html>
