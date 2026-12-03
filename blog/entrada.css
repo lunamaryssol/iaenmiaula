@@ -133,7 +133,7 @@ footer{padding:0 0 46px;text-align:center;color:var(--tinta-suave);font-size:15p
 .regla .ico-mini{width:54px;height:54px}
 .ico-cierre{flex:none;width:96px;height:96px}
 @media (max-width:760px){.robi.portada{width:100%;justify-self:stretch}.robi-mini{width:70px;height:70px;left:-6px}.card .hd .ico{width:56px;height:56px}.ico-cierre{width:72px;height:72px}}
-.cierre-video{display:grid;grid-template-columns:minmax(200px,40%) 1fr;gap:28px;align-items:center}
-.cierre-video .ico-cierre{width:100%;height:auto;max-width:320px;justify-self:center}
-.cierre-video .cierre-texto{display:flex;flex-direction:column;gap:22px;align-items:flex-start}
-@media (max-width:760px){.cierre-video{grid-template-columns:1fr;gap:18px}.cierre-video .ico-cierre{width:220px;height:auto}.cierre-video .cierre-texto .cierre-botones{width:100%}}
+.cierre-video{display:grid;grid-template-columns:minmax(240px,45%) 1fr;gap:24px;align-items:stretch}
+.cierre-video .ico-cierre{width:100%;height:100%;min-height:240px;max-width:none;object-fit:contain;justify-self:stretch;align-self:stretch}
+.cierre-video .cierre-texto{display:flex;flex-direction:column;gap:22px;align-items:flex-start;justify-content:center}
+@media (max-width:760px){.cierre-video{grid-template-columns:1fr;gap:18px}.cierre-video .ico-cierre{width:100%;height:auto;min-height:0;max-width:380px;justify-self:center}.cierre-video .cierre-texto .cierre-botones{width:100%}}
