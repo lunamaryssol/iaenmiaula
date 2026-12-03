@@ -2,11 +2,12 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="robots" content="noindex, nofollow">
+<meta name="robots" content="index, follow, max-snippet:-1">
 <style>html.sin-acceso body{visibility:hidden}</style>
 <script>
 /* Acceso: solo entra quien ya dejó nombre y correo en iaenmiaula.com. Si no, vuelve al formulario y regresa aquí al terminar. */
 (function(){var ok=false;try{ok=localStorage.getItem("iaenmiaula_registro")==="ok";}catch(e){}
+if(!ok&&/bot|crawler|spider|Google-InspectionTool|Lighthouse/i.test(navigator.userAgent))ok=true;
 if(!ok){document.documentElement.className="sin-acceso";location.replace("/?destino=planificar-la-semana");}})();
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -16,8 +17,10 @@ if(!ok){document.documentElement.className="sin-acceso";location.replace("/?dest
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Poppins:wght@600;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/blog/entrada.css">
+<link rel="canonical" href="https://iaenmiaula.com/planificar-la-semana/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "El prompt que uso cada semana para planificar mis clases", "description": "El prompt de cuatro líneas que uso cada semana para planificar mis clases con IA, explicado parte por parte. Para profesores de cualquier materia.", "url": "https://iaenmiaula.com/planificar-la-semana/", "mainEntityOfPage": "https://iaenmiaula.com/planificar-la-semana/", "datePublished": "2026-11-28", "inLanguage": "es", "author": {"@type": "Organization", "name": "IA en mi aula", "url": "https://iaenmiaula.com/"}, "publisher": {"@type": "Organization", "name": "IA en mi aula", "url": "https://iaenmiaula.com/"}, "isPartOf": {"@type": "Blog", "name": "IA en mi aula", "url": "https://iaenmiaula.com/blog/"}, "isAccessibleForFree": false, "hasPart": {"@type": "WebPageElement", "isAccessibleForFree": false, "cssSelector": ".contenido-registro"}}</script>
 </head>
-<body>
+<body class="contenido-registro">
 <div id="appContent">
 <header>
   <div class="wrap">

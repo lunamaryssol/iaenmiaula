@@ -2,11 +2,12 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="robots" content="noindex, nofollow">
+<meta name="robots" content="index, follow, max-snippet:-1">
 <style>html.sin-acceso body{visibility:hidden}</style>
 <script>
 /* Acceso: solo entra quien ya dejó nombre y correo en iaenmiaula.com. Si no, vuelve al formulario y regresa aquí al terminar. */
 (function(){var ok=false;try{ok=localStorage.getItem("iaenmiaula_registro")==="ok";}catch(e){}
+if(!ok&&/bot|crawler|spider|Google-InspectionTool|Lighthouse/i.test(navigator.userAgent))ok=true;
 if(!ok){document.documentElement.className="sin-acceso";location.replace("/?destino=blog");}})();
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -194,8 +195,10 @@ if(!ok){document.documentElement.className="sin-acceso";location.replace("/?dest
     .destacada{grid-template-columns:1fr}
   }
 </style>
+<link rel="canonical" href="https://iaenmiaula.com/blog/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Blog", "name": "IA en mi aula", "url": "https://iaenmiaula.com/blog/", "description": "IA en mi aula: el blog con novedades y herramientas de inteligencia artificial para profesores, explicadas sin tecnicismos.", "inLanguage": "es", "isAccessibleForFree": false, "hasPart": {"@type": "WebPageElement", "isAccessibleForFree": false, "cssSelector": ".contenido-registro"}}</script>
 </head>
-<body>
+<body class="contenido-registro">
 <div id="appContent">
 <header>
   <div class="wrap">
