@@ -3,7 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="robots" content="index, follow, max-snippet:-1">
-<style>html.con-muro,html.con-muro body{overflow:hidden;height:100%}html.con-muro body>*:not(.muro){filter:blur(10px);pointer-events:none;user-select:none}.muro{position:fixed;inset:0;z-index:9999}.muro iframe{width:100%;height:100%;border:0;display:block;background:transparent}</style>
+<style>html.con-muro,html.con-muro body{overflow:hidden;height:100%}html.con-muro body>*:not(.muro){filter:blur(10px);pointer-events:none;user-select:none}.muro{position:fixed;inset:0;z-index:9999}.muro iframe{width:100%;height:100%;border:0;display:block;background:transparent}
+/* Ilustraciones dentro de las entradas */
+.robi.portada{position:relative;width:min(400px,100%)}
+.robi.portada>img:first-child{display:block;width:100%;height:auto;border-radius:28px}
+.robi-mini{position:absolute;left:-14px;bottom:-18px;width:92px;height:92px;transform:rotate(-8deg)}
+.card .hd .ico{margin-left:auto;flex:none;width:72px;height:72px}
+.cathead .ico{flex:none;width:64px;height:64px}
+.ico-mini{display:block;width:60px;height:60px;margin:0 0 8px}
+.regla .ico-mini{width:54px;height:54px}
+.ico-cierre{flex:none;width:96px;height:96px}
+@media (max-width:760px){.robi.portada{width:100%;justify-self:stretch}.robi-mini{width:70px;height:70px;left:-6px}.card .hd .ico{width:56px;height:56px}.ico-cierre{width:72px;height:72px}}
+</style>
 <script>
 /* Muro de registro: el texto completo está en la página (Google lo lee), pero quien no ha dejado nombre y correo ve el formulario encima, con la entrada borrosa detrás. */
 (function(){var ok=false;try{ok=localStorage.getItem("iaenmiaula_registro")==="ok";}catch(e){}
@@ -155,26 +166,7 @@ if(!ok){document.documentElement.classList.add("con-muro");document.addEventList
         </span></h1>
         <p class="lead">Listos para copiar, pegar y rellenar. Sirven para cualquier materia, aunque nunca hayas usado la IA: tú pones tus datos y la IA te devuelve la clase armada.</p>
       </div>
-      <div class="robi" aria-hidden="true">
-        <svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
-          <circle cx="170" cy="150" r="125" fill="#FFF1CC"/>
-          <path d="M40 60 l8 -20 l8 20 l20 8 l-20 8 l-8 20 l-8 -20 l-20 -8z" fill="none" stroke="#1F6F8B" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
-          <path d="M262 232 l6 -14 l6 14 l14 6 l-14 6 l-6 14 l-6 -14 l-14 -6z" fill="none" stroke="#F26B5B" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
-          <rect x="145" y="42" width="10" height="34" rx="5" fill="#1F6F8B"/>
-          <circle cx="150" cy="38" r="15" fill="#F26B5B"/>
-          <rect x="82" y="72" width="136" height="110" rx="38" fill="#1F6F8B"/>
-          <rect x="100" y="94" width="100" height="66" rx="26" fill="#fff"/>
-          <circle cx="127" cy="123" r="9" fill="#1B2B34"/><circle cx="173" cy="123" r="9" fill="#1B2B34"/>
-          <circle cx="124" cy="120" r="3" fill="#fff"/><circle cx="170" cy="120" r="3" fill="#fff"/>
-          <circle cx="107" cy="143" r="7" fill="#F26B5B" opacity=".45"/><circle cx="193" cy="143" r="7" fill="#F26B5B" opacity=".45"/>
-          <path d="M135 142 q15 13 30 0" fill="none" stroke="#F26B5B" stroke-width="5" stroke-linecap="round"/>
-          <rect x="102" y="192" width="96" height="78" rx="30" fill="#1F6F8B"/>
-          <circle cx="150" cy="231" r="14" fill="#F2B544"/>
-          <rect x="52" y="200" width="30" height="16" rx="8" fill="#1F6F8B" transform="rotate(-30 67 208)"/>
-          <rect x="218" y="196" width="30" height="16" rx="8" fill="#1F6F8B" transform="rotate(30 233 204)"/>
-          <circle cx="262" cy="176" r="16" fill="#F2B544"/><rect x="255" y="190" width="14" height="9" rx="3" fill="#1F6F8B"/>
-        </svg>
-      </div>
+      <div class="robi portada" aria-hidden="true"><img src="/img/blog/kit-de-domingo.svg" alt="" width="400" height="250"><img class="robi-mini" src="/img/iconos/robot.svg" alt="" width="90" height="90"></div>
     </div>
   </div>
 </header>
@@ -188,9 +180,9 @@ if(!ok){document.documentElement.classList.add("con-muro");document.addEventList
 
     <p class="label" style="margin-top:30px">Cómo usarlo, en 3 pasos</p>
     <div class="pasos">
-      <div class="mini"><span class="bola">1</span><h3>Copia</h3><p>el prompt que necesitas con el botón «Copiar prompt».</p></div>
-      <div class="mini"><span class="bola">2</span><h3>Rellena</h3><p>lo que está entre <span class="ph">[corchetes]</span> con los datos de tu clase.</p></div>
-      <div class="mini"><span class="bola">3</span><h3>Pégalo</h3><p>en ChatGPT, Gemini o Claude. La versión gratis sirve.</p></div>
+      <div class="mini"><img class="ico-mini" src="/img/iconos/copiar.svg" alt="" width="72" height="72" loading="lazy"><span class="bola">1</span><h3>Copia</h3><p>el prompt que necesitas con el botón «Copiar prompt».</p></div>
+      <div class="mini"><img class="ico-mini" src="/img/iconos/lapiz.svg" alt="" width="72" height="72" loading="lazy"><span class="bola">2</span><h3>Rellena</h3><p>lo que está entre <span class="ph">[corchetes]</span> con los datos de tu clase.</p></div>
+      <div class="mini"><img class="ico-mini" src="/img/iconos/pegar.svg" alt="" width="72" height="72" loading="lazy"><span class="bola">3</span><h3>Pégalo</h3><p>en ChatGPT, Gemini o Claude. La versión gratis sirve.</p></div>
     </div>
 
     <p class="label" style="margin-top:30px">Así lo relleno yo</p>
@@ -213,15 +205,16 @@ Para cada parte indica qué hago yo, qué hacen ellos y cuántos minutos dura.</
 
     <p class="label" style="margin-top:30px">Mis 3 reglas de oro</p>
     <div class="pasos">
-      <div class="mini"><h3>Protege a tu grupo</h3><p>Nunca pegues nombres, notas ni datos personales de tus estudiantes. La IA no los necesita.</p></div>
-      <div class="mini"><h3>Revisa siempre</h3><p>La IA propone y a veces se equivoca. Tú decides qué llega al aula.</p></div>
-      <div class="mini"><h3>Guarda lo que funciona</h3><p>Copia tus prompts ya rellenados en un documento: será tu banco personal.</p></div>
+      <div class="mini"><img class="ico-mini" src="/img/iconos/escudo.svg" alt="" width="72" height="72" loading="lazy"><h3>Protege a tu grupo</h3><p>Nunca pegues nombres, notas ni datos personales de tus estudiantes. La IA no los necesita.</p></div>
+      <div class="mini"><img class="ico-mini" src="/img/iconos/revisar.svg" alt="" width="72" height="72" loading="lazy"><h3>Revisa siempre</h3><p>La IA propone y a veces se equivoca. Tú decides qué llega al aula.</p></div>
+      <div class="mini"><img class="ico-mini" src="/img/iconos/carpeta.svg" alt="" width="72" height="72" loading="lazy"><h3>Guarda lo que funciona</h3><p>Copia tus prompts ya rellenados en un documento: será tu banco personal.</p></div>
     </div>
   </section>
 
   <div id="bloques"></div>
 
   <section class="cierre" aria-label="Cierre">
+    <img class="ico-cierre" src="/img/iconos/robot.svg" alt="" width="96" height="96" loading="lazy">
     <div>
       <h2>¿Cuál vas a probar <span>primero?</span></h2>
       <p>Elige uno solo y úsalo esta semana. Cuando te funcione, prueba el siguiente. Cada domingo irás más rápido.</p>
@@ -245,6 +238,13 @@ El acceso se controla con localStorage (iaenmiaula_registro) y lo marca index.ht
 <script>
 (function(){
   var cats = window.KIT || [];
+  var ICO = {planificar:'calendario',actividades:'dados',evaluar:'lista',adaptar:'niveles',comunicar:'sobre',
+    'Tu semana en una tabla':'calendario','Una clase paso a paso':'pasos','Una unidad completa':'libro','Explicar un tema difícil':'pizarra','Inicio y cierre de clase':'bandera',
+    'Una actividad para cada formato':'dados','Un juego de repaso':'copa','Preguntas para debatir':'conversacion','Un caso de la vida real':'mundo','Renovar una actividad que aburre':'reiniciar',
+    'Un examen corto completo':'lista','Una rúbrica clara':'tabla','Versión A y versión B':'ab','Revisar mis preguntas':'lupa','Ticket de salida':'ticket',
+    'Un texto en tres niveles':'niveles','Una tarea en pasos pequeños':'pasos','Una hoja de apoyo':'documento','Ajustes para una necesidad concreta':'corazon','Retos para quienes terminan antes':'copa',
+    'Retroalimentación a un trabajo':'lapiz','Corregir los errores del grupo':'revisar','Un aviso para las familias':'casa','Un mensaje delicado':'sobre','Comentarios para el informe de notas':'documento'};
+  function ico(k, cls){ return ICO[k] ? '<img class="'+cls+'" src="/img/iconos/'+ICO[k]+'.svg" alt="" width="72" height="72" loading="lazy">' : ''; }
   function esc(s){ return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
   function ph(s){ return esc(s).replace(/\[([^\]]+)\]/g,'<span class="ph">[$1]</span>'); }
   var indice = document.getElementById('indice'), bloques = document.getElementById('bloques'), n = 0;
@@ -254,11 +254,11 @@ El acceso se controla con localStorage (iaenmiaula_registro) y lo marca index.ht
     indice.appendChild(a);
     var sec = document.createElement('section'); sec.className = 'cat'; sec.id = c.key;
     sec.setAttribute('aria-labelledby', c.key + '-t');
-    sec.innerHTML = '<div class="cathead"><span class="num">'+(i+1)+'</span><div><h2 id="'+c.key+'-t">'+esc(c.title)+'</h2><p>'+esc(c.intro)+'</p></div><span class="mins">'+c.mins+' min</span></div>';
+    sec.innerHTML = '<div class="cathead">'+ico(c.key,'ico')+'<span class="num">'+(i+1)+'</span><div><h2 id="'+c.key+'-t">'+esc(c.title)+'</h2><p>'+esc(c.intro)+'</p></div><span class="mins">'+c.mins+' min</span></div>';
     c.prompts.forEach(function(p){
       n++;
       var el = document.createElement('article'); el.className = 'card'; el.id = 'prompt-' + n;
-      el.innerHTML = '<div class="hd"><span class="n">'+n+'</span><h3>'+esc(p.title)+'</h3></div>'+
+      el.innerHTML = '<div class="hd"><span class="n">'+n+'</span><h3>'+esc(p.title)+'</h3>'+ico(p.title,'ico')+'</div>'+
         '<p class="uso">Úsalo para: '+esc(p.use)+'</p>'+
         '<div class="prompt"><div class="barra"><i></i><i></i><i></i><span>Copia y pega</span></div><div class="txt">'+ph(p.prompt)+'</div></div>'+
         '<div class="acciones"><button class="btn" type="button">Copiar prompt</button></div>'+

@@ -122,3 +122,14 @@ footer{padding:0 0 46px;text-align:center;color:var(--tinta-suave);font-size:15p
 @media (max-width:760px){h1 .subr{white-space:normal}}
 .video-0{background:#fff;border:2px solid var(--mostaza);border-radius:16px;padding:14px 18px}
 .video-0 a{color:var(--coral);font-weight:700}
+
+/* Ilustraciones dentro de las entradas */
+.robi.portada{position:relative;width:min(400px,100%)}
+.robi.portada>img:first-child{display:block;width:100%;height:auto;border-radius:28px}
+.robi-mini{position:absolute;left:-14px;bottom:-18px;width:92px;height:92px;transform:rotate(-8deg)}
+.card .hd .ico{margin-left:auto;flex:none;width:72px;height:72px}
+.cathead .ico{flex:none;width:64px;height:64px}
+.ico-mini{display:block;width:60px;height:60px;margin:0 0 8px}
+.regla .ico-mini{width:54px;height:54px}
+.ico-cierre{flex:none;width:96px;height:96px}
+@media (max-width:760px){.robi.portada{width:100%;justify-self:stretch}.robi-mini{width:70px;height:70px;left:-6px}.card .hd .ico{width:56px;height:56px}.ico-cierre{width:72px;height:72px}}
