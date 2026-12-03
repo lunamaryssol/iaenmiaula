@@ -83,6 +83,10 @@ if(!ok){document.documentElement.className="sin-acceso";location.replace("/?dest
   .firma{font:600 17px var(--titulos);color:var(--petroleo)!important;margin-top:16px!important}
   .cta{display:inline-block;margin-top:18px;background:var(--coral);color:#fff;font:800 17px var(--titulos);text-decoration:none;padding:13px 26px;border-radius:999px;box-shadow:0 5px 0 var(--coral-sombra)}
   .cta:hover{background:#F57A6B}
+  .cierre-botones{display:flex;flex-direction:column;gap:14px;margin-top:18px;max-width:420px}
+  .cierre-botones .cta{margin-top:0}
+  .cta.secundario{background:#fff;color:var(--petroleo);border:2.5px solid var(--petroleo);box-shadow:none;font-size:16px;padding:11px 22px}
+  .cta.secundario:hover{background:#FFF1CC}
   footer{padding:0 0 46px;text-align:center;color:var(--tinta-suave);font-size:15px}
 
   @media (max-width:700px){
@@ -158,7 +162,11 @@ Escríbelo en un lenguaje sencillo.</div>
     <p>Cada semana encontrarás aquí una entrada nueva con ideas, prompts y herramientas para que la IA te quite trabajo, no te lo dé.</p>
     <p>Gracias por estar aquí desde el principio. Me hace mucha ilusión acompañarte.</p>
     <p class="firma">— Luna, IA en mi aula</p>
-    <a class="cta" href="/blog/">Ver todas las entradas</a>
+    <div class="cierre-botones">
+      <a class="cta" href="/primeros-prompts/">Empezar con mis primeros prompts</a>
+      <a class="cta secundario" href="https://www.youtube.com/@i.a.para.profesores?sub_confirmation=1" target="_blank" rel="noopener">Ver los videos en YouTube</a>
+      <a class="cta secundario" href="mailto:?subject=Te%20doy%20la%20bienvenida%20a%20IA%20en%20mi%20aula%20%C2%B7%20IA%20en%20mi%20aula&amp;body=Para%20leerlo%20con%20calma%3A%20https%3A//iaenmiaula.com/bienvenida/">Enviarlo a mi correo</a>
+    </div>
   </section>
 </main>
 
