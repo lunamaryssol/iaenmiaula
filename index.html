@@ -46,9 +46,9 @@
   /* Acceso al kit */
   [hidden]{display:none!important}
   .access-notice{max-width:1040px;margin:14px auto;padding:12px 18px;border:1px solid #F2B544;border-radius:14px;background:#FFF3D5;color:#1B2B34;font-size:15px}
-  .access-gate{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;overflow-y:auto;padding:24px;background:var(--crema)}
+  .access-gate{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;overflow-y:auto;padding:24px;background:#fff}
   .access-card{width:min(100%,520px);padding:30px;background:#fff;border:2px solid var(--linea);border-radius:28px;box-shadow:0 14px 40px rgba(27,43,52,.12)}
-  .access-card h1{margin:22px 0 10px;font-size:clamp(28px,6vw,38px)}
+  .access-card h1{margin:0 0 22px;font-size:clamp(28px,6vw,38px)}
   .access-card>p{margin:0 0 22px;color:var(--tinta-suave)}
   .access-form{display:grid;gap:14px}
   .access-label{display:grid;gap:6px;font-weight:700}
@@ -182,9 +182,7 @@
 <body>
 <div id="accessGate" class="access-gate" role="dialog" aria-modal="true" aria-labelledby="accessTitle">
   <section class="access-card" id="accessCard">
-    <span class="pill">Comunidad de profes · Gratis</span>
-    <h1 id="accessTitle">Únete a nuestra comunidad</h1>
-    <p>Recibe herramientas y talleres para implementar en tu aula.</p>
+    <h1 id="accessTitle">¿A qué correo te lo envío?</h1>
     <form id="accessForm" class="access-form" action="https://script.google.com/macros/s/AKfycbwG14bnZrNBKEKQmKyD9rfXTcR16jgW8bVlv5ruv1fV9HpSeElGNkBT8wyL9Pj44H7N/exec" method="post" target="registrationFrame">
       <label class="access-label" for="accessName">Nombre
         <input class="access-input" id="accessName" name="nombre" type="text" maxlength="120" autocomplete="name" required>
@@ -207,13 +205,12 @@
       <label class="access-trap" aria-hidden="true">Sitio web
         <input name="website" type="text" tabindex="-1" autocomplete="off">
       </label>
-      <button class="access-submit" id="accessSubmit" type="submit">Unirme gratis</button>
+      <button class="access-submit" id="accessSubmit" type="submit">Quiero recibirlo</button>
       <p class="access-status" id="accessStatus" role="status" aria-live="polite"></p>
     </form>
     <p class="access-foot">IA en mi aula · La IA ayuda, el profe decide.</p>
   </section>
   <section class="access-card" id="accessThanks" hidden>
-    <span class="pill">Comunidad de profes · Gratis</span>
     <h1>¡Listo, ya estás dentro!</h1>
     <p>Guardamos tu correo (<b id="thanksEmail"></b>).</p>
     <p class="access-spam">Te llevamos a <b>Profe al día</b>, el blog con novedades y herramientas de inteligencia artificial para profes.</p>
