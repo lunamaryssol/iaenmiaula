@@ -61,6 +61,8 @@
   .gate-h1{font-family:var(--titulos);font-weight:800;color:var(--petroleo);font-size:clamp(32px,5.4vw,50px);line-height:1.1;margin:0 0 14px;letter-spacing:-.5px}
   .gate-h1 .subr{position:relative;white-space:nowrap}
   .gate-h1 .subr svg{position:absolute;left:0;bottom:-10px;width:100%;height:14px}
+  .gate-texto{font-size:19px;line-height:1.55;color:var(--tinta);margin:18px 0 0;max-width:600px}
+  .gate-texto.fuerte{font:700 20px var(--titulos);color:var(--coral);margin-top:12px}
   .gate-robi{justify-self:center;width:min(300px,70%)}
   .gate-robi svg{width:100%;height:auto;display:block}
   .access-card{margin-top:28px;padding:30px 32px 22px;background:#fff;border:2px solid var(--linea);border-radius:28px;box-shadow:0 10px 30px rgba(27,43,52,.07)}
@@ -207,9 +209,11 @@
   <div class="gate-hero">
     <div>
       <p class="gate-kicker">Hola, profe</p>
-      <h1 id="accessTitle" class="gate-h1">¿A qué correo te envío <span class="subr">el prompt?
+      <h1 id="accessTitle" class="gate-h1">Te doy la bienvenida al blog <span class="subr">IA en mi aula
         <svg viewBox="0 0 300 14" preserveAspectRatio="none" aria-hidden="true"><path d="M3 9 C 30 2, 55 13, 85 7 S 140 3, 170 8 S 235 12, 297 5" fill="none" stroke="#F26B5B" stroke-width="4" stroke-linecap="round"/></svg>
       </span></h1>
+      <p class="gate-texto">Aquí ponemos la IA al alcance de todos: fácil de usar y sin tecnicismos, para que prepares mejores clases en menos tiempo y recuperes tu domingo.</p>
+      <p class="gate-texto fuerte">Regístrate. Nos vemos dentro.</p>
     </div>
       <div class="gate-robi" aria-hidden="true">
         <svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
@@ -255,7 +259,7 @@
       <label class="access-trap" aria-hidden="true">Sitio web
         <input name="website" type="text" tabindex="-1" autocomplete="off">
       </label>
-      <button class="access-submit" id="accessSubmit" type="submit">Quiero recibirlo</button>
+      <button class="access-submit" id="accessSubmit" type="submit">¡Llévame al blog!</button>
       <p class="access-status" id="accessStatus" role="status" aria-live="polite"></p>
     </form>
     <p class="access-foot">IA en mi aula · La IA ayuda, el profe decide.</p>
@@ -291,7 +295,7 @@
 
   function showThanks(){
     try{localStorage.setItem('iaenmiaula_registro','ok');}catch(e){}
-    status.textContent='Listo, abriendo tu material…';
+    status.textContent='Listo, abriendo el blog…';
     location.href=urlDestino;
   }
 
