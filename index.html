@@ -3,6 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+/* Si ya se registró en este navegador, no se le pide el correo otra vez: va directo al blog o a la entrada */
+(function(){try{if(localStorage.getItem('iaenmiaula_registro')!=='ok')return;var d=new URLSearchParams(location.search).get('destino');if(!d||!/^[a-z0-9-]{1,60}$/.test(d))d='blog';document.documentElement.style.visibility='hidden';location.replace('/'+d+'/');}catch(e){}})();
+</script>
 <title>Únete gratis a la comunidad · IA en mi aula</title>
 <meta name="description" content="¿La IA avanza más rápido que tu semana? Únete gratis a la comunidad de IA en mi aula: prompts listos para copiar, recursos para tus clases e invitaciones a talleres en vivo. Para profes de cualquier materia.">
 <meta property="og:type" content="website">
@@ -266,7 +270,7 @@
   var destino='blog';
   try{var d=new URLSearchParams(location.search).get('destino');if(d && /^[a-z0-9-]{1,60}$/.test(d)) destino=d;}catch(e){}
   var urlDestino='/'+destino+'/';
-  try{ if(localStorage.getItem('iaenmiaula_registro')==='ok' && destino!=='blog'){ location.replace(urlDestino); return; } }catch(e){}
+  try{ if(localStorage.getItem('iaenmiaula_registro')==='ok'){ location.replace(urlDestino); return; } }catch(e){}
 
   function showThanks(){
     try{localStorage.setItem('iaenmiaula_registro','ok');}catch(e){}
