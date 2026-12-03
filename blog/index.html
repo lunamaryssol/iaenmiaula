@@ -194,6 +194,13 @@ if(!ok){document.documentElement.className="sin-acceso";location.replace("/?dest
     .post{grid-template-columns:1fr;padding:16px}
     .destacada{grid-template-columns:1fr}
   }
+  /* Paginación */
+  .paginas{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin:-16px 0 44px}
+  .paginas button{font:600 15px var(--titulos);color:var(--petroleo);background:#fff;border:2px solid var(--linea);border-radius:999px;min-width:42px;padding:8px 14px;cursor:pointer}
+  .paginas button:hover{border-color:var(--mostaza)}
+  .paginas button.activa{background:var(--petroleo);border-color:var(--petroleo);color:#fff}
+  .paginas .sig{background:var(--coral);border-color:var(--coral);color:#fff;font-weight:800;box-shadow:0 4px 0 var(--coral-sombra)}
+  .paginas .sig:hover{background:#F57A6B;border-color:#F57A6B}
 </style>
 <link rel="canonical" href="https://iaenmiaula.com/blog/">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Blog", "name": "IA en mi aula", "url": "https://iaenmiaula.com/blog/", "description": "IA en mi aula: el blog con novedades y herramientas de inteligencia artificial para profesores, explicadas sin tecnicismos.", "inLanguage": "es", "isAccessibleForFree": false, "hasPart": {"@type": "WebPageElement", "isAccessibleForFree": false, "cssSelector": ".contenido-registro"}}</script>
@@ -269,7 +276,7 @@ if(!ok){document.documentElement.className="sin-acceso";location.replace("/?dest
       </div>
     </a>
   </section>
-  <p class="label" style="margin-top:34px">Lo último</p>
+  <p class="label" id="loultimo" style="margin-top:34px;scroll-margin-top:20px">Lo último</p>
   <!-- Orden: la entrada más nueva primero, la más vieja al final (regla de Profe, 3-dic-2026) -->
   <div class="posts">
     <a class="post" data-cat="Prompts" href="/presentaciones-con-ia/">
@@ -354,13 +361,14 @@ if(!ok){document.documentElement.className="sin-acceso";location.replace("/?dest
       </div>
     </a>
   </div>
+  <nav class="paginas" id="paginas" aria-label="Páginas del blog"></nav>
 </div>
 <aside class="lateral">
   <section class="sobre">
     <img src="/img/profe.jpg" alt="Luna, autora de IA en mi aula" width="480" height="480">
     <p class="label">Sobre mí</p>
     <h2>Hola, soy Luna</h2>
-    <p>Ingeniera de profesión y profe de tiempo completo en Medellín. Hace años que la inteligencia artificial me apasiona y hoy es mi asistente para preparar clases.</p>
+    <p>Ingeniera de profesión y profe de tiempo completo en Medellín. La inteligencia artificial me apasiona y hoy es mi asistente para preparar clases.</p>
     <p>Aquí te enseño, en palabras sencillas y en español, a usarla para que <b>prepares mejores clases en menos tiempo</b>.</p>
     <a class="enlace" href="/bienvenida/">Lee mi historia →</a>
     <div class="redes">
@@ -399,7 +407,7 @@ if(!ok){document.documentElement.className="sin-acceso";location.replace("/?dest
       var doc=new DOMParser().parseFromString(t,'text/html');
       [].forEach.call(doc.querySelectorAll('script,style,svg,footer'),function(n){n.remove();});
       d.cuerpo=norm(doc.body?doc.body.textContent:'');
-      if(input.value.trim())filtrar();
+      if(input.value.trim())filtrar(pagina);
     }).catch(function(){});
   });
   function esc(t){return t.replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c];});}
@@ -413,21 +421,36 @@ if(!ok){document.documentElement.className="sin-acceso";location.replace("/?dest
     var out='',pos=0;rangos.forEach(function(r){if(r[0]<pos)return;out+=esc(texto.slice(pos,r[0]))+'<mark>'+esc(texto.slice(r[0],r[1]))+'</mark>';pos=r[1];});
     return out+esc(texto.slice(pos));
   }
-  function filtrar(){
-    var q=norm(input.value).trim(),palabras=q?q.split(' ').filter(Boolean):[],vistos=0;
+  var POR_PAGINA=5,pagina=1,nav=document.getElementById('paginas');
+  function filtrar(irA){
+    var q=norm(input.value).trim(),palabras=q?q.split(' ').filter(Boolean):[],ok=[];
     borrar.hidden=!q;
     datos.forEach(function(d){
       var todo=d.tarjeta+' '+d.cuerpo;
-      var ok=palabras.every(function(w){return todo.indexOf(w)>-1;})&&(!catActiva||d.a.getAttribute('data-cat')===catActiva);
-      d.a.hidden=!ok;if(ok)vistos++;
+      if(palabras.every(function(w){return todo.indexOf(w)>-1;})&&(!catActiva||d.a.getAttribute('data-cat')===catActiva))ok.push(d);
       d.h.innerHTML=marcar(d.hT,palabras);d.p.innerHTML=marcar(d.pT,palabras);
     });
-    destacada.hidden=!!(q||catActiva);
+    var total=Math.max(1,Math.ceil(ok.length/POR_PAGINA));
+    pagina=Math.min(Math.max(1,irA||1),total);
+    datos.forEach(function(d){d.a.hidden=true;});
+    ok.slice((pagina-1)*POR_PAGINA,pagina*POR_PAGINA).forEach(function(d){d.a.hidden=false;});
+    pintarPaginas(total);
+    destacada.hidden=!!(q||catActiva||pagina>1);
+    var vistos=ok.length;
     if(!q&&!catActiva){res.textContent='';sinres.hidden=true;return;}
     var qué=q?' con «'+esc(input.value.trim())+'»':'',en=catActiva?' en «'+esc(catActiva)+'»':'';
     res.innerHTML=vistos?('<b>'+vistos+'</b> '+(vistos===1?'entrada':'entradas')+qué+en):'';
     sinres.hidden=!!vistos;
     sinres.textContent='No encontré entradas'+(q?' con «'+input.value.trim()+'»':'')+(catActiva?' en «'+catActiva+'»':'')+'. Prueba con otra palabra o categoría.';
+  }
+  function pintarPaginas(total){
+    nav.innerHTML='';nav.hidden=total<2;if(total<2)return;
+    function boton(txt,n,cls,label){var b=document.createElement('button');b.type='button';b.textContent=txt;if(cls)b.className=cls;if(label)b.setAttribute('aria-label',label);
+      b.addEventListener('click',function(){filtrar(n);var t=document.getElementById(n===1&&!destacada.hidden?'destacada':'loultimo');t.scrollIntoView({behavior:'smooth'});});nav.appendChild(b);}
+    if(pagina>1)boton('← Anterior',pagina-1,'','Página anterior');
+    for(var n=1;n<=total;n++)boton(String(n),n,n===pagina?'activa':'','Página '+n);
+    if(pagina<total)boton('Siguiente página →',pagina+1,'sig');
+    [].forEach.call(nav.querySelectorAll('.activa'),function(b){b.setAttribute('aria-current','page');});
   }
   var catActiva='',destacada=document.getElementById('destacada');
   [].forEach.call(document.querySelectorAll('.filtro'),function(b){b.addEventListener('click',function(){
@@ -435,9 +458,10 @@ if(!ok){document.documentElement.className="sin-acceso";location.replace("/?dest
     [].forEach.call(document.querySelectorAll('.filtro'),function(x){x.classList.toggle('activo',x===b);x.setAttribute('aria-pressed',x===b);});
     filtrar();
   });});
-  input.addEventListener('input',filtrar);
-  borrar.addEventListener('click',function(){input.value='';filtrar();input.focus();});
-  var u=new URLSearchParams(location.search).get('buscar');if(u){input.value=u;filtrar();}
+  input.addEventListener('input',function(){filtrar(1);});
+  borrar.addEventListener('click',function(){input.value='';filtrar(1);input.focus();});
+  var u=new URLSearchParams(location.search).get('buscar');if(u)input.value=u;
+  filtrar(1);
 })();
 </script>
 </body>
