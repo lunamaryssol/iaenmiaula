@@ -144,6 +144,20 @@ if(!ok){document.documentElement.className="sin-acceso";location.replace("/?dest
   .post h2{margin:10px 0 6px}
   .post p{margin:0;color:var(--tinta-suave)}
   .post .leer{display:inline-block;margin-top:12px;font:800 15px var(--titulos);color:var(--coral)}
+  /* Buscador */
+  .buscador{margin:34px 0 0;background:#fff;border:2.5px solid var(--petroleo);border-radius:26px;padding:20px 24px;box-shadow:0 10px 30px rgba(27,43,52,.07)}
+  .buscador label{display:block;font:600 13px var(--titulos);letter-spacing:2.5px;text-transform:uppercase;color:var(--petroleo);margin-bottom:10px}
+  .caja{display:flex;align-items:center;gap:10px;border:2px solid var(--linea);border-radius:999px;padding:6px 8px 6px 18px;transition:border-color .15s}
+  .caja:focus-within{border-color:var(--mostaza)}
+  .caja svg{flex:none}
+  .caja input{flex:1;min-width:0;border:0;outline:0;font:600 18px var(--texto);color:var(--tinta);background:transparent;padding:8px 0}
+  .caja input::-webkit-search-cancel-button{display:none}
+  .caja button{flex:none;border:2px solid var(--linea);background:#fff;color:var(--petroleo);font:800 14px var(--titulos);border-radius:999px;padding:7px 14px;cursor:pointer}
+  .caja button:hover{border-color:var(--coral)}
+  .resultado{margin:10px 4px 0;font-size:15px;color:var(--tinta-suave);min-height:1.4em}
+  .resultado b{color:var(--petroleo)}
+  .sinres{background:#fff;border:2px dashed var(--linea);border-radius:24px;padding:24px 28px;color:var(--tinta-suave);text-align:center}
+  .post mark{background:linear-gradient(transparent 55%, var(--mostaza) 55%);color:inherit;padding:0 1px}
 </style>
 </head>
 <body>
@@ -186,6 +200,15 @@ if(!ok){document.documentElement.className="sin-acceso";location.replace("/?dest
   </div>
 </header>
 <main class="wrap">
+  <div class="buscador" role="search">
+    <label for="q">Busca en el blog</label>
+    <div class="caja">
+      <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7" fill="none" stroke="#1F6F8B" stroke-width="2.6"/><path d="M16 16l5 5" stroke="#F26B5B" stroke-width="2.6" stroke-linecap="round"/></svg>
+      <input id="q" type="search" placeholder="Escribe una palabra: presentaciones, ilustraciones, rúbricas…" autocomplete="off" spellcheck="false">
+      <button type="button" id="borrar" hidden>Borrar</button>
+    </div>
+    <p class="resultado" id="resultado" aria-live="polite"></p>
+  </div>
   <p class="label" style="margin-top:34px">Lo último</p>
   <!-- Orden: la entrada más nueva primero, la más vieja al final (regla de Profe, 3-dic-2026) -->
   <div class="posts">
@@ -249,5 +272,56 @@ if(!ok){document.documentElement.className="sin-acceso";location.replace("/?dest
   <div class="wrap">IA en mi aula · La IA ayuda, el profe decide. · <a href="/politica-tratamiento-datos.html">Política de Tratamiento de Datos Personales</a></div>
 </footer>
 </div>
+<script>
+/* Buscador: busca en título, resumen, categoría, fecha y TODO el texto de cada entrada.
+   Sin tildes ni mayúsculas; con varias palabras, muestra las entradas que tienen todas. */
+(function(){
+  var input=document.getElementById('q'),borrar=document.getElementById('borrar'),res=document.getElementById('resultado');
+  var lista=document.querySelector('.posts'),posts=[].slice.call(lista.querySelectorAll('a.post'));
+  var sinres=document.createElement('div');sinres.className='sinres';sinres.hidden=true;lista.appendChild(sinres);
+  function norm(t){return (t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\s+/g,' ');}
+  var datos=posts.map(function(a){
+    var h=a.querySelector('h2'),p=a.querySelector('p');
+    return {a:a,h:h,p:p,hT:h.textContent,pT:p.textContent,tarjeta:norm(a.textContent),cuerpo:''};
+  });
+  // Carga el texto completo de cada entrada para buscar dentro de ella
+  datos.forEach(function(d){
+    fetch(d.a.getAttribute('href'),{cache:'no-cache'}).then(function(r){return r.ok?r.text():'';}).then(function(t){
+      var doc=new DOMParser().parseFromString(t,'text/html');
+      [].forEach.call(doc.querySelectorAll('script,style,svg,footer'),function(n){n.remove();});
+      d.cuerpo=norm(doc.body?doc.body.textContent:'');
+      if(input.value.trim())filtrar();
+    }).catch(function(){});
+  });
+  function esc(t){return t.replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c];});}
+  function marcar(texto,palabras){
+    if(!palabras.length)return esc(texto);
+    var n=norm(texto),rangos=[];
+    // norm conserva la longitud letra a letra (salvo espacios repetidos, que no hay en títulos)
+    palabras.forEach(function(w){var i=n.indexOf(w);while(i>-1){rangos.push([i,i+w.length]);i=n.indexOf(w,i+w.length);}});
+    if(!rangos.length||n.length!==texto.length)return esc(texto);
+    rangos.sort(function(a,b){return a[0]-b[0];});
+    var out='',pos=0;rangos.forEach(function(r){if(r[0]<pos)return;out+=esc(texto.slice(pos,r[0]))+'<mark>'+esc(texto.slice(r[0],r[1]))+'</mark>';pos=r[1];});
+    return out+esc(texto.slice(pos));
+  }
+  function filtrar(){
+    var q=norm(input.value).trim(),palabras=q?q.split(' ').filter(Boolean):[],vistos=0;
+    borrar.hidden=!q;
+    datos.forEach(function(d){
+      var todo=d.tarjeta+' '+d.cuerpo;
+      var ok=palabras.every(function(w){return todo.indexOf(w)>-1;});
+      d.a.hidden=!ok;if(ok)vistos++;
+      d.h.innerHTML=marcar(d.hT,palabras);d.p.innerHTML=marcar(d.pT,palabras);
+    });
+    if(!q){res.textContent='';sinres.hidden=true;return;}
+    res.innerHTML=vistos?('<b>'+vistos+'</b> '+(vistos===1?'entrada tiene':'entradas tienen')+' «'+esc(input.value.trim())+'»'):'';
+    sinres.hidden=!!vistos;
+    sinres.textContent='No encontré entradas con «'+input.value.trim()+'». Prueba con otra palabra.';
+  }
+  input.addEventListener('input',filtrar);
+  borrar.addEventListener('click',function(){input.value='';filtrar();input.focus();});
+  var u=new URLSearchParams(location.search).get('buscar');if(u){input.value=u;filtrar();}
+})();
+</script>
 </body>
 </html>
