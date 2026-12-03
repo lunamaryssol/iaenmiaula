@@ -10,7 +10,8 @@
   css.textContent=
   '.lat-columnas{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:36px;align-items:start}'+
   '.lat-principal{min-width:0}'+
-  '.lat-aside{position:sticky;top:20px;display:grid;gap:20px;margin-top:28px}'+
+  '.lat-aside{align-self:stretch;display:flex;flex-direction:column;gap:20px;margin-top:28px}'+
+  '.lat-talleres{position:sticky;top:20px}'+
   '.lat-caja{background:#fff;border:2px solid #EFE3CC;border-radius:26px;padding:24px;box-shadow:0 10px 30px rgba(27,43,52,.07);font-family:Nunito,system-ui,sans-serif}'+
   '.lat-caja img{width:110px;height:110px;border-radius:50%;object-fit:cover;object-position:center 20%;border:4px solid #F2B544;display:block;margin-bottom:12px}'+
   '.lat-caja .lat-label{font:600 13px Poppins,system-ui,sans-serif;letter-spacing:2.5px;text-transform:uppercase;color:#1F6F8B;margin:0}'+

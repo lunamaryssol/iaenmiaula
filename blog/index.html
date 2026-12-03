@@ -160,7 +160,8 @@ if(!ok){document.documentElement.classList.add("con-muro");document.addEventList
   .post mark{background:linear-gradient(transparent 55%, var(--mostaza) 55%);color:inherit;padding:0 1px}
   /* Columnas, imágenes, destacada, filtros y Sobre mí */
   .columnas{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:32px;align-items:start}
-  .lateral{position:sticky;top:20px;display:grid;gap:20px;margin-top:34px}
+  .lateral{align-self:stretch;display:flex;flex-direction:column;gap:20px;margin-top:34px}
+  .lateral .talleres{position:sticky;top:20px}
   .post{display:grid;grid-template-columns:200px 1fr;gap:22px;align-items:center;padding:18px 24px 18px 18px}
   .post .mini-img{width:100%;height:auto;border-radius:16px;display:block;border:2px solid var(--linea)}
   .post h2{font-size:clamp(21px,2.6vw,25px)}
