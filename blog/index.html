@@ -139,6 +139,7 @@ if(!ok){document.documentElement.className="sin-acceso";location.replace("/?dest
   .post{display:block;text-decoration:none;color:var(--tinta);background:#fff;border:2px solid var(--linea);border-left:10px solid var(--petroleo);border-radius:24px;padding:24px 28px;box-shadow:0 10px 30px rgba(27,43,52,.07);transition:border-color .15s}
   .post:hover{border-color:var(--coral)}
   .post .meta{display:flex;gap:10px;flex-wrap:wrap;align-items:center;font:600 13px var(--titulos);color:var(--tinta-suave)}
+  .post .num{background:var(--petroleo);color:#fff;border-radius:999px;padding:3px 12px}
   .post .tag{background:#fff;border:2px solid var(--mostaza);color:var(--petroleo);border-radius:999px;padding:3px 12px}
   .post h2{margin:10px 0 6px}
   .post p{margin:0;color:var(--tinta-suave)}
@@ -155,7 +156,7 @@ if(!ok){document.documentElement.className="sin-acceso";location.replace("/?dest
     </div>
     <div class="hero" style="grid-template-columns:1fr">
       <div>
-        <p class="kicker">Bienvenida, profe</p>
+        <p class="kicker">Hola, profe</p>
         <h1>Profe al día: <span class="subr">la IA, sin tecnicismos
           <svg viewBox="0 0 300 14" preserveAspectRatio="none" aria-hidden="true"><path d="M3 9 C 30 2, 55 13, 85 7 S 140 3, 170 8 S 235 12, 297 5" fill="none" stroke="#F26B5B" stroke-width="4" stroke-linecap="round"/></svg>
         </span></h1>
@@ -167,16 +168,52 @@ if(!ok){document.documentElement.className="sin-acceso";location.replace("/?dest
 <main class="wrap">
   <p class="label" style="margin-top:34px">Lo último</p>
   <div class="posts">
-    <a class="post" href="/kit-de-domingo/">
-      <div class="meta"><span class="tag">Prompts</span><span>3 de diciembre de 2026</span><span>Lectura de 10 min</span></div>
-      <h2>Kit de domingo: 25 prompts para preparar tu semana de clases en 1 hora</h2>
-      <p>Listos para copiar, pegar y rellenar: planificar, crear actividades, hacer exámenes y rúbricas, adaptar para quien más lo necesita y escribir a las familias. Para cualquier materia.</p>
+    <a class="post" href="/primeros-prompts/">
+      <div class="meta"><span class="num">Entrada 0</span><span class="tag">Empieza aquí</span><span>3 de diciembre de 2026</span><span>Lectura de 6 min</span></div>
+      <h2>Tus primeros prompts para preparar clases con IA</h2>
+      <p>Los 4 datos que necesita la IA para prepararte una clase, con prompts listos para copiar y el paso a paso para empezar hoy.</p>
       <span class="leer">Leer la entrada →</span>
     </a>
-    <a class="post" href="/bienvenida/">
-      <div class="meta"><span class="tag">Lanzamiento</span><span>23 de noviembre de 2026</span><span>Lectura de 4 min</span></div>
-      <h2>Bienvenida a IA en mi aula: por qué nace este blog</h2>
-      <p>Quién soy, por qué lo creé y 3 reglas sencillas para empezar a usar la IA en tus clases, con un prompt listo para copiar.</p>
+    <a class="post" href="/ficha-de-tu-clase/">
+      <div class="meta"><span class="num">Entrada 1</span><span class="tag">Prompts</span><span>3 de diciembre de 2026</span><span>Lectura de 7 min</span></div>
+      <h2>Haz que la IA te entreviste y crea la ficha de tu clase</h2>
+      <p>El prompt para que la IA te haga las preguntas y escriba un documento corto que pegas al empezar cualquier chat. Adiós a las respuestas genéricas.</p>
+      <span class="leer">Leer la entrada →</span>
+    </a>
+    <a class="post" href="/clase-completa-con-ia/">
+      <div class="meta"><span class="num">Entrada 2</span><span class="tag">Clase en 20 minutos</span><span>3 de diciembre de 2026</span><span>Lectura de 8 min</span></div>
+      <h2>Preparo una clase completa con IA: los 6 prompts</h2>
+      <p>Plan minuto a minuto, inicio y cierre, explicación, actividades, hoja de apoyo y ticket de salida, en el mismo chat.</p>
+      <span class="leer">Leer la entrada →</span>
+    </a>
+    <a class="post" href="/planificar-la-semana/">
+      <div class="meta"><span class="num">Entrada 3</span><span class="tag">Prompts</span><span>3 de diciembre de 2026</span><span>Lectura de 6 min</span></div>
+      <h2>El prompt que uso cada semana para planificar mis clases</h2>
+      <p>Cuatro líneas que te devuelven la semana entera en una tabla, explicadas parte por parte para que lo adaptes a tu materia.</p>
+      <span class="leer">Leer la entrada →</span>
+    </a>
+    <a class="post" href="/errores-con-la-ia/">
+      <div class="meta"><span class="num">Entrada 5</span><span class="tag">Prompts</span><span>3 de diciembre de 2026</span><span>Lectura de 7 min</span></div>
+      <h2>7 errores que me hacían perder tiempo con la IA (y el prompt que los evita)</h2>
+      <p>Del primero al peor, con lo que hago ahora en su lugar y un prompt que los evita todos.</p>
+      <span class="leer">Leer la entrada →</span>
+    </a>
+    <a class="post" href="/trabajo-hecho-con-ia/">
+      <div class="meta"><span class="num">Entrada 7</span><span class="tag">IA con criterio</span><span>3 de diciembre de 2026</span><span>Lectura de 8 min</span></div>
+      <h2>Revisa si un trabajo lo hizo la IA: mi método sin detectores</h2>
+      <p>Cinco prompts y una conversación de dos minutos para salir de dudas con justicia, sin porcentajes.</p>
+      <span class="leer">Leer la entrada →</span>
+    </a>
+    <a class="post" href="/presentaciones-con-ia/">
+      <div class="meta"><span class="num">Entrada 35</span><span class="tag">Prompts</span><span>3 de diciembre de 2026</span><span>Lectura de 8 min</span></div>
+      <h2>Presentaciones con IA que no parecen hechas por IA</h2>
+      <p>Tu guía de estilo, tu guía de ilustraciones y tu ficha de estilo, para que todas tus presentaciones se vean tuyas. Con Gemini gratis.</p>
+      <span class="leer">Leer la entrada →</span>
+    </a>
+    <a class="post" href="/kit-de-domingo/">
+      <div class="meta"><span class="num">Entrada 8</span><span class="tag">Prompts</span><span>3 de diciembre de 2026</span><span>Lectura de 10 min</span></div>
+      <h2>Kit de domingo: 25 prompts para preparar tu semana de clases en 1 hora</h2>
+      <p>Listos para copiar, pegar y rellenar: planificar, crear actividades, hacer exámenes y rúbricas, adaptar para quien más lo necesita y escribir a las familias. Para cualquier materia.</p>
       <span class="leer">Leer la entrada →</span>
     </a>
   </div>

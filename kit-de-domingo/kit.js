@@ -157,7 +157,7 @@ Crea una versión B con la misma dificultad, los mismos temas y el mismo formato
 
 Dime cuáles son ambiguas, cuáles dan pistas de la respuesta y cuáles evalúan memoria en vez de comprensión.
 Propón una versión mejorada de cada una.`,
-        tip: 'Este es mi favorito: es como tener a una colega que te revisa el examen.',
+        tip: 'Este es mi favorito: es como tener a un colega que te revisa el examen.',
       },
       {
         title: 'Ticket de salida',

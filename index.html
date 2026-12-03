@@ -7,24 +7,24 @@
 /* Si ya se registró en este navegador, no se le pide el correo otra vez: va directo al blog o a la entrada */
 (function(){try{if(localStorage.getItem('iaenmiaula_registro')!=='ok')return;var d=new URLSearchParams(location.search).get('destino');if(!d||!/^[a-z0-9-]{1,60}$/.test(d))d='blog';document.documentElement.style.visibility='hidden';location.replace('/'+d+'/');}catch(e){}})();
 </script>
-<title>Únete gratis a la comunidad · IA en mi aula</title>
-<meta name="description" content="¿La IA avanza más rápido que tu semana? Únete gratis a la comunidad de IA en mi aula: prompts listos para copiar, recursos para tus clases e invitaciones a talleres en vivo. Para profes de cualquier materia.">
+<title>Prompts gratis para preparar tus clases con IA · IA en mi aula</title>
+<meta name="description" content="Prompts listos para copiar y el paso a paso para preparar mejores clases en menos tiempo con IA, aunque la tecnología no sea lo tuyo. Gratis, para profes de cualquier materia.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="IA en mi aula">
 <meta property="og:locale" content="es_LA">
 <meta property="og:url" content="https://iaenmiaula.com/">
 <meta property="og:title" content="Prepara mejores clases en menos tiempo con IA">
-<meta property="og:description" content="Únete gratis a mi comunidad de profes: prompts listos para copiar, recursos para tus clases y talleres en vivo, aunque la tecnología no sea lo tuyo.">
-<meta property="og:image" content="https://iaenmiaula.com/img/vista-previa.jpg?v=2">
-<meta property="og:image:secure_url" content="https://iaenmiaula.com/img/vista-previa.jpg?v=2">
+<meta property="og:description" content="Prompts listos para copiar y el paso a paso para preparar mejores clases en menos tiempo con IA, aunque la tecnología no sea lo tuyo. Gratis, para profes de cualquier materia.">
+<meta property="og:image" content="https://iaenmiaula.com/img/vista-previa.jpg?v=3">
+<meta property="og:image:secure_url" content="https://iaenmiaula.com/img/vista-previa.jpg?v=3">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Prepara mejores clases en menos tiempo con IA. Únete gratis a mi comunidad de profes en iaenmiaula.com">
+<meta property="og:image:alt" content="Prepara mejores clases en menos tiempo con IA. Descarga gratis mis prompts en iaenmiaula.com">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Prepara mejores clases en menos tiempo con IA">
-<meta name="twitter:description" content="Únete gratis a mi comunidad de profes: prompts listos para copiar, recursos para tus clases y talleres en vivo, aunque la tecnología no sea lo tuyo.">
-<meta name="twitter:image" content="https://iaenmiaula.com/img/vista-previa.jpg?v=2">
+<meta name="twitter:description" content="Prompts listos para copiar y el paso a paso para preparar mejores clases en menos tiempo con IA, aunque la tecnología no sea lo tuyo. Gratis, para profes de cualquier materia.">
+<meta name="twitter:image" content="https://iaenmiaula.com/img/vista-previa.jpg?v=3">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Poppins:wght@600;800&display=swap" rel="stylesheet">
@@ -254,8 +254,6 @@
   var originInput=document.getElementById('parentOrigin');
   var email1=document.getElementById('accessEmail');
   var email2=document.getElementById('accessEmail2');
-  var timer=null;
-  var awaitingFrameResponse=false;
 
   document.getElementById('accessName').focus({preventScroll:true});
 
@@ -270,6 +268,7 @@
   var destino='blog';
   try{var d=new URLSearchParams(location.search).get('destino');if(d && /^[a-z0-9-]{1,60}$/.test(d)) destino=d;}catch(e){}
   var urlDestino='/'+destino+'/';
+  /* Quien ya se registró en este navegador entra directo, sin ver el formulario ni registrarse otra vez */
   try{ if(localStorage.getItem('iaenmiaula_registro')==='ok'){ location.replace(urlDestino); return; } }catch(e){}
 
   function showThanks(){
@@ -278,49 +277,20 @@
     location.href=urlDestino;
   }
 
-  form.addEventListener('submit',function(ev){
+  /* Envío en segundo plano: el registro sale hacia el Apps Script (sendBeacon o fetch keepalive,
+     que siguen aunque la página cambie) y el contenido se abre al instante, sin esperar respuesta. */
+  form.addEventListener('submit',function(event){
+    event.preventDefault();
     originInput.value=window.location.origin;
-    /* Envío en segundo plano: el registro llega a la hoja aunque la página cambie, y el blog abre al instante */
-    try{
-      var datos=new URLSearchParams(new FormData(form));
-      var enviado=false;
-      if(navigator.sendBeacon){ enviado=navigator.sendBeacon(form.action,datos); }
-      if(!enviado){ fetch(form.action,{method:'POST',mode:'no-cors',keepalive:true,body:datos}); }
-      ev.preventDefault();
-      submit.disabled=true;
-      showThanks();
-      return;
-    }catch(e){ /* si algo falla, sigue el envío normal con espera */ }
-    awaitingFrameResponse=true;
-    status.textContent='Registrando tu acceso…';
     submit.disabled=true;
-    if(timer) clearTimeout(timer);
-    timer=setTimeout(function(){
-      if(submit.disabled){
-        awaitingFrameResponse=false;
-        submit.disabled=false;
-        status.textContent='No pudimos confirmar el registro. Revisa tu conexión e inténtalo de nuevo.';
-      }
-    },20000);
-  });
-
-  window.addEventListener('message',function(event){
-    var host='';
-    try{host=new URL(event.origin).hostname;}catch(e){return;}
-    if(event.origin!=='https://script.google.com' && host!=='script.googleusercontent.com' && !host.endsWith('.script.googleusercontent.com') && !host.endsWith('-script.googleusercontent.com')) return;
-    if(!awaitingFrameResponse) return;
-    var data=event.data;
-    if(typeof data==='string'){try{data=JSON.parse(data);}catch(e){return;}}
-    if(!data || data.type!=='iaenmiaula-registration') return;
-    awaitingFrameResponse=false;
-    if(timer) clearTimeout(timer);
-    submit.disabled=false;
-    if(data.ok===true){
-      status.textContent='';
-      showThanks();
-    }else{
-      status.textContent=data.message || 'No se pudo registrar. Revisa los datos e inténtalo de nuevo.';
+    var datos=new URLSearchParams(new FormData(form));
+    var enviado=false;
+    try{ enviado=navigator.sendBeacon && navigator.sendBeacon(form.action,datos); }catch(e){}
+    if(!enviado){
+      try{ fetch(form.action,{method:'POST',mode:'no-cors',keepalive:true,body:datos}); enviado=true; }catch(e){}
     }
+    if(!enviado){ form.submit(); setTimeout(showThanks,1500); return; }
+    showThanks();
   });
 })();
 </script>
