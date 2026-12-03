@@ -216,8 +216,8 @@
     <span class="pill">Comunidad de profes · Gratis</span>
     <h1>¡Listo, ya estás dentro!</h1>
     <p>Guardamos tu correo (<b id="thanksEmail"></b>).</p>
-    <p class="access-spam">Si quieres estar al tanto de nuestros talleres y de las herramientas que compartimos, por si no te llegan al correo, únete a nuestra comunidad gratuita de WhatsApp.</p>
-    <a class="access-submit" style="display:block;text-align:center;text-decoration:none" href="https://chat.whatsapp.com/H4jjRhweCD9JcQYpSwpQiy" target="_blank" rel="noopener">Unirme a la comunidad de WhatsApp</a>
+    <p class="access-spam">Te llevamos a <b>Profe al día</b>, el blog con novedades y herramientas de inteligencia artificial para profes.</p>
+    <a class="access-submit" style="display:block;text-align:center;text-decoration:none" id="thanksLink" href="/blog/">Entrar al blog</a>
     <p class="access-foot">IA en mi aula · La IA ayuda, el profe decide.</p>
   </section>
 </div>
@@ -243,7 +243,16 @@
   email1.addEventListener('input',revisarCorreos);
   email2.addEventListener('input',revisarCorreos);
 
+  /* Destino tras el registro: /?destino=kit-de-domingo lleva a esa entrada; sin destino, al blog */
+  var destino='blog';
+  try{var d=new URLSearchParams(location.search).get('destino');if(d && /^[a-z0-9-]{1,60}$/.test(d)) destino=d;}catch(e){}
+  var urlDestino='/'+destino+'/';
+  document.getElementById('thanksLink').href=urlDestino;
+  try{ if(localStorage.getItem('iaenmiaula_registro')==='ok' && destino!=='blog'){ location.replace(urlDestino); return; } }catch(e){}
+
   function showThanks(){
+    try{localStorage.setItem('iaenmiaula_registro','ok');}catch(e){}
+    setTimeout(function(){location.href=urlDestino;},2500);
     document.getElementById('thanksEmail').textContent=email1.value.trim();
     document.getElementById('accessCard').hidden=true;
     document.getElementById('accessThanks').hidden=false;
