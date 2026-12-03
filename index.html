@@ -274,8 +274,19 @@
     location.href=urlDestino;
   }
 
-  form.addEventListener('submit',function(){
+  form.addEventListener('submit',function(ev){
     originInput.value=window.location.origin;
+    /* Envío en segundo plano: el registro llega a la hoja aunque la página cambie, y el blog abre al instante */
+    try{
+      var datos=new URLSearchParams(new FormData(form));
+      var enviado=false;
+      if(navigator.sendBeacon){ enviado=navigator.sendBeacon(form.action,datos); }
+      if(!enviado){ fetch(form.action,{method:'POST',mode:'no-cors',keepalive:true,body:datos}); }
+      ev.preventDefault();
+      submit.disabled=true;
+      showThanks();
+      return;
+    }catch(e){ /* si algo falla, sigue el envío normal con espera */ }
     awaitingFrameResponse=true;
     status.textContent='Registrando tu acceso…';
     submit.disabled=true;
