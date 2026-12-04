@@ -301,26 +301,88 @@ try{if(new URLSearchParams(location.search).get('muro')==='1')document.documentE
   /* Quien ya se registró en este navegador entra directo, sin ver el formulario ni registrarse otra vez */
   try{ if(localStorage.getItem('iaenmiaula_registro')==='ok'){ (window.top||window).location.replace(urlDestino); return; } }catch(e){}
 
-  function showThanks(){
-    try{localStorage.setItem('iaenmiaula_registro','ok');}catch(e){}
-    status.textContent='Listo, abriendo el blog…';
+  var frame=document.getElementById('registrationFrame');
+  var pending=false;
+  var timer=null;
+  var attempt=0;
+
+  function resetAttempt(message){
+    pending=false;
+    clearTimeout(timer);
+    timer=null;
+    submit.disabled=false;
+    form.removeAttribute('aria-busy');
+    status.textContent=message;
+  }
+
+  function fromRegistrationFrame(source){
+    try{
+      var root=frame.contentWindow;
+      for(var i=0;source && i<12;i++){
+        if(source===root) return true;
+        var parent=source.parent;
+        if(parent===source) break;
+        source=parent;
+      }
+    }catch(e){}
+    return false;
+  }
+
+  function receiveRegistration(event){
+    if(!pending || !fromRegistrationFrame(event.source)) return;
+    var origin;
+    try{origin=new URL(event.origin);}catch(e){return;}
+    var host=origin.hostname;
+    if(origin.protocol!=='https:' || origin.port ||
+      (host!=='script.google.com' && host!=='script.googleusercontent.com' &&
+       !host.endsWith('.script.googleusercontent.com') &&
+       !host.endsWith('-script.googleusercontent.com'))) return;
+    var data=event.data;
+    if(typeof data==='string'){try{data=JSON.parse(data);}catch(e){return;}}
+    if(!data || data.type!=='iaenmiaula-registration') return;
+    if(data.ok!==true){
+      resetAttempt(typeof data.message==='string' && data.message ? data.message :
+        'No se pudo guardar el registro. Revisa los datos e inténtalo de nuevo.');
+      return;
+    }
+    try{localStorage.setItem('iaenmiaula_registro','ok');}
+    catch(e){
+      resetAttempt('Tu registro quedó guardado, pero tu navegador no permite recordar el acceso. Habilita el almacenamiento e inténtalo de nuevo.');
+      return;
+    }
+    pending=false;
+    clearTimeout(timer);
+    status.textContent='Registro confirmado. Abriendo el blog…';
     (window.top||window).location.href=urlDestino;
   }
 
-  /* Envío en segundo plano: el registro sale hacia el Apps Script (sendBeacon o fetch keepalive,
-     que siguen aunque la página cambie) y el contenido se abre al instante, sin esperar respuesta. */
+  window.addEventListener('message',receiveRegistration);
+  // La página de registro también puede estar dentro del muro del blog.
+  try{if(window.top!==window && window.top.location.origin===window.location.origin)
+    window.top.addEventListener('message',receiveRegistration);
+  }catch(e){}
+
   form.addEventListener('submit',function(event){
     event.preventDefault();
+    if(pending) return;
+    revisarCorreos();
+    if(!form.reportValidity()) return;
     originInput.value=window.location.origin;
+    // Un marco distinto por envío evita aceptar respuestas atrasadas de intentos anteriores.
+    var nextFrame=frame.cloneNode(false);
+    nextFrame.name='registrationFrame_'+Date.now()+'_'+(++attempt);
+    frame.replaceWith(nextFrame);
+    frame=nextFrame;
+    form.target=frame.name;
+    pending=true;
     submit.disabled=true;
-    var datos=new URLSearchParams(new FormData(form));
-    var enviado=false;
-    try{ enviado=navigator.sendBeacon && navigator.sendBeacon(form.action,datos); }catch(e){}
-    if(!enviado){
-      try{ fetch(form.action,{method:'POST',mode:'no-cors',keepalive:true,body:datos}); enviado=true; }catch(e){}
-    }
-    if(!enviado){ form.submit(); setTimeout(showThanks,1500); return; }
-    showThanks();
+    form.setAttribute('aria-busy','true');
+    status.textContent='Guardando tu registro…';
+    timer=setTimeout(function(){
+      if(pending) resetAttempt('No pudimos confirmar el registro. Revisa tu conexión e inténtalo de nuevo.');
+    },40000);
+    try{HTMLFormElement.prototype.submit.call(form);}
+    catch(e){resetAttempt('No se pudo enviar el registro. Inténtalo de nuevo.');}
   });
 })();
 </script>
