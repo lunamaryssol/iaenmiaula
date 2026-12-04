@@ -10,8 +10,8 @@ try{if(new URLSearchParams(location.search).get('muro')==='1')document.documentE
 </script>
 <style>html.muro body{background:rgba(255,250,240,.8)}html.muro .access-gate{background:transparent}</style>
 <script>
-/* Si ya se registró en este navegador, no se le pide el correo otra vez: va directo al blog o a la entrada */
-(function(){try{if(localStorage.getItem('iaenmiaula_registro')!=='ok')return;var d=new URLSearchParams(location.search).get('destino');if(!d||!/^[a-z0-9_-]{1,60}$/.test(d))d='blog';document.documentElement.style.visibility='hidden';(window.top||window).location.replace('/'+d+'/');}catch(e){}})();
+/* Si ya se registró en este navegador, no se le pide el correo otra vez: va directamente a la biblioteca o a la entrada */
+(function(){try{if(localStorage.getItem('iaenmiaula_registro')!=='ok')return;var d=new URLSearchParams(location.search).get('destino');if(!d||!/^[a-z0-9_-]{1,60}$/.test(d)||d==='blog')d='biblioteca';document.documentElement.style.visibility='hidden';(window.top||window).location.replace('/'+d+'/');}catch(e){}})();
 </script>
 <title>Prompts gratis para preparar tus clases con IA · IA en mi aula</title>
 <meta name="description" content="Prompts listos para copiar y el paso a paso para preparar mejores clases en menos tiempo con IA, aunque la tecnología no sea lo tuyo. Gratis, para profes de cualquier materia.">
@@ -212,13 +212,13 @@ try{if(new URLSearchParams(location.search).get('muro')==='1')document.documentE
 <div id="accessGate" class="access-gate" role="dialog" aria-modal="true" aria-labelledby="accessTitle">
   <div class="gate-wrap">
   <header class="gate-head">
-    <span class="gate-volver">Blog IA en mi aula</span>
+    <span class="gate-volver">Biblioteca de recursos</span>
     <div class="gate-marca">IA en mi aula<small>Prepara mejores clases y en menos tiempo</small></div>
   </header>
   <div class="gate-hero">
     <div>
       <p class="gate-kicker">Hola, profe</p>
-      <h1 id="accessTitle" class="gate-h1">Te doy la bienvenida al blog <span class="subr">IA en mi aula
+      <h1 id="accessTitle" class="gate-h1">Te doy la bienvenida a la Biblioteca de recursos de <span class="subr">IA en mi aula
         <svg viewBox="0 0 300 14" preserveAspectRatio="none" aria-hidden="true"><path d="M3 9 C 30 2, 55 13, 85 7 S 140 3, 170 8 S 235 12, 297 5" fill="none" stroke="#F26B5B" stroke-width="4" stroke-linecap="round"/></svg>
       </span></h1>
       <p class="gate-texto">Aquí ponemos la IA al alcance de todos: fácil de usar y sin tecnicismos, para que prepares mejores clases en menos tiempo y recuperes tu domingo.</p>
@@ -267,7 +267,7 @@ try{if(new URLSearchParams(location.search).get('muro')==='1')document.documentE
       <label class="access-trap" aria-hidden="true">Sitio web
         <input name="website" type="text" tabindex="-1" autocomplete="off">
       </label>
-      <button class="access-submit" id="accessSubmit" type="submit">¡Llévame al blog!</button>
+      <button class="access-submit" id="accessSubmit" type="submit">¡Llévame a la biblioteca!</button>
       <p class="access-status" id="accessStatus" role="status" aria-live="polite"></p>
     </form>
     <p class="access-foot">IA en mi aula · La IA ayuda, el profe decide.</p>
@@ -294,8 +294,8 @@ try{if(new URLSearchParams(location.search).get('muro')==='1')document.documentE
   email1.addEventListener('input',revisarCorreos);
   email2.addEventListener('input',revisarCorreos);
 
-  /* Destino tras el registro: /?destino=kit-de-domingo lleva a esa entrada; sin destino, al blog */
-  var destino='blog';
+  /* Destino tras el registro: /?destino=kit-de-domingo lleva a esa entrada; sin destino, a la biblioteca */
+  var destino='biblioteca';
   try{var d=new URLSearchParams(location.search).get('destino');if(d && /^[a-z0-9_-]{1,60}$/.test(d)) destino=d;}catch(e){}
   var urlDestino='/'+destino+'/';
   /* Quien ya se registró en este navegador entra directo, sin ver el formulario ni registrarse otra vez */
@@ -352,12 +352,12 @@ try{if(new URLSearchParams(location.search).get('muro')==='1')document.documentE
     }
     pending=false;
     clearTimeout(timer);
-    status.textContent='Registro confirmado. Abriendo el blog…';
+    status.textContent='Registro confirmado. Abriendo la biblioteca…';
     (window.top||window).location.href=urlDestino;
   }
 
   window.addEventListener('message',receiveRegistration);
-  // La página de registro también puede estar dentro del muro del blog.
+  // La página de registro también puede estar dentro del muro de la biblioteca.
   try{if(window.top!==window && window.top.location.origin===window.location.origin)
     window.top.addEventListener('message',receiveRegistration);
   }catch(e){}
