@@ -1,5 +1,5 @@
 /* Bloques FIJOS al final de cada entrada (se insertan solos donde esté <div id="relacionadas">):
-   1) «Míralo también en video» (robot grande + botón de YouTube). No sale en la bienvenida.
+   1) Robot + botón «Ver el video en YouTube» (sin título ni texto, pedido de Profe 4-dic). No sale en la bienvenida.
    2) «Sigue leyendo · Te puede servir también»: 3 entradas relacionadas.
    Al crear una entrada nueva: añádela a E y elige sus 3 relacionadas en R
    (si no está en R, se muestran 3 entradas cualesquiera distintas de ella). */
@@ -53,11 +53,9 @@
   document.head.appendChild(css);
   var yt=document.createElement('section');
   yt.className='yt-fijo';
-  yt.setAttribute('aria-label','Videos en YouTube');
+  yt.setAttribute('aria-label','Video en YouTube');
   yt.innerHTML='<img src="/img/iconos/robot-youtube.svg" alt="" width="260" height="220" loading="lazy">'+
-    '<div class="yt-texto"><h2>Míralo también <span>en video</span></h2>'+
-    '<p>En mi canal de YouTube te muestro paso a paso cómo uso estos prompts para preparar mis clases.</p>'+
-    '<a class="yt-btn" href="https://www.youtube.com/@i.a.para.profesores?sub_confirmation=1" target="_blank" rel="noopener">Ver los videos en YouTube</a></div>';
+    '<div class="yt-texto"><a class="yt-btn" href="https://www.youtube.com/@i.a.para.profesores?sub_confirmation=1" target="_blank" rel="noopener">Ver el video en YouTube</a></div>';
   if(yo!=='bienvenida')caja.parentNode.insertBefore(yt,caja); /* En «Mi historia» (bienvenida) no va este bloque */
   function esc(t){return t.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
   caja.className='relacionadas';
