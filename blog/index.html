@@ -50,6 +50,9 @@ if(!ok){document.documentElement.classList.add("con-muro");document.addEventList
   h1 .subr{position:relative;white-space:nowrap}
   h1 .subr svg{position:absolute;left:0;bottom:-10px;width:100%;height:14px}
   .lead{color:var(--tinta-suave);font-size:19px;margin:22px 0 0;max-width:540px}
+  .primera{display:inline-block;margin-top:20px;font:800 16px var(--titulos);color:#fff;background:var(--coral);border-radius:999px;padding:12px 22px;text-decoration:none;box-shadow:0 4px 0 var(--coral-sombra)}
+  .primera:hover{transform:translateY(-1px)}
+  .post,.post .cuerpo{min-width:0}
   .robi{justify-self:center;width:min(300px,70%)}
   .robi svg{width:100%;height:auto;display:block}
 
@@ -138,7 +141,8 @@ if(!ok){document.documentElement.classList.add("con-muro");document.addEventList
   .posts{display:grid;gap:18px;margin:18px 0 40px}
   .post{display:block;text-decoration:none;color:var(--tinta);background:#fff;border:2px solid var(--linea);border-left:10px solid var(--petroleo);border-radius:24px;padding:24px 28px;box-shadow:0 10px 30px rgba(27,43,52,.07);transition:border-color .15s}
   .post:hover{border-color:var(--coral)}
-  .post .meta{display:flex;gap:10px;flex-wrap:wrap;align-items:center;font:600 13px var(--titulos);color:var(--tinta-suave)}
+  .principal{min-width:0}
+  .post .meta{display:flex;gap:10px;flex-wrap:nowrap;white-space:nowrap;align-items:center;font:600 13px var(--titulos);color:var(--tinta-suave)}
   .post .num{background:var(--petroleo);color:#fff;border-radius:999px;padding:3px 12px}
   .post .tag{background:#fff;border:2px solid var(--mostaza);color:var(--petroleo);border-radius:999px;padding:3px 12px}
   .post h2{margin:10px 0 6px}
@@ -177,7 +181,10 @@ if(!ok){document.documentElement.classList.add("con-muro");document.addEventList
   .filtro:hover{border-color:var(--mostaza)}
   .filtro.activo{background:var(--petroleo);border-color:var(--petroleo);color:#fff}
   .sobre,.talleres{background:#fff;border:2px solid var(--linea);border-radius:26px;padding:24px;box-shadow:0 10px 30px rgba(27,43,52,.07)}
-  .sobre img{width:110px;height:110px;border-radius:50%;object-fit:cover;object-position:center 20%;border:4px solid var(--mostaza);display:block;margin-bottom:12px}
+  .foto-sobre{position:relative;width:130px;margin:6px 0 18px 10px}
+  .foto-sobre::before{content:"";position:absolute;inset:-8px -11px 5px 8px;background:#FFF1CC;border-radius:58% 42% 55% 45% / 48% 55% 45% 52%}
+  .foto-sobre img{position:relative;display:block;width:100%;height:auto;border-radius:50%;border:5px solid #fff;box-shadow:0 10px 30px rgba(27,43,52,.15)}
+  .sobre-viejo-img{width:110px;height:110px;border-radius:50%;object-fit:cover;object-position:center 20%;border:4px solid var(--mostaza);display:block;margin-bottom:12px}
   .sobre h2,.talleres h2{font-size:24px;margin:4px 0 8px}
   .sobre p,.talleres p{margin:0 0 10px;font-size:17px;color:var(--tinta-suave)}
   .redes{display:flex;gap:8px;margin-top:14px}
@@ -200,6 +207,8 @@ if(!ok){document.documentElement.classList.add("con-muro");document.addEventList
   .paginas button.activa{background:var(--petroleo);border-color:var(--petroleo);color:#fff}
   .paginas .sig{background:var(--coral);border-color:var(--coral);color:#fff;font-weight:800;box-shadow:0 4px 0 var(--coral-sombra)}
   .paginas .sig:hover{background:#F57A6B;border-color:#F57A6B}
+  /* Tarjetas: fecha y lectura siempre en una línea, también en celular */
+  @media (max-width:420px){.post .meta{gap:5px;font-size:10.5px;letter-spacing:-.1px}.post .tag{padding:2px 7px}.post .lec{display:none}}
 </style>
 <link rel="canonical" href="https://iaenmiaula.com/blog/">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Blog", "name": "IA en mi aula", "url": "https://iaenmiaula.com/blog/", "description": "IA en mi aula: el blog con novedades y herramientas de inteligencia artificial para profesores, explicadas sin tecnicismos.", "inLanguage": "es", "isAccessibleForFree": false, "hasPart": {"@type": "WebPageElement", "isAccessibleForFree": false, "cssSelector": ".contenido-registro"}}</script>
@@ -232,7 +241,8 @@ if(!ok){document.documentElement.classList.add("con-muro");document.addEventList
         <h1>IA en mi aula: <span class="subr">la IA, sin tecnicismos
           <svg viewBox="0 0 300 14" preserveAspectRatio="none" aria-hidden="true"><path d="M3 9 C 30 2, 55 13, 85 7 S 140 3, 170 8 S 235 12, 297 5" fill="none" stroke="#F26B5B" stroke-width="4" stroke-linecap="round"/></svg>
         </span></h1>
-        <p class="lead">El blog donde te cuento las novedades y las herramientas de inteligencia artificial que sí te sirven en el aula, con prompts listos para copiar y el paso a paso para usarlos. Para que la IA te quite trabajo, no te lo dé.</p>
+        <p class="lead">El blog donde te cuento las novedades y las herramientas de inteligencia artificial que sí te sirven en el aula, con prompts listos para copiar y el paso a paso para usarlos. Para que tú también prepares buenas clases sin que el trabajo se coma tu vida.</p>
+        <a class="primera" href="/ficha-de-tu-clase/">¿Primera vez aquí? Empieza con esta entrada →</a>
       </div>
       <div class="robi" aria-hidden="true">
         <svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
@@ -290,12 +300,13 @@ if(!ok){document.documentElement.classList.add("con-muro");document.addEventList
     </a>
   </section>
   <p class="label" id="loultimo" style="margin-top:34px;scroll-margin-top:20px">Lo último</p>
+  <!-- Formato de cada tarjeta: la línea .meta (etiqueta · fecha · «Lectura de N min») va siempre en UNA sola línea; en entradas nuevas usa el mismo formato: <div class="meta"><span class="tag">Categoría</span><span>D de mes de AAAA</span><span><span class="lec">Lectura de </span>N min</span></div> (en celular «Lectura de» se oculta para que quepa). No agregues más elementos a esa línea. -->
   <!-- Orden: la entrada más nueva primero, la más vieja al final (regla de Profe, 3-dic-2026) -->
   <div class="posts">
     <a class="post" data-cat="Prompts" href="/presentaciones-con-ia/">
       <img class="mini-img" src="/img/blog/presentaciones-con-ia.svg" alt="" width="400" height="250" loading="lazy">
       <div class="cuerpo">
-      <div class="meta"><span class="tag">Prompts</span><span>2 de diciembre de 2026</span><span>Lectura de 8 min</span></div>
+      <div class="meta"><span class="tag">Prompts</span><span>2 de diciembre de 2026</span><span><span class="lec">Lectura de </span>8 min</span></div>
       <h2>Presentaciones con IA que no parecen hechas por IA</h2>
       <p>Tu guía de estilo, tu guía de ilustraciones y tu ficha de estilo, para que todas tus presentaciones se vean tuyas. Con Gemini gratis.</p>
       <span class="leer">Leer la entrada →</span>
@@ -304,7 +315,7 @@ if(!ok){document.documentElement.classList.add("con-muro");document.addEventList
     <a class="post" data-cat="IA con criterio" href="/trabajo-hecho-con-ia/">
       <img class="mini-img" src="/img/blog/trabajo-hecho-con-ia.svg" alt="" width="400" height="250" loading="lazy">
       <div class="cuerpo">
-      <div class="meta"><span class="tag">IA con criterio</span><span>30 de noviembre de 2026</span><span>Lectura de 8 min</span></div>
+      <div class="meta"><span class="tag">IA con criterio</span><span>30 de noviembre de 2026</span><span><span class="lec">Lectura de </span>8 min</span></div>
       <h2>Revisa si un trabajo lo hizo la IA: mi método sin detectores</h2>
       <p>Cinco prompts y una conversación de dos minutos para salir de dudas con justicia, sin porcentajes.</p>
       <span class="leer">Leer la entrada →</span>
@@ -313,7 +324,7 @@ if(!ok){document.documentElement.classList.add("con-muro");document.addEventList
     <a class="post" data-cat="Prompts" href="/kit-de-domingo/">
       <img class="mini-img" src="/img/blog/kit-de-domingo.svg" alt="" width="400" height="250" loading="lazy">
       <div class="cuerpo">
-      <div class="meta"><span class="tag">Prompts</span><span>29 de noviembre de 2026</span><span>Lectura de 10 min</span></div>
+      <div class="meta"><span class="tag">Prompts</span><span>29 de noviembre de 2026</span><span><span class="lec">Lectura de </span>10 min</span></div>
       <h2>Kit de domingo: 25 prompts para preparar tu semana de clases en 1 hora</h2>
       <p>Listos para copiar, pegar y rellenar: planificar, crear actividades, hacer exámenes y rúbricas, adaptar para quien más lo necesita y escribir a las familias. Para cualquier materia.</p>
       <span class="leer">Leer la entrada →</span>
@@ -322,7 +333,7 @@ if(!ok){document.documentElement.classList.add("con-muro");document.addEventList
     <a class="post" data-cat="Prompts" href="/errores-con-la-ia/">
       <img class="mini-img" src="/img/blog/errores-con-la-ia.svg" alt="" width="400" height="250" loading="lazy">
       <div class="cuerpo">
-      <div class="meta"><span class="tag">Prompts</span><span>29 de noviembre de 2026</span><span>Lectura de 7 min</span></div>
+      <div class="meta"><span class="tag">Prompts</span><span>29 de noviembre de 2026</span><span><span class="lec">Lectura de </span>7 min</span></div>
       <h2>7 errores que me hacían perder tiempo con la IA (y el prompt que los evita)</h2>
       <p>Del primero al peor, con lo que hago ahora en su lugar y un prompt que los evita todos.</p>
       <span class="leer">Leer la entrada →</span>
@@ -331,7 +342,7 @@ if(!ok){document.documentElement.classList.add("con-muro");document.addEventList
     <a class="post" data-cat="Prompts" href="/planificar-la-semana/">
       <img class="mini-img" src="/img/blog/planificar-la-semana.svg" alt="" width="400" height="250" loading="lazy">
       <div class="cuerpo">
-      <div class="meta"><span class="tag">Prompts</span><span>28 de noviembre de 2026</span><span>Lectura de 6 min</span></div>
+      <div class="meta"><span class="tag">Prompts</span><span>28 de noviembre de 2026</span><span><span class="lec">Lectura de </span>6 min</span></div>
       <h2>El prompt que uso cada semana para planificar mis clases</h2>
       <p>Cuatro líneas que te devuelven la semana entera en una tabla, explicadas parte por parte para que lo adaptes a tu materia.</p>
       <span class="leer">Leer la entrada →</span>
@@ -340,7 +351,7 @@ if(!ok){document.documentElement.classList.add("con-muro");document.addEventList
     <a class="post" data-cat="Clase en 20 minutos" href="/clase-completa-con-ia/">
       <img class="mini-img" src="/img/blog/clase-completa-con-ia.svg" alt="" width="400" height="250" loading="lazy">
       <div class="cuerpo">
-      <div class="meta"><span class="tag">Clase en 20 minutos</span><span>26 de noviembre de 2026</span><span>Lectura de 8 min</span></div>
+      <div class="meta"><span class="tag">Clase en 20 minutos</span><span>26 de noviembre de 2026</span><span><span class="lec">Lectura de </span>8 min</span></div>
       <h2>Preparo una clase completa con IA: los 6 prompts</h2>
       <p>Plan minuto a minuto, inicio y cierre, explicación, actividades, hoja de apoyo y ticket de salida, en el mismo chat.</p>
       <span class="leer">Leer la entrada →</span>
@@ -349,7 +360,7 @@ if(!ok){document.documentElement.classList.add("con-muro");document.addEventList
     <a class="post" data-cat="Empieza aquí" href="/ficha-de-tu-clase/">
       <img class="mini-img" src="/img/blog/ficha-de-tu-clase.svg" alt="" width="400" height="250" loading="lazy">
       <div class="cuerpo">
-      <div class="meta"><span class="tag">Empieza aquí</span><span>25 de noviembre de 2026</span><span>Lectura de 7 min</span></div>
+      <div class="meta"><span class="tag">Empieza aquí</span><span>25 de noviembre de 2026</span><span><span class="lec">Lectura de </span>7 min</span></div>
       <h2>Haz que la IA te entreviste y crea la ficha de tu clase</h2>
       <p>El prompt para que la IA te haga las preguntas y escriba un documento corto que pegas al empezar cualquier chat. Adiós a las respuestas genéricas.</p>
       <span class="leer">Leer la entrada →</span>
@@ -358,7 +369,7 @@ if(!ok){document.documentElement.classList.add("con-muro");document.addEventList
     <a class="post" data-cat="Empieza aquí" href="/primeros-prompts/">
       <img class="mini-img" src="/img/blog/primeros-prompts.svg" alt="" width="400" height="250" loading="lazy">
       <div class="cuerpo">
-      <div class="meta"><span class="tag">Empieza aquí</span><span>24 de noviembre de 2026</span><span>Lectura de 6 min</span></div>
+      <div class="meta"><span class="tag">Empieza aquí</span><span>24 de noviembre de 2026</span><span><span class="lec">Lectura de </span>6 min</span></div>
       <h2>Tus primeros prompts para preparar clases con IA</h2>
       <p>Los 4 datos que necesita la IA para prepararte una clase, con prompts listos para copiar y el paso a paso para empezar hoy.</p>
       <span class="leer">Leer la entrada →</span>
@@ -367,7 +378,7 @@ if(!ok){document.documentElement.classList.add("con-muro");document.addEventList
     <a class="post" data-cat="Lanzamiento" href="/bienvenida/">
       <img class="mini-img" src="/img/blog/bienvenida.svg" alt="" width="400" height="250" loading="lazy">
       <div class="cuerpo">
-      <div class="meta"><span class="tag">Lanzamiento</span><span>23 de noviembre de 2026</span><span>Lectura de 4 min</span></div>
+      <div class="meta"><span class="tag">Lanzamiento</span><span>23 de noviembre de 2026</span><span><span class="lec">Lectura de </span>4 min</span></div>
       <h2>¿Por qué nace este blog?</h2>
       <p>Quién soy, por qué lo creé y 3 reglas sencillas para empezar a usar la IA en tus clases, con un prompt listo para copiar.</p>
       <span class="leer">Leer la entrada →</span>
@@ -378,9 +389,8 @@ if(!ok){document.documentElement.classList.add("con-muro");document.addEventList
 </div>
 <aside class="lateral">
   <section class="sobre">
-    <img src="/img/profe.jpg" alt="Luna, autora de IA en mi aula" width="480" height="480">
+    <div class="foto-sobre"><img src="/img/profe.jpg" alt="Luna, autora de IA en mi aula" width="480" height="480"></div>
     <p class="label">Sobre mí</p>
-    <h2>Hola, soy Luna</h2>
     <p>Fui ingeniera 20 años y el burnout me robó la salud. Hoy soy profe y la IA me devuelve mi tiempo.</p>
     <a class="enlace" href="/bienvenida/">Lee mi historia →</a>
   </section>

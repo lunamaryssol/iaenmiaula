@@ -15,7 +15,7 @@
   '.lat-caja img{width:110px;height:110px;border-radius:50%;object-fit:cover;object-position:center 20%;border:4px solid #F2B544;display:block;margin-bottom:12px}'+
   '.lat-caja .lat-label{font:600 13px Poppins,system-ui,sans-serif;letter-spacing:2.5px;text-transform:uppercase;color:#1F6F8B;margin:0}'+
   '.lat-caja h2{font:800 24px/1.15 Poppins,system-ui,sans-serif;color:#1F6F8B;margin:4px 0 8px;letter-spacing:-.3px}'+
-  '.lat-caja p{margin:0 0 10px;font-size:15.5px;line-height:1.55;color:#4A5A63}'+
+  '.lat-caja p{margin:0 0 10px;font-size:17px;line-height:1.55;color:#4A5A63}'+
   '.lat-caja p b{color:#1B2B34}'+
   '.lat-caja .lat-enlace{display:inline-block;margin-top:4px;font:800 15px Poppins,system-ui,sans-serif;color:#F26B5B;text-decoration:none}'+
   '.lat-caja .lat-enlace:hover{text-decoration:underline}'+
