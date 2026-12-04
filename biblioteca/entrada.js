@@ -1,4 +1,4 @@
-/* Botones «Copiar prompt» de las entradas del blog: copian el texto del recuadro que tienen encima. */
+/* Botones «Copiar prompt» de los recursos de la biblioteca: copian el texto del recuadro que tienen encima. */
 (function(){
   function copiar(texto, cb){
     if(navigator.clipboard && window.isSecureContext){
