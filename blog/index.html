@@ -497,6 +497,13 @@ if(!ok){document.documentElement.classList.add("con-muro");document.addEventList
 (function(){
   var input=document.getElementById('q'),borrar=document.getElementById('borrar'),res=document.getElementById('resultado');
   var lista=document.querySelector('.posts'),posts=[].slice.call(lista.querySelectorAll('a.post'));
+  // Mostrar el buscador automáticamente cuando la biblioteca tenga 100 publicaciones.
+  // La sección permanece oculta en el HTML hasta alcanzar este umbral.
+  var UMBRAL_BUSCADOR=100,buscador=document.querySelector('.buscador');
+  if(posts.length>=UMBRAL_BUSCADOR){
+    buscador.hidden=false;
+    buscador.removeAttribute('aria-hidden');
+  }
   [].forEach.call(document.querySelectorAll('.categoria[data-cat]'),function(b){var n=posts.filter(function(a){return a.getAttribute('data-cat')===b.getAttribute('data-cat');}).length;var c=b.querySelector('.cat-count');if(c)c.textContent=n+' '+(n===1?'recurso':'recursos');});
   var sinres=document.createElement('div');sinres.className='sinres';sinres.hidden=true;lista.appendChild(sinres);
   function norm(t){return (t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\s+/g,' ');}
