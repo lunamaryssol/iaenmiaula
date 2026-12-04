@@ -193,17 +193,6 @@ if(!ok){document.documentElement.classList.add("con-muro");document.addEventList
   .talleres{border:2.5px solid var(--coral)}
   .talleres h2{color:var(--coral);margin-top:14px}
   .talleres .aviso{color:var(--petroleo);font-weight:700;margin:0}
-  /* Tarjeta de talleres: el texto y la ilustración llenan todo el cuadro */
-  .talleres{display:flex;flex-direction:column;overflow:hidden}
-  .talleres .sello{align-self:flex-start}
-  .talleres .ilustra{flex:1;position:relative;min-height:190px;margin:4px -8px 8px}
-  .talleres .ilustra svg{position:absolute;inset:0;width:100%;height:100%;display:block}
-  .talleres .aviso{border-top:2px dashed var(--linea);padding-top:14px}
-  .talleres .puntero{transform-origin:138px 175px;animation:puntero 2.6s ease-in-out infinite}
-  .talleres .vivo{animation:vivo 1.4s ease-in-out infinite}
-  @keyframes puntero{0%,100%{transform:rotate(0)}50%{transform:rotate(-6deg)}}
-  @keyframes vivo{0%,100%{opacity:1}50%{opacity:.3}}
-  @media (prefers-reduced-motion:reduce){.talleres .puntero,.talleres .vivo{animation:none}}
   @media (max-width:900px){
     .lateral{grid-template-columns:1fr}
   }
@@ -409,54 +398,6 @@ if(!ok){document.documentElement.classList.add("con-muro");document.addEventList
     <span class="sello">Próximamente</span>
     <h2>Talleres en vivo</h2>
     <p>Muy pronto empiezan mis talleres en vivo: aprendes conmigo, en directo y paso a paso, a usar la IA para preparar tus clases, y me haces tus preguntas.</p>
-    <div class="ilustra" aria-hidden="true">
-      <svg viewBox="0 0 460 250" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
-        <path d="M30 120 C20 50 120 10 230 14 C350 16 450 50 440 130 C432 200 340 238 230 236 C120 236 40 196 30 120z" fill="#FFF1CC"/>
-        <path d="M30 40 l6 -15 l6 15 l15 6 l-15 6 l-6 15 l-6 -15 l-15 -6z" fill="none" stroke="#1F6F8B" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
-        <path d="M436 206 l5 -12 l5 12 l12 5 l-12 5 l-5 12 l-5 -12 l-12 -5z" fill="none" stroke="#F26B5B" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" transform="translate(-14 -14)"/>
-        <!-- pizarra -->
-        <path d="M250 198 L238 238 M340 198 L352 238" stroke="#1F6F8B" stroke-width="6" stroke-linecap="round"/>
-        <rect x="150" y="28" width="290" height="162" rx="20" fill="#fff" stroke="#1F6F8B" stroke-width="6"/>
-        <rect x="168" y="190" width="254" height="9" rx="4.5" fill="#1F6F8B"/>
-        <rect x="190" y="181" width="32" height="9" rx="4.5" fill="#F26B5B"/>
-        <rect x="228" y="182" width="22" height="8" rx="4" fill="#F2B544"/>
-        <text x="172" y="66" font-family="Poppins,system-ui,sans-serif" font-weight="800" font-size="19" fill="#1F6F8B">Prompt → Clase</text>
-        <path d="M172 76 q60 7 120 0" fill="none" stroke="#F2B544" stroke-width="5" stroke-linecap="round"/>
-        <circle cx="181" cy="102" r="10" fill="#F2B544"/><path d="M176 102 l4 4 l7 -8" fill="none" stroke="#1B2B34" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-        <rect x="199" y="97" width="118" height="10" rx="5" fill="#1F6F8B" opacity=".25"/>
-        <circle cx="181" cy="132" r="10" fill="#F2B544"/><path d="M176 132 l4 4 l7 -8" fill="none" stroke="#1B2B34" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-        <rect x="199" y="127" width="92" height="10" rx="5" fill="#1F6F8B" opacity=".25"/>
-        <circle cx="181" cy="162" r="10" fill="#F26B5B"/><path d="M176 162 l4 4 l7 -8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-        <rect x="199" y="157" width="106" height="10" rx="5" fill="#1F6F8B" opacity=".25"/>
-        <!-- globo de preguntas -->
-        <path d="M344 96 h74 a14 14 0 0 1 14 14 v32 a14 14 0 0 1 -14 14 h-40 l-14 16 l-2 -16 h-18 a14 14 0 0 1 -14 -14 v-32 a14 14 0 0 1 14 -14z" fill="#FFF1CC" stroke="#F26B5B" stroke-width="3.5" stroke-linejoin="round"/>
-        <text x="381" y="140" text-anchor="middle" font-family="Poppins,system-ui,sans-serif" font-weight="800" font-size="34" fill="#F26B5B">¿?</text>
-        <!-- etiqueta en vivo -->
-        <rect x="336" y="8" width="96" height="30" rx="15" fill="#F26B5B"/>
-        <circle class="vivo" cx="354" cy="23" r="5.5" fill="#fff"/>
-        <text x="366" y="28" font-family="Poppins,system-ui,sans-serif" font-weight="800" font-size="14" fill="#fff">EN VIVO</text>
-        <!-- robot profe -->
-        <ellipse cx="86" cy="234" rx="40" ry="6" fill="#1F6F8B" opacity=".14"/>
-        <g transform="translate(8 52) scale(.6)">
-          <rect x="145" y="42" width="10" height="34" rx="5" fill="#1F6F8B"/>
-          <circle cx="150" cy="38" r="15" fill="#F26B5B"/>
-          <rect x="82" y="72" width="136" height="110" rx="38" fill="#1F6F8B"/>
-          <rect x="100" y="94" width="100" height="66" rx="26" fill="#fff"/>
-          <circle cx="127" cy="123" r="9" fill="#1B2B34"/><circle cx="173" cy="123" r="9" fill="#1B2B34"/>
-          <circle cx="124" cy="120" r="3" fill="#fff"/><circle cx="170" cy="120" r="3" fill="#fff"/>
-          <circle cx="107" cy="143" r="7" fill="#F26B5B" opacity=".45"/><circle cx="193" cy="143" r="7" fill="#F26B5B" opacity=".45"/>
-          <path d="M135 142 q15 13 30 0" fill="none" stroke="#F26B5B" stroke-width="5" stroke-linecap="round"/>
-          <rect x="102" y="192" width="96" height="78" rx="30" fill="#1F6F8B"/>
-          <circle cx="150" cy="231" r="14" fill="#F2B544"/>
-          <rect x="52" y="200" width="30" height="16" rx="8" fill="#1F6F8B" transform="rotate(-30 67 208)"/>
-        </g>
-        <g class="puntero">
-          <rect x="130" y="167" width="32" height="10" rx="5" fill="#1F6F8B" transform="rotate(-35 138 172)"/>
-          <path d="M158 156 L218 128" stroke="#F26B5B" stroke-width="4.5" stroke-linecap="round"/>
-          <circle cx="220" cy="127" r="5" fill="#F2B544"/>
-        </g>
-      </svg>
-    </div>
     <p class="aviso">Como ya estás en mi lista, te aviso por correo cuando abran.</p>
   </section>
 </aside>
