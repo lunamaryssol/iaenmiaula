@@ -1,10 +1,9 @@
-/* Columna lateral de las entradas (solo en computador): «Sobre mí» y «Próximamente: talleres en vivo».
-   Mismo contenido que la columna del blog (/blog/). En celular no se muestra.
+/* Columna lateral de las entradas (solo en computador): «Próximamente: talleres en vivo», fijo a la derecha.
+   «Sobre mí» va solo en la portada del blog (/blog/), abajo. En celular no se muestra.
    Al crear una entrada nueva: añade <script src="/blog/lateral.js"></script> antes de </body>. */
 (function(){
   var main=document.querySelector('main.wrap');
   if(!main||main.querySelector('.lat-columnas'))return;
-  var yo=location.pathname.split('/').filter(Boolean)[0]||'';
 
   var css=document.createElement('style');
   css.textContent=
@@ -32,16 +31,8 @@
   var principal=document.createElement('div');principal.className='lat-principal';
   while(main.firstChild)principal.appendChild(main.firstChild);
 
-  var aside=document.createElement('aside');aside.className='lat-aside';aside.setAttribute('aria-label','Sobre mí y talleres');
+  var aside=document.createElement('aside');aside.className='lat-aside';aside.setAttribute('aria-label','Talleres en vivo');
   aside.innerHTML=
-  '<section class="lat-caja lat-sobre">'+
-    '<img src="/img/profe.jpg" alt="Luna, autora de IA en mi aula" width="480" height="480" loading="lazy">'+
-    '<p class="lat-label">Sobre mí</p>'+
-    '<h2>Hola, soy Luna</h2>'+
-    '<p>Ingeniera de profesión y profe de tiempo completo en Medellín. La inteligencia artificial me apasiona y hoy es mi asistente para preparar clases.</p>'+
-    '<p>Aquí te enseño, en palabras sencillas y en español, a usarla para que <b>prepares mejores clases en menos tiempo</b>.</p>'+
-    (yo==='bienvenida'?'':'<a class="lat-enlace" href="/bienvenida/">Lee mi historia →</a>')+
-  '</section>'+
   '<section class="lat-caja lat-talleres">'+
     '<span class="lat-sello">Próximamente</span>'+
     '<h2>Talleres en vivo</h2>'+
