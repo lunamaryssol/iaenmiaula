@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="index, follow, max-snippet:-1">
+<style>html.con-muro,html.con-muro body{overflow:hidden;height:100%}html.con-muro body>*:not(.muro){filter:blur(10px);pointer-events:none;user-select:none}.muro{position:fixed;inset:0;z-index:9999}.muro iframe{width:100%;height:100%;border:0;display:block;background:transparent}</style>
+<script>
+/* Muro de registro: el texto completo está en la página (Google lo lee), pero quien no ha dejado nombre y correo ve el formulario encima, con la entrada borrosa detrás. */
+(function(){var ok=false;try{ok=localStorage.getItem("iaenmiaula_registro")==="ok";}catch(e){}
+if(!ok){document.documentElement.classList.add("con-muro");document.addEventListener("DOMContentLoaded",function(){for(var i=0,c=document.body.children;i<c.length;i++)c[i].setAttribute("inert","");var m=document.createElement("div");m.className="muro";m.innerHTML='<iframe src="/?destino=errores-de-tus-alumnos&amp;muro=1" title="Regístrate para leer la entrada"></iframe>';document.body.appendChild(m);});}})();
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Descubre en qué se van a equivocar tus alumnos antes de dar la clase · IA en mi aula</title>
+<meta name="description" content="El prompt que te dice los 3 errores más comunes de cualquier tema y cómo evitarlos, con el paso a paso para usarlo en ChatGPT o Gemini gratis. Para profesores de cualquier materia.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Poppins:wght@600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/blog/entrada.css">
+<link rel="canonical" href="https://iaenmiaula.com/errores-de-tus-alumnos/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Descubre en qué se van a equivocar tus alumnos antes de dar la clase", "description": "El prompt que te dice los 3 errores más comunes de cualquier tema y cómo evitarlos, con el paso a paso para usarlo en ChatGPT o Gemini gratis. Para profesores de cualquier materia.", "url": "https://iaenmiaula.com/errores-de-tus-alumnos/", "mainEntityOfPage": "https://iaenmiaula.com/errores-de-tus-alumnos/", "datePublished": "2026-12-04", "inLanguage": "es", "author": {"@type": "Organization", "name": "IA en mi aula", "url": "https://iaenmiaula.com/"}, "publisher": {"@type": "Organization", "name": "IA en mi aula", "url": "https://iaenmiaula.com/"}, "isPartOf": {"@type": "Blog", "name": "IA en mi aula", "url": "https://iaenmiaula.com/blog/"}, "isAccessibleForFree": false, "hasPart": {"@type": "WebPageElement", "isAccessibleForFree": false, "cssSelector": ".contenido-registro"}}</script>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="IA en mi aula">
+<meta property="og:url" content="https://iaenmiaula.com/errores-de-tus-alumnos/">
+<meta property="og:title" content="Descubre en qué se van a equivocar tus alumnos antes de dar la clase · IA en mi aula">
+<meta property="og:image" content="https://iaenmiaula.com/img/vista-previa.jpg?v=4">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="IA en mi aula: la IA fácil para profes. iaenmiaula.com">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://iaenmiaula.com/img/vista-previa.jpg?v=4">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/img/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+</head>
+<body class="contenido-registro">
+<div id="appContent">
+<header>
+  <div class="wrap">
+    <div class="top">
+      <a class="volver" href="/blog/">← Blog IA en mi aula</a>
+      <div class="marca">Entrada del blog<small>4 de diciembre de 2026 · Lectura de 6 min</small></div>
+    </div>
+    <div class="hero">
+      <div>
+        <p class="kicker">Para llegar a clase un paso adelante</p>
+        <h1>Descubre en qué se van a equivocar tus alumnos <span class="subr">antes de la clase
+          <svg viewBox="0 0 300 14" preserveAspectRatio="none" aria-hidden="true"><path d="M3 9 C 30 2, 55 13, 85 7 S 140 3, 170 8 S 235 12, 297 5" fill="none" stroke="#F26B5B" stroke-width="4" stroke-linecap="round"/></svg>
+        </span></h1>
+        <p class="lead">Un prompt de dos líneas te dice los 3 errores más comunes de cualquier tema y cómo evitarlos. Con ChatGPT o Gemini gratis, en 5 minutos.</p>
+      </div>
+      <div class="robi portada" aria-hidden="true"><img src="/img/blog/errores-de-tus-alumnos.svg" alt="" width="400" height="250"><img class="robi-mini" src="/img/iconos/robot.svg" alt="" width="90" height="90"></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="bloque" aria-labelledby="hola">
+    <p class="label">Antes de empezar</p>
+    <h2 id="hola">Hola, profe</h2>
+    <p>Durante años descubrí los errores de mis alumnos en plena clase. Explicaba un tema, ponía el primer ejercicio y ahí aparecía el error de siempre. Entonces tenía que improvisar la explicación, buscar otro ejemplo sobre la marcha y la clase se iba por otro lado.</p>
+    <p>Hoy le pregunto a la IA antes. Doy clases de español por videollamada a adultos de nivel intermedio y avanzado, casi todas individuales. Antes de enseñar el subjuntivo con «cuando», ya sé que mi alumno va a decir «cuando llegaré a casa, te llamo». Así que llego con el ejemplo preparado y con una forma sencilla de evitar ese error desde el principio.</p>
+    <p>Aquí tienes el prompt completo y el paso a paso. Mi ejemplo es de mi clase de español, y al final verás cómo queda en matemáticas, inglés, ciencias e historia: sirve para cualquier materia y cualquier edad.</p>
+    <p class="label" style="margin-top:30px">Lo que necesitas</p>
+    <div class="pasos">
+      <div class="mini"><img class="ico-mini" src="/img/iconos/chat.svg" alt="" width="72" height="72" loading="lazy"><h3>ChatGPT o Gemini</h3><p>Los dos son gratis. Si nunca usaste ninguno, empieza con ChatGPT: solo necesitas tu correo. También funciona en Claude.</p></div>
+      <div class="mini"><img class="ico-mini" src="/img/iconos/documento.svg" alt="" width="72" height="72" loading="lazy"><h3>La ficha de tu clase</h3><p>Es lo que hace que la IA hable de tu grupo y no de un grupo cualquiera. Si todavía no la tienes, <a href="/ficha-de-tu-clase/">aquí te enseño a crearla</a>.</p></div>
+      <div class="mini"><img class="ico-mini" src="/img/iconos/calendario.svg" alt="" width="72" height="72" loading="lazy"><h3>El tema de tu próxima clase</h3><p>El de mañana o el de la semana que viene. Funciona mejor si es un tema concreto, como «las fracciones» o «el pasado simple».</p></div>
+    </div>
+  </section>
+
+  <section class="cat" id="paso-a-paso" aria-labelledby="pap-t">
+    <div class="cathead"><span class="num">5</span><div><h2 id="pap-t">El paso a paso</h2><p>Del prompt a una actividad de 5 minutos que evita los errores.</p></div><span class="mins">10 min</span></div>
+<article class="card" id="paso-1">
+<div class="hd"><span class="n">1</span><h3>Abre un chat y pega la ficha de tu clase</h3><img class="ico" src="/img/iconos/pegar.svg" alt="" width="72" height="72" loading="lazy"></div>
+<p class="uso">Abre ChatGPT o Gemini y empieza un chat nuevo. Lo primero que escribes es la ficha de tu clase: quiénes son tus alumnos, su nivel y cómo das la clase.</p>
+<p class="uso">Sin la ficha, la IA te da los errores típicos de cualquier grupo del mundo. Con la ficha, te da los de tu grupo. Por ejemplo, si en tu ficha dice que tus alumnos hablan inglés, la IA te avisa de los errores que vienen del inglés, que son distintos de los de alguien que habla portugués.</p>
+<div class="prompt"><div class="barra"><i></i><i></i><i></i><span>Copia y pega</span></div><div class="txt">Esta es la ficha de mi clase: <span class="ph">[pega aquí tu ficha]</span>. Tenla en cuenta en todo lo que te pida en este chat.</div></div><div class="acciones"><button class="btn copiar" type="button">Copiar prompt</button></div>
+<p class="truco"><b>Consejo:</b> Si todavía no tienes tu ficha, <a href="/ficha-de-tu-clase/">créala aquí</a> en 10 minutos. La usas en este prompt y en todos los demás.</p>
+</article>
+<article class="card" id="paso-2">
+<div class="hd"><span class="n">2</span><h3>El prompt: los 3 errores más comunes</h3><img class="ico" src="/img/iconos/lupa.svg" alt="" width="72" height="72" loading="lazy"></div>
+<p class="uso">En el mismo chat, copia este prompt y cambia lo que va entre corchetes: el tema y la edad o el nivel de tus alumnos.</p>
+<div class="prompt"><div class="barra"><i></i><i></i><i></i><span>El prompt completo</span></div><div class="txt">Mañana voy a enseñar <span class="ph">[el subjuntivo después de «cuando»]</span> a alumnos de <span class="ph">[nivel intermedio, adultos]</span>. Dime los 3 errores más comunes que cometen con este tema y, para cada uno, una forma sencilla de evitarlo en clase.</div></div><div class="acciones"><button class="btn copiar" type="button">Copiar prompt</button></div>
+<p class="uso">Pido 3 errores a propósito. Si pides «todos los errores», la IA te da una lista de diez y no sabes por dónde empezar. Con 3, tienes justo lo que cabe en una clase.</p>
+<p class="truco"><b>Consejo:</b> Sé concreto con el tema. «El subjuntivo» es enorme; «el subjuntivo después de “cuando”» le dice a la IA exactamente qué vas a enseñar.</p>
+</article>
+<article class="card" id="paso-3">
+<div class="hd"><span class="n">3</span><h3>Pide cómo lo diría tu alumno</h3><img class="ico" src="/img/iconos/conversacion.svg" alt="" width="72" height="72" loading="lazy"></div>
+<p class="uso">Un error explicado en abstracto se olvida rápido. Lo que más me sirve es ver la frase tal como la diría mi alumno, con la corrección al lado. Así reconozco el error en cuanto aparece.</p>
+<div class="prompt"><div class="barra"><i></i><i></i><i></i><span>Copia y pega</span></div><div class="txt">Para cada error, dame un ejemplo de cómo lo <span class="ph">[diría o escribiría]</span> un alumno, la versión correcta y una explicación de máximo 2 líneas que yo le pueda dar en clase.</div></div><div class="acciones"><button class="btn copiar" type="button">Copiar prompt</button></div>
+<p class="uso">Con mi ejemplo, la IA me devolvió cosas así: «Cuando llegaré a casa, te llamo» → «Cuando llegue a casa, te llamo». Y una explicación corta: después de «cuando», si hablamos del futuro, va el subjuntivo.</p>
+</article>
+<article class="card" id="paso-4">
+<div class="hd"><span class="n">4</span><h3>Convierte los errores en 5 minutos de clase</h3><img class="ico" src="/img/iconos/reloj.svg" alt="" width="72" height="72" loading="lazy"></div>
+<p class="uso">Saber los errores ya te ayuda. Si además los conviertes en una actividad corta, tus alumnos los ven antes de cometerlos. Yo la pongo al principio de la clase, compartiendo pantalla.</p>
+<div class="prompt"><div class="barra"><i></i><i></i><i></i><span>Copia y pega</span></div><div class="txt">Con esos 3 errores, crea una actividad de <span class="ph">[5 minutos]</span> para el inicio de la clase: <span class="ph">[6 frases]</span>, algunas correctas y otras con uno de los errores, para que mis alumnos encuentren y corrijan las que están mal. Dame aparte las respuestas.</div></div><div class="acciones"><button class="btn copiar" type="button">Copiar prompt</button></div>
+<p class="truco"><b>Consejo:</b> Si das clase presencial, puedes proyectarla o escribir las frases en la pizarra. Si das clase online, compártela en pantalla o pégala en el chat de la videollamada.</p>
+</article>
+<article class="card" id="paso-5">
+<div class="hd"><span class="n">5</span><h3>Compáralo con tu experiencia y guárdalo</h3><img class="ico" src="/img/iconos/revisar.svg" alt="" width="72" height="72" loading="lazy"></div>
+<p class="uso">Lee los 3 errores con tus ojos de profe. Muchas veces vas a pensar «sí, justo ese». Otras, vas a echar de menos un error que tú ves todos los años y la IA no mencionó. Añádelo: tu experiencia vale más que cualquier lista.</p>
+<p class="uso">Después, guarda el prompt en tu documento «Mis prompts que funcionan». La próxima vez solo cambias el tema y el nivel.</p>
+<p class="truco"><b>Consejo:</b> Hazlo la víspera de cada tema nuevo. Son 5 minutos y llegas a clase sabiendo dónde se van a equivocar.</p>
+</article>
+  </section>
+
+  <section class="bloque" aria-labelledby="materias">
+    <p class="label">Para cualquier materia</p>
+    <h2 id="materias">Así queda en otras materias</h2>
+    <p>Solo cambias lo que va entre corchetes. Estos son errores que la IA suele señalar en cada caso:</p>
+    <div class="pasos" style="grid-template-columns:repeat(2,1fr)">
+      <div class="mini"><img class="ico-mini" src="/img/iconos/niveles.svg" alt="" width="72" height="72" loading="lazy"><h3>Matemáticas</h3><p>«La suma de fracciones a alumnos de 12 años». Un error típico: sumar arriba y abajo, y decir que 1/2 + 1/3 = 2/5.</p></div>
+      <div class="mini"><img class="ico-mini" src="/img/iconos/ab.svg" alt="" width="72" height="72" loading="lazy"><h3>Inglés</h3><p>«El presente simple a principiantes adultos». Un error típico: olvidar la -s de la tercera persona, como en «she work».</p></div>
+      <div class="mini"><img class="ico-mini" src="/img/iconos/mundo.svg" alt="" width="72" height="72" loading="lazy"><h3>Ciencias</h3><p>«Las estaciones del año a alumnos de 15 años». Un error típico: creer que en verano hace calor porque la Tierra está más cerca del Sol.</p></div>
+      <div class="mini"><img class="ico-mini" src="/img/iconos/libro.svg" alt="" width="72" height="72" loading="lazy"><h3>Historia</h3><p>«Las líneas del tiempo a alumnos de 13 años». Un error típico: pensar que el año 300 a. C. va después del 100 a. C.</p></div>
+    </div>
+  </section>
+
+  <section class="bloque" aria-labelledby="reglas">
+    <p class="label">Antes de llevarlo a clase</p>
+    <h2 id="reglas">Mis 2 reglas de siempre</h2>
+    <div class="pasos" style="grid-template-columns:repeat(2,1fr)">
+      <div class="mini"><img class="ico-mini" src="/img/iconos/escudo.svg" alt="" width="72" height="72" loading="lazy"><h3>Protege a tu grupo</h3><p>Nunca pegues nombres, notas ni datos personales de tus estudiantes. Describe al grupo en general: la IA no necesita más.</p></div>
+      <div class="mini"><img class="ico-mini" src="/img/iconos/revisar.svg" alt="" width="72" height="72" loading="lazy"><h3>Revisa siempre</h3><p>La IA te dice los errores más probables y a veces se equivoca, con mucha seguridad. Tú lees, compruebas y decides qué llega a tu clase.</p></div>
+    </div>
+  </section>
+
+  <div id="relacionadas"></div>
+</main>
+
+<footer>
+  <div class="wrap"><a href="/blog/">Blog IA en mi aula</a> · La IA ayuda, el profe decide. · <a href="/politica-tratamiento-datos.html">Política de Tratamiento de Datos Personales</a></div>
+</footer>
+</div>
+<script src="/blog/entrada.js"></script>
+<script src="/blog/relacionadas.js"></script>
+<script src="/blog/lateral.js"></script>
+</body>
+</html>

@@ -13,7 +13,8 @@
     'errores-con-la-ia':['Prompts','7 errores que me hacían perder tiempo con la IA (y el prompt que los evita)'],
     'kit-de-domingo':['Prompts','Kit de domingo: 25 prompts para preparar tu semana de clases en 1 hora'],
     'trabajo-hecho-con-ia':['IA con criterio','Revisa si un trabajo lo hizo la IA: mi método sin detectores'],
-    'presentaciones-con-ia':['Prompts','Presentaciones con IA que no parecen hechas por IA']
+    'presentaciones-con-ia':['Prompts','Presentaciones con IA que no parecen hechas por IA'],
+    'errores-de-tus-alumnos':['Prompts','Descubre en qué se van a equivocar tus alumnos antes de dar la clase']
   };
   var R={
     'bienvenida':['primeros-prompts','ficha-de-tu-clase','kit-de-domingo'],
@@ -24,7 +25,8 @@
     'errores-con-la-ia':['primeros-prompts','ficha-de-tu-clase','trabajo-hecho-con-ia'],
     'kit-de-domingo':['planificar-la-semana','clase-completa-con-ia','ficha-de-tu-clase'],
     'trabajo-hecho-con-ia':['errores-con-la-ia','ficha-de-tu-clase','presentaciones-con-ia'],
-    'presentaciones-con-ia':['clase-completa-con-ia','ficha-de-tu-clase','kit-de-domingo']
+    'presentaciones-con-ia':['clase-completa-con-ia','ficha-de-tu-clase','kit-de-domingo'],
+    'errores-de-tus-alumnos':['ficha-de-tu-clase','clase-completa-con-ia','kit-de-domingo']
   };
   var yo=location.pathname.split('/').filter(Boolean)[0]||'';
   var caja=document.getElementById('relacionadas');
