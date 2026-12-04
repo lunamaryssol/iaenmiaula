@@ -77,7 +77,7 @@ Que no necesiten materiales ni tecnología.`,
 una individual, una en parejas, una en grupos de 4, una en la que se muevan por el aula y una para hacer en casa.
 
 Para cada una: instrucciones en máximo 4 pasos, duración y material necesario.`,
-        tip: 'En mi clase de español la de «moverse por el aula» siempre es la favorita, incluso con adultos.',
+        tip: 'Si das clase online, cambia «se muevan por el aula» por «se levanten y busquen algo en su casa».',
       },
       {
         title: 'Un juego de repaso',
