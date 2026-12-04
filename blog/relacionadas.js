@@ -28,6 +28,7 @@
     'presentaciones-con-ia':['clase-completa-con-ia','metodo_aula','kit-de-domingo'],
     'errores-de-tus-alumnos':['metodo_aula','clase-completa-con-ia','kit-de-domingo']
   };
+  var I={'metodo_aula':'ficha-de-tu-clase'};
   var yo=location.pathname.split('/').filter(Boolean)[0]||'';
   var caja=document.getElementById('relacionadas');
   if(!caja)return;
@@ -72,5 +73,5 @@
   function esc(t){return t.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
   caja.className='relacionadas';
   caja.innerHTML='<p class="rel-label">Sigue leyendo</p><h2>Te puede servir también</h2><div class="rel-grid">'+
-    lista.map(function(s){var e=E[s];return '<a class="rel" href="/'+s+'/"><img src="/img/blog/'+s+'.svg" alt="" width="400" height="250"><span class="tag">'+esc(e[0])+'</span><h3>'+esc(e[1])+'</h3></a>';}).join('')+'</div>';
+    lista.map(function(s){var e=E[s];return '<a class="rel" href="/'+s+'/"><img src="/img/blog/'+(I[s]||s)+'.svg" alt="" width="400" height="250"><span class="tag">'+esc(e[0])+'</span><h3>'+esc(e[1])+'</h3></a>';}).join('')+'</div>';
 })();
