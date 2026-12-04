@@ -1,5 +1,5 @@
 /* Columna lateral de las entradas (solo en computador): «Próximamente: talleres en vivo», fijo a la derecha.
-   «Sobre mí» va solo en la portada del blog (/biblioteca/), abajo. En celular no se muestra.
+   «Sobre mí» va solo en la portada de la biblioteca (/biblioteca/), abajo. En celular no se muestra.
    Al crear una entrada nueva: añade <script src="/biblioteca/lateral.js"></script> antes de </body>. */
 (function(){
   var main=document.querySelector('main.wrap');
