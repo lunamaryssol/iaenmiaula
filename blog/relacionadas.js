@@ -7,7 +7,7 @@
   var E={
     'bienvenida':['Lanzamiento','¿Por qué nace este blog?'],
     'primeros-prompts':['Empieza aquí','Tus primeros prompts para preparar clases con IA'],
-    'ficha-de-tu-clase':['Empieza aquí','Haz que la IA te entreviste y crea la ficha de tu clase'],
+    'ficha-de-tu-clase':['Empieza aquí','Método AULA: el primer paso para preparar tus clases con IA'],
     'clase-completa-con-ia':['Clase en 20 minutos','Preparo una clase completa con IA: los 6 prompts'],
     'planificar-la-semana':['Prompts','El prompt que uso cada semana para planificar mis clases'],
     'errores-con-la-ia':['Prompts','7 errores que me hacían perder tiempo con la IA (y el prompt que los evita)'],
@@ -31,6 +31,16 @@
   var yo=location.pathname.split('/').filter(Boolean)[0]||'';
   var caja=document.getElementById('relacionadas');
   if(!caja)return;
+  /* El Método AULA es la preparación previa a los recursos prácticos. */
+  if(yo && yo!=='ficha-de-tu-clase' && yo!=='bienvenida'){
+    var principal=document.querySelector('main.wrap');
+    if(principal && !document.getElementById('metodo-aula-previo')){
+      var aviso=document.createElement('section');aviso.id='metodo-aula-previo';aviso.className='bloque';
+      aviso.setAttribute('aria-labelledby','metodo-aula-previo-titulo');
+      aviso.innerHTML='<p class="label">ANTES DE UTILIZAR ESTE RECURSO</p><h2 id="metodo-aula-previo-titulo">Empieza por el Método AULA</h2><p>Si aún no tienes tu mapa de clase, créalo primero. Compártelo con la IA antes de pegar los prompts de esta entrada para obtener propuestas ajustadas a tu realidad docente.</p><p><a href="/ficha-de-tu-clase/"><b>Aprende el Método AULA →</b></a></p>';
+      principal.insertBefore(aviso,principal.firstChild);
+    }
+  }
   var lista=R[yo]||Object.keys(E).filter(function(k){return k!==yo&&k!=='bienvenida';}).slice(-3).reverse();
   var css=document.createElement('style');
   css.textContent='.relacionadas{margin:10px 0 44px}'+
