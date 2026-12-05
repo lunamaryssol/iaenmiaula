@@ -55,3 +55,31 @@
   if(footer)footer.insertAdjacentElement('beforebegin',aviso);
   else document.body.appendChild(aviso);
 })();
+
+/* Suscripción a YouTube: botón flotante común a los recursos individuales. */
+(function(){
+  if(!/^\/r\/[a-z0-9]+\/(?:index\.html)?$/.test(location.pathname))return;
+  if(document.documentElement.classList.contains('con-muro'))return;
+  try{if(localStorage.getItem('iaenmiaula_registro')!=='ok')return;}catch(e){return;}
+  if(document.getElementById('youtube-suscripcion-flotante'))return;
+  var css=document.createElement('style');
+  css.textContent=
+    '#youtube-suscripcion-flotante{position:fixed;right:16px;bottom:16px;right:max(16px, env(safe-area-inset-right));bottom:max(16px, env(safe-area-inset-bottom));z-index:1000;display:flex;align-items:center;justify-content:center;width:64px;height:45px;box-sizing:border-box;border:0;border-radius:12px;background:#ff0000;color:white;box-shadow:0 3px 12px rgba(0,0,0,.23);text-decoration:none;transition:background .15s,transform .15s;-webkit-tap-highlight-color:transparent}'+
+    '#youtube-suscripcion-flotante:hover{background:#d90000;transform:translateY(-2px)}'+
+    '#youtube-suscripcion-flotante:focus-visible{outline:3px solid #1f6f8b;outline-offset:4px}'+
+    '#youtube-suscripcion-flotante svg{display:block;width:21px;height:24px;flex:none}'+
+    '@media(max-width:600px){#youtube-suscripcion-flotante{width:58px;height:44px;right:max(12px, env(safe-area-inset-right));bottom:max(12px, env(safe-area-inset-bottom))}}'+
+    '@media(prefers-reduced-motion:reduce){#youtube-suscripcion-flotante{transition:none}}'+
+    '@media print{#youtube-suscripcion-flotante{display:none!important}}'+
+    'html.con-muro #youtube-suscripcion-flotante{display:none!important}';
+  document.head.appendChild(css);
+  var link=document.createElement('a');
+  link.id='youtube-suscripcion-flotante';
+  link.href='https://www.youtube.com/@i.a.para.profesores?sub_confirmation=1';
+  link.target='_blank';
+  link.rel='noopener noreferrer';
+  link.setAttribute('aria-label','Suscríbete al canal de YouTube de IA en mi aula');
+  link.title='Suscríbete en YouTube';
+  link.innerHTML='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 21 24" aria-hidden="true" focusable="false"><path d="M2 2 L20 12 L2 22 Z" fill="white"/></svg>';
+  document.body.appendChild(link);
+})();
