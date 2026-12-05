@@ -28,3 +28,9 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #000;
 .gate-h1 .subr svg path,h1 .subr svg path{stroke:#E5E338;stroke-width:6}
 .yt-fija{background:#4EC5C1;border-top:2px solid #000}.yt-banda{background:#fff;border:2px solid #000;box-shadow:3px 3px 0 #4EC5C1}
 @media print{.bloque,.card,.access-card,.cierre,.cathead,.prompt{box-shadow:none}}
+
+/* Ficha de estilo: acentos funcionales y contraste legible. */
+.frase{border-left-color:var(--aguamarina)}
+.cierre h2 span{box-shadow:inset 0 -.36em var(--lima)}
+.btn,.cta,.access-submit{color:var(--negro)}
+@media print{.cierre h2 span{box-shadow:none}}
