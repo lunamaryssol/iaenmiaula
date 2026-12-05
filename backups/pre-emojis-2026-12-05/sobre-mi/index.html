@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="index, follow, max-snippet:-1">
+<style>
+/* Ilustraciones dentro de las entradas */
+.robi.portada{position:relative;width:min(400px,100%)}
+.robi.portada>img:first-child{display:block;width:100%;height:auto;border-radius:28px}
+.robi-mini{position:absolute;left:-14px;bottom:-18px;width:92px;height:92px;transform:rotate(-8deg)}
+.card .hd .ico{margin-left:auto;flex:none;width:72px;height:72px}
+.cathead .ico{flex:none;width:64px;height:64px}
+.ico-mini{display:block;width:60px;height:60px;margin:0 0 8px}
+.regla .ico-mini{width:54px;height:54px}
+.ico-cierre{flex:none;width:96px;height:96px}
+@media (max-width:760px){.robi.portada{width:100%;justify-self:stretch}.robi-mini{width:70px;height:70px;left:-6px}.card .hd .ico{width:56px;height:56px}.ico-cierre{width:72px;height:72px}}
+</style>
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sobre mí · Por qué nació IA en mi aula</title>
+<meta name="description" content="Conoce quién está detrás de IA en mi aula y por qué nació este proyecto.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Poppins:wght@600;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --petroleo:#000000;
+    --mostaza:#E5E338;
+    --coral:#EC576B;
+    --coral-sombra:#000000;
+    --tinta:#000000;
+    --tinta-suave:#000000;
+    --linea:#000000;
+    --titulos:'Poppins',system-ui,sans-serif;
+    --texto:'Nunito',system-ui,sans-serif;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:#fff;color:var(--tinta);font-family:var(--texto);font-size:17px;line-height:1.65}
+  a{color:var(--petroleo)}
+  .wrap{max-width:820px;margin:0 auto;padding:0 22px}
+
+  header{padding:44px 0 8px}
+  .top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+  .volver{font:800 15px var(--titulos);color:var(--petroleo);text-decoration:none;border:2px solid var(--linea);border-radius:999px;padding:7px 16px}
+  .volver:hover{border-color:var(--petroleo)}
+  .marca{font-family:var(--titulos);font-weight:600;font-size:15px;text-align:right;line-height:1.35}
+  .marca small{display:block;font-family:var(--texto);font-weight:400;color:var(--tinta-suave);font-size:14px}
+  .hero{display:grid;grid-template-columns:1fr 210px;gap:28px;align-items:center;margin-top:26px}
+  .kicker{font-family:var(--titulos);font-weight:600;color:var(--coral);font-size:20px;margin:0 0 6px}
+  h1{font-family:var(--titulos);font-weight:800;color:var(--petroleo);font-size:clamp(32px,5.4vw,48px);line-height:1.1;margin:0 0 14px;letter-spacing:-.5px}
+  h1 .subr{position:relative;white-space:nowrap}
+  h1 .subr svg{position:absolute;left:0;bottom:-10px;width:100%;height:14px}
+  .lead{color:var(--tinta-suave);font-size:19px;margin:22px 0 0}
+  .foto{position:relative;justify-self:center;width:210px}
+  .foto::before{content:"";position:absolute;inset:-10px -14px 6px 10px;background:#E5E338;border-radius:58% 42% 55% 45% / 48% 55% 45% 52%}
+  .foto img{position:relative;display:block;width:100%;height:auto;border-radius:50%;border:5px solid #fff;box-shadow:0 10px 30px rgba(0,0,0,.08)}
+  .foto span{position:absolute;right:-6px;bottom:6px;background:var(--mostaza);font:800 13px var(--titulos);padding:6px 12px;border-radius:999px;transform:rotate(-4deg)}
+
+  .bloque{background:#fff;border:2px solid var(--linea);border-radius:28px;padding:30px 32px;box-shadow:0 10px 30px rgba(0,0,0,.08);margin:28px 0}
+  .bloque p{margin:12px 0 0}
+  .label{font-family:var(--titulos);font-weight:600;letter-spacing:2.5px;font-size:13px;color:var(--petroleo);text-transform:uppercase;margin:0}
+  h2{font-family:var(--titulos);font-weight:800;color:var(--petroleo);font-size:clamp(25px,4vw,32px);line-height:1.15;margin:6px 0 4px;letter-spacing:-.3px}
+  h3{font-family:var(--titulos);font-weight:600;color:var(--petroleo);font-size:19px;line-height:1.25;margin:0}
+  .hl{background:linear-gradient(transparent 60%, var(--mostaza) 60%, var(--mostaza) 92%, transparent 92%);padding:0 2px}
+  .frase{margin:22px 0 0!important;padding:16px 20px;border-left:6px solid var(--coral);border-radius:0 16px 16px 0;background:#fff;font:600 19px/1.45 var(--titulos);color:var(--petroleo)}
+
+  .reglas{display:grid;gap:14px;margin-top:16px}
+  .regla{display:flex;gap:16px;background:#fff;border:2px solid var(--linea);border-radius:20px;padding:18px 20px}
+  .bola{flex:none;display:inline-flex;width:38px;height:38px;border-radius:50%;background:var(--mostaza);font:800 17px var(--titulos);align-items:center;justify-content:center}
+  .regla p{margin:6px 0 0;color:var(--tinta-suave);font-size:16px}
+
+  .prompt{margin-top:16px;border:2.5px solid var(--petroleo);border-radius:16px;overflow:hidden}
+  .barra{background:var(--petroleo);padding:8px 14px;display:flex;align-items:center;gap:7px}
+  .barra i{width:10px;height:10px;border-radius:50%;display:block;background:#fff}
+  .barra i:first-child{background:var(--coral)}.barra i:nth-child(2){background:var(--mostaza)}
+  .barra span{margin-left:auto;font:600 12px var(--titulos);color:#fff;letter-spacing:1.5px;text-transform:uppercase}
+  .txt{padding:16px 18px;white-space:pre-wrap;font-size:16.5px;line-height:1.6;background:#fff}
+  .ph{background:#E5E338;border:1px solid var(--mostaza);border-radius:5px;padding:0 4px;font-weight:700}
+  .acciones{margin-top:14px}
+  .btn{font:800 16px var(--titulos);cursor:pointer;border-radius:999px;padding:11px 22px;border:2.5px solid var(--coral);background:var(--coral);color:#fff;box-shadow:0 4px 0 var(--coral-sombra)}
+  .btn:hover{background:#EC576B}
+  .btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--coral-sombra)}
+  .btn.ok{background:var(--petroleo);border-color:var(--petroleo);box-shadow:0 4px 0 #000000}
+  .btn:focus-visible{outline:3px solid var(--mostaza);outline-offset:2px}
+
+  .cierre{background:#fff;border:2.5px solid var(--petroleo);border-radius:32px;padding:32px 34px;margin:40px 0 40px}
+  .cierre h2{margin:0 0 8px}
+  .cierre h2 span{color:var(--coral)}
+  .cierre p{margin:8px 0 0;color:var(--tinta-suave)}
+  .firma{font:600 17px var(--titulos);color:var(--petroleo)!important;margin-top:16px!important}
+  .cta{display:inline-block;margin-top:18px;background:var(--coral);color:#fff;font:800 17px var(--titulos);text-decoration:none;padding:13px 26px;border-radius:999px;box-shadow:0 5px 0 var(--coral-sombra)}
+  .cta:hover{background:#EC576B}
+  .cierre-botones{display:flex;flex-direction:column;gap:14px;margin-top:18px;max-width:420px}
+  .cierre-botones .cta{margin-top:0}
+  .cta.secundario{background:#fff;color:var(--petroleo);border:2.5px solid var(--petroleo);box-shadow:none;font-size:16px;padding:11px 22px}
+  .cta.secundario:hover{background:#E5E338}
+  footer{padding:0 0 46px;text-align:center;color:var(--tinta-suave);font-size:15px}
+
+  @media (max-width:700px){
+    .hero{grid-template-columns:1fr}
+    .foto{order:-1;width:160px;justify-self:start;margin-left:10px}
+    .marca{text-align:left}
+    .bloque{padding:24px 20px}
+    .cierre{padding:26px 22px}
+    .txt{font-size:15.5px;padding:14px}
+  }
+</style>
+<link rel="canonical" href="https://iaenmiaula.com/bienvenida/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "¿Por qué nace IA en mi aula?", "description": "Conoce por qué nació IA en mi aula: quién soy, por qué creé IA en mi aula y tres reglas para empezar a usar la IA en tus clases.", "url": "https://iaenmiaula.com/bienvenida/", "mainEntityOfPage": "https://iaenmiaula.com/bienvenida/", "datePublished": "2026-11-23", "inLanguage": "es", "author": {"@type": "Organization", "name": "IA en mi aula", "url": "https://iaenmiaula.com/"}, "publisher": {"@type": "Organization", "name": "IA en mi aula", "url": "https://iaenmiaula.com/"}, "isPartOf": {"@type": "CollectionPage", "name": "Biblioteca de recursos para profesores", "url": "https://iaenmiaula.com/biblioteca/"}, "isAccessibleForFree": false, "hasPart": {"@type": "WebPageElement", "isAccessibleForFree": false, "cssSelector": ".contenido-registro"}}</script>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="IA en mi aula">
+<meta property="og:url" content="https://iaenmiaula.com/sobre-mi/">
+<meta property="og:title" content="¿Por qué nace IA en mi aula? · IA en mi aula">
+<meta property="og:image" content="https://iaenmiaula.com/img/vista-previa-robi.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1731">
+<meta property="og:image:height" content="909">
+<meta property="og:image:alt" content="IA en mi aula · Prepara mejores clases y en menos tiempo · Biblioteca de recursos">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://iaenmiaula.com/img/vista-previa-robi.png">
+<link rel="icon" href="/favicon.svg?v=robi-3" type="image/svg+xml">
+<link rel="icon" href="/img/favicon-32.png?v=robi-3" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png?v=robi-3">
+<link rel="canonical" href="https://iaenmiaula.com/sobre-mi/">
+<meta property="og:url" content="https://iaenmiaula.com/sobre-mi/">
+<link rel="stylesheet" href="/biblioteca/marca.css?v=botones-5">
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="top">
+      
+      <div class="marca">Recurso de la biblioteca<small>23 de noviembre de 2026 · Lectura de 4 min</small></div>
+    </div>
+    <div class="hero">
+      <div>
+        <p class="kicker">Lanzamiento</p>
+        <h1>¿Por qué nace <span class="subr">este espacio
+          <svg viewBox="0 0 300 14" preserveAspectRatio="none" aria-hidden="true"><path d="M3 9 C 30 2, 55 13, 85 7 S 140 3, 170 8 S 235 12, 297 5" fill="none" stroke="#EC576B" stroke-width="4" stroke-linecap="round"/></svg>
+        </span>?</h1>
+        <p class="lead">Quién soy, por qué nació IA en mi aula y tres reglas sencillas para que empieces hoy a usar la inteligencia artificial en tus clases.</p>
+      </div>
+      <div class="foto"><img src="/img/profe.jpg" alt="Luna, autora de IA en mi aula" width="480" height="480"><span>¡Hola, soy Luna!</span></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="bloque" aria-labelledby="quien">
+    <p class="label">Un poco de mí</p>
+    <h2 id="quien">De ingeniera a profe</h2>
+    <p>Durante 20 años trabajé como ingeniera. Mis jornadas terminaban muy tarde y el trabajo era muy pesado. Muchas veces me daban las 3 de la mañana sin poder dormir, dándoles vueltas a las preocupaciones y a los pendientes. Mi salud empezó a resentirse en todos los sentidos, hasta que llegó el burnout.</p>
+    <p>Entonces tomé una decisión: dejé la ingeniería y hoy me dedico por completo a lo que me gusta, enseñar.</p>
+  </section>
+
+  <section class="bloque" aria-labelledby="porque">
+    <p class="label">Un poco más de mí</p>
+    <h2 id="porque">Por qué nació este espacio</h2>
+    <p>Cuando empecé como profe me hice una promesa: no volver a caer en lo mismo. Enseñar no me iba a quitar otra vez a mi familia, mis ratos de diversión ni mi tiempo libre.</p>
+    <p>Ahí entró la inteligencia artificial, que me apasiona. Hoy es mi asistente: <b>me ayuda a preparar mejores clases en menos tiempo, y ese tiempo que gano es para mí.</b></p>
+    <p>Este espacio nació para compartirte lo que a mí me funciona, en palabras sencillas, <span class="hl">para que tú también prepares buenas clases sin que el trabajo se coma tu vida.</span></p>
+    <p class="frase">La IA ayuda, el profe decide.</p>
+  </section>
+
+  <section class="bloque" aria-labelledby="reglas">
+    <p class="label">Tu primer regalo</p>
+    <h2 id="reglas">3 reglas para empezar con buen pie</h2>
+    <div class="reglas">
+      <div class="regla"><span class="bola">1</span><div><img class="ico-mini" src="/img/iconos/conversacion.svg" alt="" width="72" height="72" loading="lazy"><h3>Háblale como a un asistente nuevo</h3><p>La IA no conoce tu clase. Dile siempre quién eres, para quién es, qué quieres lograr y cómo lo quieres. Con más contexto, mejor respuesta.</p></div></div>
+      <div class="regla"><span class="bola">2</span><div><img class="ico-mini" src="/img/iconos/revisar.svg" alt="" width="72" height="72" loading="lazy"><h3>Revisa todo antes de llevarlo al aula</h3><p>La IA a veces se equivoca o inventa datos con total seguridad. Úsala para el primer borrador; tu criterio de profe da la última palabra.</p></div></div>
+      <div class="regla"><span class="bola">3</span><div><img class="ico-mini" src="/img/iconos/escudo.svg" alt="" width="72" height="72" loading="lazy"><h3>Cuida los datos de tus estudiantes</h3><p>No escribas nombres completos, documentos ni información privada. Para pedir ayuda basta con decir «un estudiante de 12 años que…».</p></div></div>
+    </div>
+  </section>
+
+  <section class="cierre" aria-label="Despedida">
+    <h2>Esto apenas <span>empieza</span></h2>
+    <p>En IA en mi aula comparto ideas y recursos prácticos para que la IA te quite trabajo, no te lo dé.</p>
+    <p>Gracias por estar aquí desde el principio. Me hace mucha ilusión acompañarte.</p>
+    <p class="firma">— Luna, IA en mi aula</p>
+  </section>
+  
+</main>
+
+<footer>
+  <div class="wrap"> · La IA ayuda, el profe decide. · <a href="/politica-tratamiento-datos.html">Política de Tratamiento de Datos Personales</a></div>
+</footer>
+
+
+<script src="/biblioteca/metodo-aula.js?v=1" data-metodo-aula defer></script>
+</body>
+</html>
