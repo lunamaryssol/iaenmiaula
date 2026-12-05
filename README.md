@@ -1,6 +1,8 @@
-# IA en mi aula · Registro y biblioteca de recursos «IA en mi aula»
+# IA en mi aula · Recursos individuales
 
-- `index.html`: página de registro en la raíz (iaenmiaula.com): nombre, correo y dos casillas de autorización. El formulario envía los datos a un Google Apps Script que los guarda en una hoja de Google. Al registrarse, la persona entra a la Biblioteca de recursos de IA en mi aula (`biblioteca/`) o a la entrada que pidió con `/?destino=<carpeta>`. Cada entrada es una carpeta con su `index.html` (p. ej. `kit-de-domingo/`) y revisa en `localStorage` (`iaenmiaula_registro`) que el registro se haya hecho; si no, manda al formulario. Es un control de cortesía en el navegador, no seguridad real.
+- `index.html`: página de registro de iaenmiaula.com (nombre, correo y autorizaciones), con acceso a Sobre mí. Sin destino, no abre un recurso. Si el registro viene de un recurso, lo devuelve a esa entrada tras confirmar el guardado.
+- Los recursos individuales se publican en `r/<identificador-aleatorio>/index.html`, sin catálogo público, sin navegación a otras entradas ni recomendaciones. El registro se comprueba en el navegador; no es seguridad real.
 - Política de datos: `politica-tratamiento-datos.html`.
-- Diseño con la identidad de IA en mi aula (paleta «Confianza cálida», Poppins y Nunito).
-- Recursos nuevos de la biblioteca: comparten `biblioteca/entrada.css` (estilos), `biblioteca/entrada.js` (botones «Copiar prompt») y `biblioteca/lateral.js` (columna derecha en computador: «Sobre mí» y «Próximamente: talleres en vivo»). Una por video guionado; su enlace va en la descripción del video.
+- Diseño: paleta «Confianza cálida», Poppins y Nunito.
+- Cada recurso nuevo debe cargar `/biblioteca/entrada.js` antes de cerrar el body. Este archivo conserva los botones «Copiar prompt» e inserta automáticamente el único aviso común de próximos talleres y cursos **al final del contenido**, antes del pie de página. En fichas imprimibles, el aviso queda fuera de la hoja y no se imprime. El texto se mantiene en entrada.js y el estilo en aviso.css; no duplicar el aviso dentro del HTML ni utilizar lateral.js. Primero se entrega valor y después se anuncia la oferta. No colocar el aviso al inicio ni en un lateral.
+- Los recursos pueden usar `/biblioteca/entrada.css` y el aviso carga su propia hoja de estilo si es necesario. Compartir únicamente la URL individual correspondiente al video.
