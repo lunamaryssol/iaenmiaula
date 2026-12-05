@@ -64,6 +64,45 @@ if(!ok){document.documentElement.classList.add("con-muro");document.addEventList
 }
 </style>
 
+
+<style>
+/* Método AULA: sustitución de ilustraciones por emojis */
+.emoji-portada{
+  display:flex;align-items:center;justify-content:center;
+  aspect-ratio:4/3;min-height:220px;
+  background:#4EC5C1;border:2px solid #000;border-radius:28px;
+  box-shadow:6px 6px 0 #000;
+  font-size:clamp(100px,12vw,150px);line-height:1;
+}
+.emoji-mini{
+  display:flex;align-items:center;justify-content:flex-start;
+  width:60px;height:60px;margin:0 0 8px;
+  font-size:42px;line-height:1;
+}
+.card .hd .emoji-paso{
+  display:inline-flex;align-items:center;justify-content:center;
+  margin-left:auto;flex:none;width:56px;height:56px;
+  border:2px solid #000;border-radius:16px;background:#E5E338;
+  font-size:30px;line-height:1;
+}
+#cierre-editorial-recurso .emoji-cierre-icon{
+  display:flex;align-items:center;justify-content:center;flex:none;line-height:1;
+}
+#cierre-editorial-recurso .compartir-recurso__icono.emoji-cierre-icon{
+  width:48px;height:48px;margin:0 0 12px;font-size:38px;
+}
+#cierre-editorial-recurso .reglas-comunes__mini .emoji-cierre-icon{
+  width:60px;height:60px;margin:0 0 8px;font-size:46px;
+}
+@media(max-width:760px){
+  .robi.portada.emoji-portada{
+    width:170px;min-height:0;aspect-ratio:1;justify-self:start;
+    font-size:82px;
+  }
+  .card .hd .emoji-paso{width:48px;height:48px;font-size:27px}
+}
+</style>
+
 </head>
 <body class="contenido-registro">
 <div id="appContent">
@@ -196,6 +235,31 @@ Dame una actividad de 15 minutos para practicar <span class="ph">[el pretérito 
 </footer>
 </div>
 <script src="/biblioteca/entrada.js?v=aula-1"></script>
+
+<script>
+/* El cierre editorial compartido también usa emojis en esta entrada, sin alterar los demás recursos. */
+(function(){
+  if(!/^\/r\/h9f4x2m8\/(?:index\.html)?$/.test(location.pathname))return;
+  var iconos={
+    "corazon.svg":{emoji:"💛",label:"Agradecimiento"},
+    "escudo.svg":{emoji:"🛡️",label:"Protección del grupo"},
+    "revisar.svg":{emoji:"✔️",label:"Revisión del contenido"}
+  };
+  document.querySelectorAll("#cierre-editorial-recurso img").forEach(function(img){
+    var src=img.getAttribute("src")||"";
+    var nombre=src.substring(src.lastIndexOf("/")+1);
+    var item=iconos[nombre];
+    if(!item)return;
+    var span=document.createElement("span");
+    span.className=(img.className||"")+" emoji-cierre-icon";
+    span.setAttribute("role","img");
+    span.setAttribute("aria-label",item.label);
+    span.textContent=item.emoji;
+    img.replaceWith(span);
+  });
+})();
+</script>
+
 
 
 </body>
