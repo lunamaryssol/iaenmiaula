@@ -8,3 +8,5 @@
 - Los recursos pueden usar `/biblioteca/entrada.css` y el aviso carga su propia hoja de estilo si es necesario. Compartir únicamente la URL individual correspondiente al video.
 
 - El mismo `/biblioteca/entrada.js` incorpora un grupo fijo de dos botones flotantes en todos los recursos individuales actuales y futuros, después del registro, en la esquina inferior derecha (escritorio y móvil). Arriba: WhatsApp con flecha de compartir, que abre `https://wa.me/?text=...` con el título y la URL pública individual, sin parámetros ni fragmentos. Abajo: YouTube, que abre `https://www.youtube.com/@i.a.para.profesores?sub_confirmation=1`. Ambos abren en otra pestaña, permanecen visibles al desplazarse, no se imprimen y no deben duplicarse ni mostrarse en el formulario de registro. No copiar su HTML en cada entrada; conservar la carga del archivo común.
+
+- Identidad social: usar `https://iaenmiaula.com/img/vista-previa-contraste.png?v=5` como `og:image` y `twitter:image` (PNG, 1200 × 630 px). Favicon: `/favicon.svg?v=contraste-1`, `/img/favicon-32.png?v=contraste-1` y `/img/apple-touch-icon.png?v=contraste-1`. No reutilizar la vista previa de la paleta anterior.
