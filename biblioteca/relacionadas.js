@@ -38,7 +38,7 @@
     if(principal && !document.getElementById('metodo-aula-previo')){
       var aviso=document.createElement('section');aviso.id='metodo-aula-previo';aviso.className='bloque';
       aviso.setAttribute('aria-labelledby','metodo-aula-previo-titulo');
-      aviso.innerHTML='<p class="label">ANTES DE UTILIZAR ESTE RECURSO</p><h2 id="metodo-aula-previo-titulo">Empieza por el Método AULA</h2><p>Cuando el prompt vaya a generar una clase, una actividad o un material para tus estudiantes, pega primero tu mapa de clase (<a href="/metodo_aula/">Método AULA</a>) en esa conversación. Después, pega el prompt. Si ya compartiste el mapa en ese chat, no hace falta repetirlo.</p><p><a href="/metodo_aula/"><b>Aprende el Método AULA →</b></a></p>';
+      aviso.innerHTML='<p class="label">ANTES DE UTILIZAR ESTE RECURSO</p><h2 id="metodo-aula-previo-titulo">Empieza por el <a class="metodo-aula-link" href="/r/h9f4x2m8/">Método AULA</a></h2><p>Cuando el prompt vaya a generar una clase, una actividad o un material para tus estudiantes, pega primero tu mapa de clase (<a href="/metodo_aula/">Método AULA</a>) en esa conversación. Después, pega el prompt. Si ya compartiste el mapa en ese chat, no hace falta repetirlo.</p><p><a href="/metodo_aula/"><b>Aprende el Método AULA →</b></a></p>';
       principal.insertBefore(aviso,principal.firstChild);
     }
   }

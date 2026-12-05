@@ -151,3 +151,6 @@ function enlaceCompartirRecurso(){
 })();
 
 })();
+
+/* Cargar la regla de enlaces del Método AULA en todos los recursos actuales y futuros. */
+(function(){if(document.querySelector('script[data-metodo-aula]'))return;var s=document.createElement('script');s.src='/biblioteca/metodo-aula.js?v=1';s.setAttribute('data-metodo-aula','');document.head.appendChild(s);})();
