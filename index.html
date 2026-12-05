@@ -200,6 +200,42 @@ try{if(new URLSearchParams(location.search).get('muro')==='1')document.documentE
 /* Botón principal del formulario */
 #accessSubmit,#accessSubmit:hover,#accessSubmit:focus-visible{color:#FFFFFF;font-size:22px;font-weight:800;line-height:1.25;padding:15px 20px}
 </style>
+
+<style>
+/* Firma visual del formulario: logo sobre el círculo lima de la marca */
+.gate-logo-wrap{
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:130px;
+  height:124px;
+  margin:0 auto 12px;
+}
+.gate-logo-wrap::before{
+  content:"";
+  position:absolute;
+  width:112px;
+  height:112px;
+  left:calc(50% - 45px);
+  top:7px;
+  border-radius:50%;
+  background:#E5E338;
+}
+.gate-logo{
+  position:relative;
+  z-index:1;
+  display:block;
+  width:102px;
+  height:102px;
+  object-fit:contain;
+}
+@media(max-width:760px){
+  .gate-logo-wrap{width:118px;height:112px;margin-bottom:10px}
+  .gate-logo-wrap::before{width:100px;height:100px;left:calc(50% - 40px);top:6px}
+  .gate-logo{width:92px;height:92px}
+}
+</style>
   <link rel="stylesheet" href="/biblioteca/interacciones.css?v=neon-1">
 </head>
 <body>
@@ -207,6 +243,9 @@ try{if(new URLSearchParams(location.search).get('muro')==='1')document.documentE
   <div class="gate-wrap">
   
   <div class="gate-hero">
+    <div class="gate-logo-wrap">
+      <img class="gate-logo" src="/img/logo-iaenmiaula.png?v=logo-c" alt="Logo de IA en mi aula" width="320" height="320" decoding="async">
+    </div>
     <div>
       <p class="gate-kicker">Hola, profe</p>
       <h1 id="accessTitle" class="gate-h1">Te doy la bienvenida a la Biblioteca de recursos de <span class="subr">IA en mi aula
