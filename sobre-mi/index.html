@@ -169,17 +169,6 @@
       <div class="regla"><span class="bola">2</span><div><img class="ico-mini" src="/img/iconos/revisar.svg" alt="" width="72" height="72" loading="lazy"><h3>Revisa todo antes de llevarlo al aula</h3><p>La IA a veces se equivoca o inventa datos con total seguridad. Úsala para el primer borrador; tu criterio de profe da la última palabra.</p></div></div>
       <div class="regla"><span class="bola">3</span><div><img class="ico-mini" src="/img/iconos/escudo.svg" alt="" width="72" height="72" loading="lazy"><h3>Cuida los datos de tus estudiantes</h3><p>No escribas nombres completos, documentos ni información privada. Para pedir ayuda basta con decir «un estudiante de 12 años que…».</p></div></div>
     </div>
-
-    <p class="label" style="margin-top:28px">Pruébalo ahora</p>
-    <p>Este prompt aplica la regla 1. Cópialo, cambia lo que está entre <span class="ph">[corchetes]</span> y pégalo en ChatGPT, Gemini o Claude.</p>
-    <div class="prompt">
-      <div class="barra"><i></i><i></i><i></i><span>Copia y pega</span></div>
-      <div class="txt" id="miPrompt">Actúa como mi asistente de clase. Soy profe de <span class="ph">[materia]</span> y tengo un grupo de <span class="ph">[edad o curso]</span>.
-Mañana quiero enseñar <span class="ph">[tema]</span> y mi objetivo es que mis estudiantes puedan <span class="ph">[lo que lograrán al final]</span>.
-Propón 3 actividades cortas y diferentes para lograrlo, de <span class="ph">[número]</span> minutos cada una, con los materiales que necesito.
-Escríbelo en un lenguaje sencillo.</div>
-    </div>
-    <div class="acciones"><button class="btn" type="button" id="copiar">Copiar prompt</button></div>
   </section>
 
   <section class="cierre" aria-label="Despedida">
@@ -194,18 +183,6 @@ Escríbelo en un lenguaje sencillo.</div>
 <footer>
   <div class="wrap"> · La IA ayuda, el profe decide. · <a href="/politica-tratamiento-datos.html">Política de Tratamiento de Datos Personales</a></div>
 </footer>
-
-<script>
-(function(){
-  var b=document.getElementById('copiar');
-  var texto=document.getElementById('miPrompt').textContent;
-  b.addEventListener('click',function(){
-    function listo(ok){b.textContent=ok?'¡Copiado!':'Selecciona el texto y cópialo';b.classList.add('ok');setTimeout(function(){b.textContent='Copiar prompt';b.classList.remove('ok');},2200);}
-    function viejo(){var t=document.createElement('textarea');t.value=texto;t.setAttribute('readonly','');t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();var ok=false;try{ok=document.execCommand('copy');}catch(e){}document.body.removeChild(t);listo(ok);}
-    if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(texto).then(function(){listo(true);},viejo);}else viejo();
-  });
-})();
-</script>
 
 
 </body>
