@@ -168,3 +168,8 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #000;
 .gate-h1 .subr svg path,h1 .subr svg path{stroke:#E5E338;stroke-width:6}
 .yt-fija{background:#4EC5C1;border-top:2px solid #000}.yt-banda{background:#fff;border:2px solid #000;box-shadow:3px 3px 0 #4EC5C1}
 @media print{.bloque,.card,.access-card,.cierre,.cathead,.prompt{box-shadow:none}}
+
+/* Botones principales · texto blanco grande. Los estados de confirmación y secundarios conservan su contraste. */
+.btn,.cta:not(.secundario),.access-submit{font-size:22px;font-weight:800;line-height:1.25;white-space:normal;overflow-wrap:anywhere;max-width:100%;box-sizing:border-box}
+.btn:not(.ok),.btn:not(.ok):hover,.btn:not(.ok):focus-visible,.cta:not(.secundario),.cta:not(.secundario):hover,.cta:not(.secundario):focus-visible,.access-submit,.access-submit:hover,.access-submit:focus-visible{color:#FFFFFF;padding:15px 20px}
+.btn.ok{color:#000000;padding:15px 20px}

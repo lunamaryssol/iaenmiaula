@@ -60,8 +60,8 @@
   '.yt-fijo h2{font:800 28px/1.15 Poppins,system-ui,sans-serif;color:#1F6F8B;margin:0}'+
   '.yt-fijo h2 span{color:#F26B5B}'+
   '.yt-fijo p{margin:0;max-width:540px;color:#4A5A63;font-size:17px;line-height:1.6}'+
-  '.yt-fijo .yt-btn{display:inline-block;text-align:center;background:#F26B5B;color:#fff;font:800 18px Poppins,system-ui,sans-serif;text-decoration:none;padding:15px 30px;border-radius:999px;box-shadow:0 5px 0 #CF4F40}'+
-  '.yt-fijo .yt-btn:hover{background:#F57A6B}'+
+  '.yt-fijo .yt-btn{display:inline-block;text-align:center;background:#F26B5B;color:#FFFFFF;font:800 22px/1.25 Poppins,system-ui,sans-serif;text-decoration:none;padding:15px 20px;border-radius:999px;box-shadow:0 5px 0 #CF4F40}'+
+  '.yt-fijo .yt-btn:hover{background:#F57A6B;color:#FFFFFF}'+
   '@media (max-width:760px){.yt-fijo{grid-template-columns:1fr;gap:18px;padding:0}.yt-fijo img{height:auto;min-height:0;max-width:380px;margin:0 auto}.yt-fijo .yt-btn{width:100%;box-sizing:border-box}}';
   document.head.appendChild(css);
   var yt=document.createElement('section');
