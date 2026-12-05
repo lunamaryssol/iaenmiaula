@@ -11,7 +11,7 @@
   '.lat-principal{min-width:0}'+
   '.lat-aside{align-self:stretch;display:flex;flex-direction:column;gap:20px;margin-top:28px}'+
   '.lat-talleres{position:sticky;top:20px}'+
-  '.lat-caja{background:#fff;border:2px solid #000000;border-radius:26px;padding:24px;box-shadow:0 10px 30px rgba(27,43,52,.07);font-family:Nunito,system-ui,sans-serif}'+
+  '.lat-caja{background:#fff;border:2px solid #000000;border-radius:26px;padding:24px;box-shadow:4px 4px 0 #4EC5C1;font-family:Nunito,system-ui,sans-serif}'+
   '.lat-caja img{width:110px;height:110px;border-radius:50%;object-fit:cover;object-position:center 20%;border:4px solid #E5E338;display:block;margin-bottom:12px}'+
   '.lat-caja .lat-label{font:600 13px Poppins,system-ui,sans-serif;letter-spacing:2.5px;text-transform:uppercase;color:#000000;margin:0}'+
   '.lat-caja h2{font:800 24px/1.15 Poppins,system-ui,sans-serif;color:#000000;margin:4px 0 8px;letter-spacing:-.3px}'+
@@ -19,7 +19,7 @@
   '.lat-caja p b{color:#000000}'+
   '.lat-caja .lat-enlace{display:inline-block;margin-top:4px;font:800 15px Poppins,system-ui,sans-serif;color:#000000;text-decoration:none}'+
   '.lat-caja .lat-enlace:hover{text-decoration:underline}'+
-  '.lat-talleres{border:2.5px solid #EC576B}'+
+  '.lat-talleres{border:2px solid #000000;box-shadow:4px 4px 0 #4EC5C1}'+
   '.lat-talleres h2{color:#000000}'+
   '.lat-sello{display:inline-block;background:#E5E338;color:#000000;font:600 13px Poppins,system-ui,sans-serif;padding:4px 12px;border-radius:999px}'+
   '.lat-talleres .lat-aviso{color:#000000;font-weight:700;margin:0}'+

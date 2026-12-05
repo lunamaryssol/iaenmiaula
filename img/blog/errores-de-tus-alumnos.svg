@@ -2,9 +2,9 @@
 <path d="M130 196 h120 l-14 26 h-92z" fill="#E5E338" stroke="#000000" stroke-width="4" stroke-linejoin="round"/>
 <circle cx="190" cy="120" r="74" fill="#fff" stroke="#000000" stroke-width="5"/>
 <path d="M140 92 a58 58 0 0 1 34 -30" fill="none" stroke="#4EC5C1" stroke-width="9" stroke-linecap="round"/>
-<path d="M155 108 l14 14 M169 108 l-14 14" stroke="#EC576B" stroke-width="5" stroke-linecap="round"/><path d="M180 115 h40" stroke="#4EC5C1" stroke-width="9" stroke-linecap="round"/>
+<path d="M155 108 l14 14 M169 108 l-14 14" stroke="#000000" stroke-width="5" stroke-linecap="round"/><path d="M180 115 h40" stroke="#4EC5C1" stroke-width="9" stroke-linecap="round"/>
 <path d="M155 140 l8 9 l14 -17" fill="none" stroke="#000000" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M186 141 h34" stroke="#E5E338" stroke-width="9" stroke-linecap="round"/>
 <path transform="translate(300 70)" d="M0 -16 L5 -5 L16 0 L5 5 L0 16 L-5 5 L-16 0 L-5 -5Z" fill="#E5E338" stroke="#000000" stroke-width="3" stroke-linejoin="round"/>
-<path transform="translate(330 140) scale(.7)" d="M0 -16 L5 -5 L16 0 L5 5 L0 16 L-5 5 L-16 0 L-5 -5Z" fill="none" stroke="#EC576B" stroke-width="4" stroke-linejoin="round"/>
+<path transform="translate(330 140) scale(.7)" d="M0 -16 L5 -5 L16 0 L5 5 L0 16 L-5 5 L-16 0 L-5 -5Z" fill="none" stroke="#000000" stroke-width="4" stroke-linejoin="round"/>
 <path transform="translate(85 75) scale(.7)" d="M0 -16 L5 -5 L16 0 L5 5 L0 16 L-5 5 L-16 0 L-5 -5Z" fill="none" stroke="#E5E338" stroke-width="4" stroke-linejoin="round"/>
 <path d="M290 180 v-8 M290 196 v8 M282 188 h-8 M298 188 h8" stroke="#000000" stroke-width="4" stroke-linecap="round"/></svg>
