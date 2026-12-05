@@ -35,7 +35,9 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #000;
 .btn,.cta,.access-submit{color:var(--negro)}
 @media print{.cierre h2 span{box-shadow:none}}
 
-/* Botones principales · texto blanco grande. Los estados de confirmación y secundarios conservan su contraste. */
-.btn,.cta:not(.secundario),.access-submit{font-size:22px;font-weight:800;line-height:1.25;white-space:normal;overflow-wrap:anywhere;max-width:100%;box-sizing:border-box}
-.btn:not(.ok),.btn:not(.ok):hover,.btn:not(.ok):focus-visible,.cta:not(.secundario),.cta:not(.secundario):hover,.cta:not(.secundario):focus-visible,.access-submit,.access-submit:hover,.access-submit:focus-visible{color:#FFFFFF;padding:15px 20px}
-.btn.ok{color:#000000;padding:15px 20px}
+/* Botones de entradas: tamaño compacto; formulario de registro: tamaño destacado. */
+.btn,.cta:not(.secundario),.access-submit{font-size:17px;font-weight:800;line-height:1.25;white-space:normal;overflow-wrap:anywhere;max-width:100%;box-sizing:border-box}
+.btn:not(.ok),.btn:not(.ok):hover,.btn:not(.ok):focus-visible,.cta:not(.secundario),.cta:not(.secundario):hover,.cta:not(.secundario):focus-visible,.access-submit,.access-submit:hover,.access-submit:focus-visible{color:#FFFFFF;padding:10px 18px}
+.btn.ok,.btn.ok:hover{color:#000000;background:#4EC5C1;padding:10px 18px}
+.btn,.cta:not(.secundario){min-height:44px}
+.access-submit,.access-submit:hover,.access-submit:focus-visible{font-size:22px;padding:15px 20px}
