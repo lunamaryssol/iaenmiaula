@@ -10,13 +10,26 @@ try{if(new URLSearchParams(location.search).get('muro')==='1')document.documentE
 </script>
 <style>html.muro body{background:rgba(255,255,255,.8)}html.muro .access-gate{background:transparent}.about-entry{margin:22px auto 0;text-align:center;font:600 15px var(--titulos);color:var(--tinta-suave)}.about-entry a{display:inline-block;color:var(--petroleo);text-decoration:underline;text-underline-offset:4px}.about-entry a:hover{color:var(--coral)}</style>
 <script>
-/* La portada abre Método AULA; los enlaces individuales conservan su destino. */
+/* La ruta raíz lleva a la comunidad de Skool. Los formularios de los recursos conservan ?destino=... y ?muro=1. */
 function rutaTrasRegistro(){
   var destino=new URLSearchParams(location.search).get('destino');
   if(!destino) return '/r/h9f4x2m8/';
   return /^[a-z0-9]{8}$/.test(destino)?('/r/'+destino+'/'):null;
 }
-(function(){try{if(localStorage.getItem('iaenmiaula_registro')!=='ok')return;var ruta=rutaTrasRegistro();if(!ruta)return;(window.top||window).location.replace(ruta);document.documentElement.style.visibility='hidden';}catch(e){}})();
+(function(){
+  var parametros=new URLSearchParams(location.search);
+  if(!parametros.has('destino') && parametros.get('muro')!=='1'){
+    window.location.replace('https://www.skool.com/iaparaprofesores-7248');
+    return;
+  }
+  try{
+    if(localStorage.getItem('iaenmiaula_registro')!=='ok')return;
+    var ruta=rutaTrasRegistro();
+    if(!ruta)return;
+    (window.top||window).location.replace(ruta);
+    document.documentElement.style.visibility='hidden';
+  }catch(e){}
+})();
 </script>
 <title>Acceso a los recursos · IA en mi aula</title>
 <link rel="icon" href="/favicon.svg?v=logo-c" type="image/svg+xml">
