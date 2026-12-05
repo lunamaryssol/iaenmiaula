@@ -15,22 +15,6 @@ try{if(new URLSearchParams(location.search).get('muro')==='1')document.documentE
 </script>
 <title>Acceso a los recursos · IA en mi aula</title>
 <meta name="description" content="Regístrate para acceder al recurso de IA en mi aula al que llegaste.">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="IA en mi aula">
-<meta property="og:locale" content="es_LA">
-<meta property="og:url" content="https://iaenmiaula.com/">
-<meta property="og:title" content="Acceso a los recursos · IA en mi aula">
-<meta property="og:description" content="Regístrate para acceder al recurso al que llegaste.">
-<meta property="og:image" content="https://iaenmiaula.com/img/vista-previa-robi.png">
-<meta property="og:image:secure_url" content="https://iaenmiaula.com/img/vista-previa-robi.png">
-<meta property="og:image:type" content="image/png">
-<meta property="og:image:width" content="1731">
-<meta property="og:image:height" content="909">
-<meta property="og:image:alt" content="IA en mi aula · Prepara mejores clases y en menos tiempo · Biblioteca de recursos">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Acceso a los recursos · IA en mi aula">
-<meta name="twitter:description" content="Regístrate para acceder al recurso al que llegaste.">
-<meta name="twitter:image" content="https://iaenmiaula.com/img/vista-previa-robi.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Poppins:wght@600;800&display=swap" rel="stylesheet">
@@ -204,16 +188,10 @@ try{if(new URLSearchParams(location.search).get('muro')==='1')document.documentE
   }
   @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
-<link rel="icon" href="/favicon.svg?v=robi-3" type="image/svg+xml">
-<link rel="icon" href="/img/favicon-32.png?v=robi-3" type="image/png" sizes="32x32">
-<link rel="apple-touch-icon" href="/img/apple-touch-icon.png?v=robi-3">
 <link rel="stylesheet" href="/biblioteca/marca.css?v=botones-5">
 <style>
-/* Encabezado del formulario: misma ilustración que la vista previa social. */
-.gate-head{display:block;padding-top:24px}
-.gate-preview{display:block;width:100%;max-width:680px;height:auto;margin:0 auto;border-radius:16px}
-.gate-hero{grid-template-columns:1fr;gap:0;max-width:680px;margin:20px auto 0}
-@media(max-width:760px){.gate-head{padding-top:12px}.gate-preview{border-radius:12px}.gate-hero{margin-top:14px}}
+/* Formulario sin imagen de vista previa */
+.gate-hero{grid-template-columns:1fr;gap:0;max-width:680px;margin:0 auto}
 </style>
 <style>
 /* Botón principal del formulario */
@@ -223,9 +201,7 @@ try{if(new URLSearchParams(location.search).get('muro')==='1')document.documentE
 <body>
 <div id="accessGate" class="access-gate" role="dialog" aria-modal="true" aria-labelledby="accessTitle">
   <div class="gate-wrap">
-  <header class="gate-head">
-    <img class="gate-preview" src="/img/vista-previa-robi.png" width="1731" height="909" alt="IA en mi aula · Prepara mejores clases y en menos tiempo · Biblioteca de recursos">
-  </header>
+  
   <div class="gate-hero">
     <div>
       <p class="gate-kicker">Hola, profe</p>
