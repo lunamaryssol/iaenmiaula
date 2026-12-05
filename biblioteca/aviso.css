@@ -1,0 +1,47 @@
+/* Aviso común de próximos talleres y cursos en cada recurso. */
+.aviso-talleres{
+  max-width:1040px;
+  margin:34px auto 28px;
+  padding:26px clamp(20px,4vw,32px);
+  border:2px solid #F2B544;
+  border-radius:24px;
+  background:#FFF8EC;
+  box-shadow:0 10px 28px rgba(27,43,52,.07);
+  color:#1B2B34;
+}
+.aviso-talleres__eyebrow{
+  margin:0 0 7px!important;
+  font-family:Poppins,system-ui,sans-serif;
+  font-size:12px!important;
+  font-weight:800;
+  letter-spacing:1.7px;
+  line-height:1.4;
+  text-transform:uppercase;
+  color:#F26B5B!important;
+}
+.aviso-talleres h2{
+  margin:0 0 10px!important;
+  font-family:Poppins,system-ui,sans-serif;
+  font-size:clamp(22px,3vw,30px)!important;
+  font-weight:800;
+  line-height:1.18;
+  color:#1F6F8B!important;
+}
+.aviso-talleres p{
+  margin:8px 0 0;
+  font-family:Nunito,system-ui,sans-serif;
+  font-size:16px;
+  line-height:1.55;
+  color:#1B2B34;
+}
+.aviso-talleres .aviso-talleres__nota{
+  margin-top:14px;
+  padding-top:13px;
+  border-top:1px solid rgba(242,181,68,.65);
+  font-weight:700;
+}
+@media(max-width:600px){
+  .aviso-talleres{margin:26px 0 22px;padding:20px 18px;border-radius:18px}
+  .aviso-talleres p{font-size:15px}
+}
+@media print{.aviso-talleres{display:none!important}}
