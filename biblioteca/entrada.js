@@ -109,7 +109,7 @@ function enlaceCompartirRecurso(){
     '#acciones-flotantes-recurso{position:fixed;right:16px;bottom:16px;right:max(16px, env(safe-area-inset-right));bottom:max(16px, env(safe-area-inset-bottom));z-index:1000;display:flex;flex-direction:column;align-items:center;gap:12px}'+
     '#acciones-flotantes-recurso a{position:relative;display:flex;align-items:center;justify-content:center;box-sizing:border-box;border:0;color:white;box-shadow:0 3px 12px rgba(0,0,0,.23);text-decoration:none;transition:background .15s,transform .15s;-webkit-tap-highlight-color:transparent}'+
     '#acciones-flotantes-recurso a:hover{transform:translateY(-2px)}'+
-    '#acciones-flotantes-recurso a:focus-visible{outline:3px solid #1f6f8b;outline-offset:4px}'+
+    '#acciones-flotantes-recurso a:focus-visible{outline:3px solid #000000;outline-offset:4px}'+
     '#youtube-suscripcion-flotante{width:64px;height:45px;border-radius:12px;background:#ff0000}'+
     '#youtube-suscripcion-flotante:hover{background:#d90000}'+
     '#youtube-suscripcion-flotante svg{display:block;width:21px;height:24px;flex:none}'+

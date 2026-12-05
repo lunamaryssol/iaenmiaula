@@ -28,14 +28,14 @@ if(!ok){document.documentElement.classList.add("con-muro");document.addEventList
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Poppins:wght@600;800&display=swap" rel="stylesheet">
 <style>
   :root{
-    --petroleo:#1F6F8B;
-    --mostaza:#F2B544;
+    --petroleo:#000000;
+    --mostaza:#E5E338;
     --crema:#FFFFFF;
-    --coral:#F26B5B;
-    --coral-sombra:#CF4F40;
-    --tinta:#1B2B34;
-    --tinta-suave:#4A5A63;
-    --linea:#EFE3CC;
+    --coral:#EC576B;
+    --coral-sombra:#000000;
+    --tinta:#000000;
+    --tinta-suave:#000000;
+    --linea:#000000;
     --titulos:'Poppins',system-ui,sans-serif;
     --texto:'Nunito',system-ui,sans-serif;
   }
@@ -65,14 +65,14 @@ if(!ok){document.documentElement.classList.add("con-muro");document.addEventList
   .robi svg{width:100%;height:auto;display:block}
 
   /* Bloques de contenido */
-  .bloque{background:#fff;border:2px solid var(--linea);border-radius:28px;padding:30px 32px;box-shadow:0 10px 30px rgba(27,43,52,.07);margin:28px 0}
+  .bloque{background:#fff;border:2px solid var(--linea);border-radius:28px;padding:30px 32px;box-shadow:0 10px 30px rgba(0,0,0,.08);margin:28px 0}
   .bloque>p{margin:10px 0 0}
   .label{font-family:var(--titulos);font-weight:600;letter-spacing:2.5px;font-size:13px;color:var(--petroleo);text-transform:uppercase;margin:0}
   h2{font-family:var(--titulos);font-weight:800;color:var(--petroleo);font-size:clamp(26px,4vw,34px);line-height:1.15;margin:6px 0 6px;letter-spacing:-.3px}
   h3{font-family:var(--titulos);font-weight:600;color:var(--petroleo);font-size:19px;line-height:1.25;margin:0}
   .hl{background:linear-gradient(transparent 60%, var(--mostaza) 60%, var(--mostaza) 92%, transparent 92%);padding:0 2px}
-  .ph{background:#FFF1CC;border:1px solid var(--mostaza);border-radius:5px;padding:0 4px;font-weight:700;color:var(--tinta)}
-  .fill{background:#FFE3DF;border-radius:5px;padding:0 4px;font-weight:700;color:var(--tinta)}
+  .ph{background:#E5E338;border:1px solid var(--mostaza);border-radius:5px;padding:0 4px;font-weight:700;color:var(--tinta)}
+  .fill{background:#E5E338;border-radius:5px;padding:0 4px;font-weight:700;color:var(--tinta)}
   .pasos{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:12px}
   .mini{background:#fff;border:2px solid var(--linea);border-radius:20px;padding:18px 20px}
   .mini p{margin:8px 0 0;font-size:16px;color:var(--tinta-suave)}
@@ -98,12 +98,12 @@ if(!ok){document.documentElement.classList.add("con-muro");document.addEventList
 
   /* Categorías */
   .cat{margin:40px 0 0;scroll-margin-top:20px}
-  .cathead{display:flex;align-items:center;gap:18px;background:#fff;border:2.5px solid var(--petroleo);border-left-width:10px;border-radius:26px;padding:22px 28px;color:var(--tinta);box-shadow:0 10px 30px rgba(27,43,52,.07)}
+  .cathead{display:flex;align-items:center;gap:18px;background:#fff;border:2.5px solid var(--petroleo);border-left-width:10px;border-radius:26px;padding:22px 28px;color:var(--tinta);box-shadow:0 10px 30px rgba(0,0,0,.08)}
   .cathead .num{font:800 46px/1 var(--titulos);color:var(--coral)}
   .cathead h2{color:var(--petroleo);margin:0;font-size:clamp(22px,3.4vw,28px)}
   .cathead p{margin:4px 0 0;color:var(--tinta-suave);font-size:16px}
   .cathead .mins{margin-left:auto;flex:none;background:#fff;border:2px solid var(--mostaza);color:var(--petroleo);font:600 14px var(--titulos);padding:8px 16px;border-radius:999px}
-  .card{background:#fff;border:2px solid var(--linea);border-radius:24px;padding:24px 28px;box-shadow:0 10px 30px rgba(27,43,52,.07);margin-top:18px}
+  .card{background:#fff;border:2px solid var(--linea);border-radius:24px;padding:24px 28px;box-shadow:0 10px 30px rgba(0,0,0,.08);margin-top:18px}
   .card .hd{display:flex;align-items:center;gap:12px}
   .card .n{flex:none;width:36px;height:36px;border-radius:50%;background:var(--petroleo);color:#fff;font:800 16px var(--titulos);display:flex;align-items:center;justify-content:center}
   .card .uso{margin:6px 0 0 48px;color:var(--tinta-suave);font-size:15.5px}
@@ -111,9 +111,9 @@ if(!ok){document.documentElement.classList.add("con-muro");document.addEventList
   .card .truco b{font-family:var(--titulos);font-weight:600}
   .acciones{display:flex;gap:12px;margin-top:14px}
   .btn{font:800 16px var(--titulos);cursor:pointer;border-radius:999px;padding:11px 22px;border:2.5px solid var(--coral);background:var(--coral);color:#fff;box-shadow:0 4px 0 var(--coral-sombra)}
-  .btn:hover{background:#F57A6B}
+  .btn:hover{background:#EC576B}
   .btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--coral-sombra)}
-  .btn.ok{background:var(--petroleo);border-color:var(--petroleo);box-shadow:0 4px 0 #14516A}
+  .btn.ok{background:var(--petroleo);border-color:var(--petroleo);box-shadow:0 4px 0 #000000}
   .btn:focus-visible,.indice a:focus-visible{outline:3px solid var(--mostaza);outline-offset:2px}
 
   /* Cierre */
@@ -123,11 +123,11 @@ if(!ok){document.documentElement.classList.add("con-muro");document.addEventList
   .cierre p{margin:0;max-width:540px;color:var(--tinta-suave)}
   .cierre-botones{display:flex;flex-direction:column;gap:14px}
   .cta{display:inline-block;text-align:center;background:var(--coral);color:#fff;font:800 18px var(--titulos);text-decoration:none;padding:15px 30px;border-radius:999px;box-shadow:0 5px 0 var(--coral-sombra)}
-  .cta:hover{background:#F57A6B}
+  .cta:hover{background:#EC576B}
   .cta.secundario{background:transparent;border:2.5px solid var(--crema);box-shadow:none;font-size:16px;padding:12px 24px}
   .cta.secundario:hover{background:rgba(255,255,255,.08)}
   .cierre .cta.secundario{background:#fff;color:var(--petroleo);border-color:var(--petroleo)}
-  .cierre .cta.secundario:hover{background:#FFF1CC}
+  .cierre .cta.secundario:hover{background:#E5E338}
   #appContent{padding-bottom:40px}
   footer{padding:0 0 46px;text-align:center;color:var(--tinta-suave);font-size:15px}
 
@@ -160,10 +160,11 @@ if(!ok){document.documentElement.classList.add("con-muro");document.addEventList
 <meta property="og:image:alt" content="IA en mi aula: la IA fácil para profes. iaenmiaula.com">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://iaenmiaula.com/img/vista-previa.jpg?v=4">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="icon" href="/img/favicon-32.png" type="image/png" sizes="32x32">
-<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
-<link rel="stylesheet" href="/biblioteca/aviso.css?v=cierre-3">
+<link rel="icon" href="/favicon.svg?v=contraste-1" type="image/svg+xml">
+<link rel="icon" href="/img/favicon-32.png?v=contraste-1" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png?v=contraste-1">
+<link rel="stylesheet" href="/biblioteca/aviso.css?v=contraste-1">
+<link rel="stylesheet" href="/biblioteca/marca.css?v=contraste-1">
 </head>
 <body class="contenido-registro">
 <div id="appContent">
@@ -178,7 +179,7 @@ if(!ok){document.documentElement.classList.add("con-muro");document.addEventList
       <div>
         <p class="kicker">Para ti, profe que no tiene tiempo ni el domingo</p>
         <h1>25 prompts para preparar tu semana de clases <span class="subr">en 1 hora
-          <svg viewBox="0 0 300 14" preserveAspectRatio="none" aria-hidden="true"><path d="M3 9 C 30 2, 55 13, 85 7 S 140 3, 170 8 S 235 12, 297 5" fill="none" stroke="#F26B5B" stroke-width="4" stroke-linecap="round"/></svg>
+          <svg viewBox="0 0 300 14" preserveAspectRatio="none" aria-hidden="true"><path d="M3 9 C 30 2, 55 13, 85 7 S 140 3, 170 8 S 235 12, 297 5" fill="none" stroke="#EC576B" stroke-width="4" stroke-linecap="round"/></svg>
         </span></h1>
         <p class="lead">Listos para copiar, pegar y rellenar. Sirven para cualquier materia, aunque nunca hayas usado la IA: tú pones tus datos y la IA te devuelve la clase armada.</p>
       </div>
@@ -298,6 +299,6 @@ El acceso se controla con localStorage (iaenmiaula_registro) y lo marca index.ht
 </script>
 
 
-<script src="/biblioteca/entrada.js?v=cierre-3"></script>
+<script src="/biblioteca/entrada.js?v=contraste-1"></script>
 </body>
 </html>

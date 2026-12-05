@@ -1,0 +1,30 @@
+/* IA en mi aula · Contraste vibrante */
+:root{--negro:#000000;--aguamarina:#4EC5C1;--lima:#E5E338;--rosa:#EC576B;--blanco:#FFFFFF;--petroleo:var(--negro);--mostaza:var(--lima);--crema:var(--blanco);--coral:var(--rosa);--coral-sombra:var(--negro);--tinta:var(--negro);--tinta-suave:var(--negro);--suave:var(--negro);--linea:var(--negro);--titulos:'Poppins',system-ui,sans-serif;--texto:'Nunito',system-ui,sans-serif}
+html,body{background:#fff;color:#000}body{font-family:var(--texto)}
+h1,h2,h3,.gate-h1,.marca,.gate-marca{font-family:var(--titulos);color:#000}h1,h2,.gate-h1{font-weight:800}h3,.marca,.gate-marca{font-weight:600}
+a{color:#000;text-underline-offset:3px;text-decoration-color:#000}a:hover{text-decoration-color:#000}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #000;outline-offset:4px}
+.kicker,.gate-kicker,.label,.nota,.card .truco,.gate-texto.fuerte,.brand,.about-entry a,.video-0 a{color:#000}
+.kicker,.gate-kicker,.label{letter-spacing:.04em}
+.pill,.gate-volver,.bola{background:#E5E338;border:2px solid #000;color:#000}
+.volver,.social a{background:#fff;border:2px solid #000;color:#000}.volver:hover,.social a:hover{background:#4EC5C1}
+.bloque,.card,.access-card,.cierre{background:#fff;color:#000;border:2px solid #000;box-shadow:4px 4px 0 #4EC5C1;border-radius:24px}
+.mini,.indice a,.notice,.access-notice,.access-spam{background:#fff;border:2px solid #000;color:#000;border-radius:16px}
+.notice,.access-notice,.access-spam{border-left:6px solid #E5E338}
+.indice a:hover{border-color:#000;box-shadow:3px 3px 0 #4EC5C1}
+.cathead{background:#4EC5C1;color:#000;border:2px solid #000;box-shadow:4px 4px 0 #000}
+.cathead h2,.cathead p,.cathead .num,.cathead .mins,.cierre h2,.cierre p,.cierre h2 span,.yt-fija p{color:#000}
+.cathead .mins,.card .n{background:#E5E338;border:2px solid #000;color:#000}
+.prompt{border:2px solid #000;box-shadow:3px 3px 0 #4EC5C1}
+.barra{background:#4EC5C1;border-bottom:2px solid #000}.barra i,.barra i:first-child{background:#000}.barra i:nth-child(2){background:#E5E338;border:1px solid #000}
+.barra span,.txt{color:#000}.txt{background:#fff}
+.hl{background:none;box-shadow:inset 0 -.48em #E5E338}.ph,.fill{background:#E5E338;color:#000;border:0}
+.btn,.cta,.access-submit{background:#EC576B;color:#000;border:2px solid #000;box-shadow:3px 3px 0 #000;font-family:var(--titulos);font-weight:800}
+.btn:hover,.cta:hover,.access-submit:hover{background:#EC576B;color:#000;box-shadow:1px 1px 0 #000}
+.btn.ok,.cta.secundario,.cierre .cta.secundario{background:#4EC5C1;border:2px solid #000;color:#000;box-shadow:2px 2px 0 #000}
+.cierre .cta.secundario:hover,.cta.secundario:hover{background:#E5E338;color:#000}
+.access-input{border:1.5px solid #000;background:#fff;color:#000}.access-input:focus{outline:3px solid #4EC5C1;border-color:#000}
+.access-consent input{accent-color:#000}.access-consent a,.about-entry a{color:#000;text-decoration:underline}.about-entry a:hover{color:#000;background:#E5E338}
+.gate-h1 .subr svg path,h1 .subr svg path{stroke:#E5E338;stroke-width:6}
+.yt-fija{background:#4EC5C1;border-top:2px solid #000}.yt-banda{background:#fff;border:2px solid #000;box-shadow:3px 3px 0 #4EC5C1}
+@media print{.bloque,.card,.access-card,.cierre,.cathead,.prompt{box-shadow:none}}

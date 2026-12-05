@@ -3,11 +3,11 @@
   max-width:1040px;
   margin:34px auto 28px;
   padding:26px clamp(20px,4vw,32px);
-  border:2px solid #F2B544;
+  border:2px solid #E5E338;
   border-radius:24px;
-  background:#FFF8EC;
-  box-shadow:0 10px 28px rgba(27,43,52,.07);
-  color:#1B2B34;
+  background:#FFFFFF;
+  box-shadow:0 10px 28px rgba(0,0,0,.08);
+  color:#000000;
 }
 .aviso-talleres__eyebrow{
   margin:0 0 7px!important;
@@ -17,7 +17,7 @@
   letter-spacing:1.7px;
   line-height:1.4;
   text-transform:uppercase;
-  color:#F26B5B!important;
+  color:#000!important;
 }
 .aviso-talleres h2{
   margin:0 0 10px!important;
@@ -25,19 +25,19 @@
   font-size:clamp(22px,3vw,30px)!important;
   font-weight:800;
   line-height:1.18;
-  color:#1F6F8B!important;
+  color:#000000!important;
 }
 .aviso-talleres p{
   margin:8px 0 0;
   font-family:Nunito,system-ui,sans-serif;
   font-size:16px;
   line-height:1.55;
-  color:#1B2B34;
+  color:#000000;
 }
 .aviso-talleres .aviso-talleres__nota{
   margin-top:14px;
   padding-top:13px;
-  border-top:1px solid rgba(242,181,68,.65);
+  border-top:1px solid rgba(0,0,0,.35);
   font-weight:700;
 }
 @media(max-width:600px){
@@ -54,28 +54,30 @@
 @media print{.aviso-ficha-wrap{display:none!important}}
 
 /* Cierre editorial global, fuera de las fichas imprimibles. */
-.cierre-editorial-recurso{box-sizing:border-box;width:100%;max-width:1040px;margin:34px auto 28px;text-align:left;color:#1B2B34;font-family:Nunito,system-ui,sans-serif}
+.cierre-editorial-recurso{box-sizing:border-box;width:100%;max-width:1040px;margin:34px auto 28px;text-align:left;color:#000000;font-family:Nunito,system-ui,sans-serif}
 .cierre-editorial-recurso *{box-sizing:border-box}
 .cierre-editorial-recurso .compartir-recurso,.cierre-editorial-recurso .reglas-comunes{width:100%;margin:0 0 24px;padding:26px clamp(20px,4vw,32px);border-radius:24px}
-.cierre-editorial-recurso .compartir-recurso{background:#F5F9F7;border:1.5px solid #D5E2DC}
+.cierre-editorial-recurso .compartir-recurso{background:#FFFFFF;border:1.5px solid #000000}
 .cierre-editorial-recurso .compartir-recurso__icono{display:block;width:48px;height:48px;object-fit:contain;margin:0 0 12px}
 .cierre-editorial-recurso h2{font-family:Poppins,system-ui,sans-serif;font-weight:800;font-size:clamp(22px,3vw,30px)!important;line-height:1.25;letter-spacing:0;margin:0 0 10px!important}
-.cierre-editorial-recurso .compartir-recurso h2{color:#243D34!important}
-.cierre-editorial-recurso .compartir-recurso p{color:#344C43;font-size:17px;line-height:1.55;margin:0 0 18px}
+.cierre-editorial-recurso .compartir-recurso h2{color:#000000!important}
+.cierre-editorial-recurso .compartir-recurso p{color:#000000;font-size:17px;line-height:1.55;margin:0 0 18px}
 .cierre-editorial-recurso .compartir-recurso__whatsapp{display:inline-flex;align-items:center;justify-content:center;gap:10px;border-radius:12px;background:#25D366;color:#113A24;font-family:Nunito,system-ui,sans-serif;font-size:16px;font-weight:800;line-height:1.3;text-decoration:none;padding:13px 18px;min-height:48px;max-width:100%;border:0;box-shadow:none}
 .cierre-editorial-recurso .compartir-recurso__whatsapp .wa-logo{width:24px;height:24px;display:block;flex:none}
 .cierre-editorial-recurso .compartir-recurso__whatsapp .wa-logo path{fill:currentColor}
 .cierre-editorial-recurso .compartir-recurso__whatsapp:hover{background:#20C65C;color:#113A24}
-.cierre-editorial-recurso .compartir-recurso__whatsapp:focus-visible{outline:3px solid #1F6F8B;outline-offset:4px}
-.cierre-editorial-recurso .reglas-comunes{background:#fff;border:2px solid #EFE3CC;box-shadow:0 10px 30px rgba(27,43,52,.07)}
-.cierre-editorial-recurso .reglas-comunes__label{font:600 13px/1.4 Poppins,system-ui,sans-serif;letter-spacing:2px;text-transform:uppercase;color:#1F6F8B;margin:0 0 7px}
-.cierre-editorial-recurso .reglas-comunes h2,.cierre-editorial-recurso .reglas-comunes h3{color:#1F6F8B}
+.cierre-editorial-recurso .compartir-recurso__whatsapp:focus-visible{outline:3px solid #000000;outline-offset:4px}
+.cierre-editorial-recurso .reglas-comunes{background:#fff;border:2px solid #000000;box-shadow:0 10px 30px rgba(0,0,0,.08)}
+.cierre-editorial-recurso .reglas-comunes__label{font:600 13px/1.4 Poppins,system-ui,sans-serif;letter-spacing:2px;text-transform:uppercase;color:#000000;margin:0 0 7px}
+.cierre-editorial-recurso .reglas-comunes h2,.cierre-editorial-recurso .reglas-comunes h3{color:#000000}
 .cierre-editorial-recurso .reglas-comunes__grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:12px}
-.cierre-editorial-recurso .reglas-comunes__mini{padding:18px 20px;border:2px solid #EFE3CC;border-radius:20px}
+.cierre-editorial-recurso .reglas-comunes__mini{padding:18px 20px;border:2px solid #000000;border-radius:20px}
 .cierre-editorial-recurso .reglas-comunes__mini img{display:block;width:60px;height:60px;object-fit:contain;margin:0 0 8px}
 .cierre-editorial-recurso .reglas-comunes h3{font:600 19px/1.25 Poppins,system-ui,sans-serif;margin:0}
-.cierre-editorial-recurso .reglas-comunes__mini p{font:400 16px/1.6 Nunito,system-ui,sans-serif;color:#4A5A63;margin:8px 0 0}
+.cierre-editorial-recurso .reglas-comunes__mini p{font:400 16px/1.6 Nunito,system-ui,sans-serif;color:#000000;margin:8px 0 0}
 .cierre-editorial-recurso>.aviso-talleres{margin:0}
 html.con-muro .cierre-editorial-recurso{pointer-events:none;user-select:none}
 @media(max-width:600px){.cierre-editorial-recurso .compartir-recurso,.cierre-editorial-recurso .reglas-comunes{padding:20px 18px;border-radius:18px}.cierre-editorial-recurso .reglas-comunes__grid{grid-template-columns:1fr}}
 @media print{.cierre-editorial-recurso{display:none!important}}
+
+.aviso-talleres,.cierre-editorial-recurso .reglas-comunes,.cierre-editorial-recurso .compartir-recurso{background:#fff;border:2px solid #000;box-shadow:4px 4px 0 #4EC5C1;color:#000}.aviso-talleres{border-left:6px solid #E5E338}.cierre-editorial-recurso .reglas-comunes__mini{border:2px solid #000}.cierre-editorial-recurso .compartir-recurso__whatsapp{border:2px solid #000;color:#000;box-shadow:2px 2px 0 #000}.cierre-editorial-recurso .compartir-recurso__whatsapp:hover{color:#000}
