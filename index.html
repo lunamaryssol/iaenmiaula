@@ -8,19 +8,19 @@
 /* Muro de registro: dentro de una entrada (?muro=1) el formulario se ve encima de la entrada, con fondo translúcido */
 try{if(new URLSearchParams(location.search).get('muro')==='1')document.documentElement.classList.add('muro');}catch(e){}
 </script>
-<style>html.muro body{background:rgba(255,250,240,.8)}html.muro .access-gate{background:transparent}</style>
+<style>html.muro body{background:rgba(255,250,240,.8)}html.muro .access-gate{background:transparent}.about-entry{margin:22px auto 0;text-align:center;font:600 15px var(--titulos);color:var(--tinta-suave)}.about-entry a{display:inline-block;color:var(--petroleo);text-decoration:underline;text-underline-offset:4px}.about-entry a:hover{color:var(--coral)}</style>
 <script>
-/* Si ya se registró en este navegador, no se le pide el correo otra vez: va directamente a la biblioteca o a la entrada */
-(function(){try{if(localStorage.getItem('iaenmiaula_registro')!=='ok')return;var d=new URLSearchParams(location.search).get('destino');if(!d||!/^[a-z0-9_-]{1,60}$/.test(d)||d==='blog')d='biblioteca';document.documentElement.style.visibility='hidden';(window.top||window).location.replace('/'+d+'/');}catch(e){}})();
+/* Solo se redirige si el formulario se abrió desde un enlace individual de recurso. */
+(function(){try{if(localStorage.getItem('iaenmiaula_registro')!=='ok')return;var d=new URLSearchParams(location.search).get('destino');if(!d||!/^[a-z0-9]{8}$/.test(d))return;document.documentElement.style.visibility='hidden';(window.top||window).location.replace('/r/'+d+'/');}catch(e){}})();
 </script>
-<title>Prompts gratis para preparar tus clases con IA · IA en mi aula</title>
-<meta name="description" content="Prompts listos para copiar y el paso a paso para preparar mejores clases en menos tiempo con IA, aunque la tecnología no sea lo tuyo. Gratis, para profes de cualquier materia.">
+<title>Acceso a los recursos · IA en mi aula</title>
+<meta name="description" content="Regístrate para acceder al recurso de IA en mi aula al que llegaste.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="IA en mi aula">
 <meta property="og:locale" content="es_LA">
 <meta property="og:url" content="https://iaenmiaula.com/">
-<meta property="og:title" content="IA en mi aula: la IA fácil para profes">
-<meta property="og:description" content="Prompts listos para copiar y el paso a paso para preparar mejores clases en menos tiempo con IA, aunque la tecnología no sea lo tuyo. Gratis, para profes de cualquier materia.">
+<meta property="og:title" content="Acceso a los recursos · IA en mi aula">
+<meta property="og:description" content="Regístrate para acceder al recurso al que llegaste.">
 <meta property="og:image" content="https://iaenmiaula.com/img/vista-previa.jpg?v=4">
 <meta property="og:image:secure_url" content="https://iaenmiaula.com/img/vista-previa.jpg?v=4">
 <meta property="og:image:type" content="image/jpeg">
@@ -28,8 +28,8 @@ try{if(new URLSearchParams(location.search).get('muro')==='1')document.documentE
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="IA en mi aula: la IA fácil para profes. iaenmiaula.com">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="IA en mi aula: la IA fácil para profes">
-<meta name="twitter:description" content="Prompts listos para copiar y el paso a paso para preparar mejores clases en menos tiempo con IA, aunque la tecnología no sea lo tuyo. Gratis, para profes de cualquier materia.">
+<meta name="twitter:title" content="Acceso a los recursos · IA en mi aula">
+<meta name="twitter:description" content="Regístrate para acceder al recurso al que llegaste.">
 <meta name="twitter:image" content="https://iaenmiaula.com/img/vista-previa.jpg?v=4">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -267,11 +267,12 @@ try{if(new URLSearchParams(location.search).get('muro')==='1')document.documentE
       <label class="access-trap" aria-hidden="true">Sitio web
         <input name="website" type="text" tabindex="-1" autocomplete="off">
       </label>
-      <button class="access-submit" id="accessSubmit" type="submit">¡Llévame a la biblioteca!</button>
+      <button class="access-submit" id="accessSubmit" type="submit">Enviar registro</button>
       <p class="access-status" id="accessStatus" role="status" aria-live="polite"></p>
     </form>
     <p class="access-foot">IA en mi aula · La IA ayuda, el profe decide.</p>
   </section>
+  <p class="about-entry"><a href="/sobre-mi/">Sobre mí · Por qué nació IA en mi aula</a></p>
   </div>
 </div>
 <iframe name="registrationFrame" id="registrationFrame" title="Respuesta del registro" style="position:absolute;left:-10000px;width:1px;height:1px;border:0;opacity:0;pointer-events:none;"></iframe>
@@ -294,12 +295,11 @@ try{if(new URLSearchParams(location.search).get('muro')==='1')document.documentE
   email1.addEventListener('input',revisarCorreos);
   email2.addEventListener('input',revisarCorreos);
 
-  /* Destino tras el registro: /?destino=kit-de-domingo lleva a esa entrada; sin destino, a la biblioteca */
-  var destino='biblioteca';
-  try{var d=new URLSearchParams(location.search).get('destino');if(d && /^[a-z0-9_-]{1,60}$/.test(d)) destino=d;}catch(e){}
-  var urlDestino='/'+destino+'/';
-  /* Quien ya se registró en este navegador entra directo, sin ver el formulario ni registrarse otra vez */
-  try{ if(localStorage.getItem('iaenmiaula_registro')==='ok'){ (window.top||window).location.replace(urlDestino); return; } }catch(e){}
+  /* Solo hay destino cuando la persona llegó desde el enlace opaco de un recurso. */
+  var destino=null;
+  try{var d=new URLSearchParams(location.search).get('destino');if(d && /^[a-z0-9]{8}$/.test(d)) destino=d;}catch(e){}
+  var urlDestino=destino?('/r/'+destino+'/'):null;
+  try{ if(localStorage.getItem('iaenmiaula_registro')==='ok' && urlDestino){ (window.top||window).location.replace(urlDestino); return; } }catch(e){}
 
   var frame=document.getElementById('registrationFrame');
   var pending=false;
@@ -352,8 +352,7 @@ try{if(new URLSearchParams(location.search).get('muro')==='1')document.documentE
     }
     pending=false;
     clearTimeout(timer);
-    status.textContent='Registro confirmado. Abriendo la biblioteca…';
-    (window.top||window).location.href=urlDestino;
+    if(urlDestino){status.textContent='Registro confirmado. Abriendo el recurso…';(window.top||window).location.href=urlDestino;}else{status.textContent='Registro confirmado. Cuando accedas desde el enlace de un recurso, podrás abrirlo directamente.';}
   }
 
   window.addEventListener('message',receiveRegistration);
