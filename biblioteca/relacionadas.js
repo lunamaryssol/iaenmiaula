@@ -73,5 +73,5 @@
   function esc(t){return t.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
   caja.className='relacionadas';
   caja.innerHTML='<p class="rel-label">Sigue leyendo</p><h2>Te puede servir también</h2><div class="rel-grid">'+
-    lista.map(function(s){var e=E[s];return '<a class="rel" href="/'+s+'/"><img src="/img/blog/'+(I[s]||s)+'.svg" alt="" width="400" height="250"><span class="tag">'+esc(e[0])+'</span><h3>'+esc(e[1])+'</h3></a>';}).join('')+'</div>';
+    lista.map(function(s){var e=E[s];return '<a class="rel" href="/'+s+'/"><img src="/img/blog/'+(I[s]||s)+(["clase-completa-con-ia","errores-con-la-ia","errores-de-tus-alumnos","kit-de-domingo","planificar-la-semana","presentaciones-con-ia","primeros-prompts","trabajo-hecho-con-ia"].indexOf(I[s]||s)!==-1?'.png':'.svg')+'" alt="" width="400" height="250"><span class="tag">'+esc(e[0])+'</span><h3>'+esc(e[1])+'</h3></a>';}).join('')+'</div>';
 })();
