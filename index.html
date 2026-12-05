@@ -10,8 +10,13 @@ try{if(new URLSearchParams(location.search).get('muro')==='1')document.documentE
 </script>
 <style>html.muro body{background:rgba(255,255,255,.8)}html.muro .access-gate{background:transparent}.about-entry{margin:22px auto 0;text-align:center;font:600 15px var(--titulos);color:var(--tinta-suave)}.about-entry a{display:inline-block;color:var(--petroleo);text-decoration:underline;text-underline-offset:4px}.about-entry a:hover{color:var(--coral)}</style>
 <script>
-/* Solo se redirige si el formulario se abrió desde un enlace individual de recurso. */
-(function(){try{if(localStorage.getItem('iaenmiaula_registro')!=='ok')return;var d=new URLSearchParams(location.search).get('destino');if(!d||!/^[a-z0-9]{8}$/.test(d))return;document.documentElement.style.visibility='hidden';(window.top||window).location.replace('/r/'+d+'/');}catch(e){}})();
+/* La portada abre Método AULA; los enlaces individuales conservan su destino. */
+function rutaTrasRegistro(){
+  var destino=new URLSearchParams(location.search).get('destino');
+  if(!destino) return '/r/h9f4x2m8/';
+  return /^[a-z0-9]{8}$/.test(destino)?('/r/'+destino+'/'):null;
+}
+(function(){try{if(localStorage.getItem('iaenmiaula_registro')!=='ok')return;var ruta=rutaTrasRegistro();if(!ruta)return;(window.top||window).location.replace(ruta);document.documentElement.style.visibility='hidden';}catch(e){}})();
 </script>
 <title>Acceso a los recursos · IA en mi aula</title>
 <link rel="icon" href="/favicon.svg?v=logo-c" type="image/svg+xml">
@@ -306,11 +311,7 @@ try{if(new URLSearchParams(location.search).get('muro')==='1')document.documentE
   email1.addEventListener('input',revisarCorreos);
   email2.addEventListener('input',revisarCorreos);
 
-  /* Solo hay destino cuando la persona llegó desde el enlace opaco de un recurso. */
-  var destino=null;
-  try{var d=new URLSearchParams(location.search).get('destino');if(d && /^[a-z0-9]{8}$/.test(d)) destino=d;}catch(e){}
-  var urlDestino=destino?('/r/'+destino+'/'):null;
-  try{ if(localStorage.getItem('iaenmiaula_registro')==='ok' && urlDestino){ (window.top||window).location.replace(urlDestino); return; } }catch(e){}
+  var urlDestino=rutaTrasRegistro();
 
   var frame=document.getElementById('registrationFrame');
   var pending=false;
