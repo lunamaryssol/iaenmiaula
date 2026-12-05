@@ -14,6 +14,9 @@ try{if(new URLSearchParams(location.search).get('muro')==='1')document.documentE
 (function(){try{if(localStorage.getItem('iaenmiaula_registro')!=='ok')return;var d=new URLSearchParams(location.search).get('destino');if(!d||!/^[a-z0-9]{8}$/.test(d))return;document.documentElement.style.visibility='hidden';(window.top||window).location.replace('/r/'+d+'/');}catch(e){}})();
 </script>
 <title>Acceso a los recursos · IA en mi aula</title>
+<link rel="icon" href="/favicon.svg?v=logo-c" type="image/svg+xml">
+<link rel="icon" href="/img/favicon-32.png?v=logo-c" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png?v=logo-c">
 <meta name="description" content="Regístrate para acceder al recurso de IA en mi aula al que llegaste.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
