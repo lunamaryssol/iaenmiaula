@@ -175,3 +175,21 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #000;
 .btn.ok,.btn.ok:hover{color:#000000;background:#4EC5C1;padding:10px 18px}
 .btn,.cta:not(.secundario){min-height:44px}
 .access-submit,.access-submit:hover,.access-submit:focus-visible{font-size:22px;padding:15px 20px}
+
+/* Resaltado permanente de enlaces de texto: amarillo neón */
+a[href]:not(.btn):not(.cta):not(.volver):not(.gate-volver):not(.indice a):not(.social a):not([role="button"]):not(.compartir-recurso__whatsapp):not(.yt-fija a):not(.yt-banda a):hover{
+  color:#000!important;
+  background-color:#E5E338;
+  box-shadow:0 0 0 2px #E5E338;
+  border-radius:3px;
+  text-decoration-color:#000!important;
+  transition:background-color .12s ease,color .12s ease;
+}
+a[href]:not(.btn):not(.cta):not(.volver):not(.gate-volver):not(.indice a):not(.social a):not([role="button"]):not(.compartir-recurso__whatsapp):not(.yt-fija a):not(.yt-banda a):focus-visible{
+  color:#000!important;
+  background-color:#E5E338;
+  box-shadow:0 0 0 2px #E5E338;
+  border-radius:3px;
+  outline:2px solid #000;
+  outline-offset:3px;
+}
