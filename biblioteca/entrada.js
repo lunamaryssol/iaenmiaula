@@ -52,8 +52,8 @@ function enlaceCompartirRecurso(){
   compartir.setAttribute('aria-labelledby','compartir-recurso-titulo');
   compartir.innerHTML=
     '<img class="compartir-recurso__icono" src="/img/iconos/corazon.svg" width="48" height="48" alt="" loading="lazy">'+
-    '<h2 id="compartir-recurso-titulo">¿Te ha sido útil este recurso?</h2>'+
-    '<p>La mejor forma de darme las gracias es compartiéndolo con otro profe. 💛</p>';
+    '<h2 id="compartir-recurso-titulo">¿Conoces a otro profe al que le vendría bien este recurso?</h2>'+
+    '<p>Envíale el enlace por WhatsApp. Puede darle una idea útil para su próxima clase. 💛</p>';
   var boton=document.createElement('a');
   boton.className='compartir-recurso__whatsapp';
   boton.href=enlaceCompartirRecurso();
