@@ -208,13 +208,19 @@ try{if(new URLSearchParams(location.search).get('muro')==='1')document.documentE
 <link rel="icon" href="/img/favicon-32.png?v=robi-3" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png?v=robi-3">
 <link rel="stylesheet" href="/biblioteca/marca.css?v=contraste-2">
+<style>
+/* Encabezado del formulario: misma ilustración que la vista previa social. */
+.gate-head{display:block;padding-top:24px}
+.gate-preview{display:block;width:100%;max-width:680px;height:auto;margin:0 auto;border-radius:16px}
+.gate-hero{grid-template-columns:1fr;gap:0;max-width:680px;margin:20px auto 0}
+@media(max-width:760px){.gate-head{padding-top:12px}.gate-preview{border-radius:12px}.gate-hero{margin-top:14px}}
+</style>
 </head>
 <body>
 <div id="accessGate" class="access-gate" role="dialog" aria-modal="true" aria-labelledby="accessTitle">
   <div class="gate-wrap">
   <header class="gate-head">
-    <span class="gate-volver">Biblioteca de recursos</span>
-    <div class="gate-marca">IA en mi aula<small>Prepara mejores clases y en menos tiempo</small></div>
+    <img class="gate-preview" src="/img/vista-previa-robi.png" width="1731" height="909" alt="IA en mi aula · Prepara mejores clases y en menos tiempo · Biblioteca de recursos">
   </header>
   <div class="gate-hero">
     <div>
@@ -224,26 +230,7 @@ try{if(new URLSearchParams(location.search).get('muro')==='1')document.documentE
       </span></h1>
       <p class="gate-texto">Aquí ponemos la IA al alcance de todos: fácil de usar y sin tecnicismos, para que prepares mejores clases en menos tiempo y recuperes tu domingo.</p>
     </div>
-      <div class="gate-robi" aria-hidden="true">
-        <svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
-          <circle cx="170" cy="150" r="125" fill="#E5E338"/>
-          <path d="M40 60 l8 -20 l8 20 l20 8 l-20 8 l-8 20 l-8 -20 l-20 -8z" fill="none" stroke="#000000" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
-          <path d="M262 232 l6 -14 l6 14 l14 6 l-14 6 l-6 14 l-6 -14 l-14 -6z" fill="none" stroke="#EC576B" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
-          <rect x="145" y="42" width="10" height="34" rx="5" fill="#4EC5C1"/>
-          <circle cx="150" cy="38" r="15" fill="#EC576B"/>
-          <rect x="82" y="72" width="136" height="110" rx="38" fill="#4EC5C1"/>
-          <rect x="100" y="94" width="100" height="66" rx="26" fill="#fff"/>
-          <circle cx="127" cy="123" r="9" fill="#000000"/><circle cx="173" cy="123" r="9" fill="#000000"/>
-          <circle cx="124" cy="120" r="3" fill="#fff"/><circle cx="170" cy="120" r="3" fill="#fff"/>
-          <circle cx="107" cy="143" r="7" fill="#EC576B" opacity=".45"/><circle cx="193" cy="143" r="7" fill="#EC576B" opacity=".45"/>
-          <path d="M135 142 q15 13 30 0" fill="none" stroke="#EC576B" stroke-width="5" stroke-linecap="round"/>
-          <rect x="102" y="192" width="96" height="78" rx="30" fill="#4EC5C1"/>
-          <circle cx="150" cy="231" r="14" fill="#E5E338"/>
-          <rect x="52" y="200" width="30" height="16" rx="8" fill="#4EC5C1" transform="rotate(-30 67 208)"/>
-          <rect x="218" y="196" width="30" height="16" rx="8" fill="#4EC5C1" transform="rotate(30 233 204)"/>
-          <circle cx="262" cy="176" r="16" fill="#E5E338"/><rect x="255" y="190" width="14" height="9" rx="3" fill="#4EC5C1"/>
-        </svg>
-      </div>
+
   </div>
   <section class="access-card" id="accessCard">
     <form id="accessForm" class="access-form" action="https://script.google.com/macros/s/AKfycbwG14bnZrNBKEKQmKyD9rfXTcR16jgW8bVlv5ruv1fV9HpSeElGNkBT8wyL9Pj44H7N/exec" method="post" target="registrationFrame">
