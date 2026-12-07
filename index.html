@@ -3,39 +3,26 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
+<meta name="robots" content="index, follow">
 <script>
 /* Muro de registro: dentro de una entrada (?muro=1) el formulario se ve encima de la entrada, con fondo translúcido */
 try{if(new URLSearchParams(location.search).get('muro')==='1')document.documentElement.classList.add('muro');}catch(e){}
 </script>
 <style>html.muro body{background:rgba(255,255,255,.8)}html.muro .access-gate{background:transparent}.about-entry{margin:22px auto 0;text-align:center;font:600 15px var(--titulos);color:var(--tinta-suave)}.about-entry a{display:inline-block;color:var(--petroleo);text-decoration:underline;text-underline-offset:4px}.about-entry a:hover{color:var(--coral)}</style>
 <script>
-/* La ruta raíz lleva a la comunidad de Skool. Los formularios de los recursos conservan ?destino=... y ?muro=1. */
+/* La portada abre Método AULA; los enlaces individuales conservan su destino. */
 function rutaTrasRegistro(){
   var destino=new URLSearchParams(location.search).get('destino');
   if(!destino) return '/r/h9f4x2m8/';
   return /^[a-z0-9]{8}$/.test(destino)?('/r/'+destino+'/'):null;
 }
-(function(){
-  var parametros=new URLSearchParams(location.search);
-  if(!parametros.has('destino') && parametros.get('muro')!=='1'){
-    window.location.replace('https://www.skool.com/iaparaprofesores-7248/classroom');
-    return;
-  }
-  try{
-    if(localStorage.getItem('iaenmiaula_registro')!=='ok')return;
-    var ruta=rutaTrasRegistro();
-    if(!ruta)return;
-    (window.top||window).location.replace(ruta);
-    document.documentElement.style.visibility='hidden';
-  }catch(e){}
-})();
+(function(){try{if(localStorage.getItem('iaenmiaula_registro')!=='ok')return;var ruta=rutaTrasRegistro();if(!ruta)return;(window.top||window).location.replace(ruta);document.documentElement.style.visibility='hidden';}catch(e){}})();
 </script>
-<title>Comunidad IA para profesores · IA en mi aula</title>
+<title>Acceso a los recursos · IA en mi aula</title>
 <link rel="icon" href="/favicon.svg?v=logo-c" type="image/svg+xml">
 <link rel="icon" href="/img/favicon-32.png?v=logo-c" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png?v=logo-c">
-<meta name="description" content="Accede a la comunidad de IA en mi aula para profesores. Los enlaces individuales de los recursos mantienen su propio registro.">
+<meta name="description" content="Regístrate para acceder al recurso de IA en mi aula al que llegaste.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Poppins:wght@600;800&display=swap" rel="stylesheet">
