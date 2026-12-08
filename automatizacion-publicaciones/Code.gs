@@ -8,8 +8,8 @@ var PUB_CONFIG = {
   REPO: "lunamaryssol/iaenmiaula",
   BRANCH: "main",
   SITE_URL: "https://iaenmiaula.com",
-  INBOUND_TO: "publicar@iaenmiaula.com",
-  NOTIFY_TO: "luna@iaenmiaula.com",
+  INBOUND_TO: "iaenmiaula+publicar@gmail.com",
+  NOTIFY_TO: "iaenmiaula@gmail.com",
   ALLOWED_SENDERS: [
     "luna@iaenmiaula.com",
     "iaenmiaula@gmail.com",
@@ -82,7 +82,7 @@ function revisarBandeja() {
     var processed = getOrCreateLabel_(PUB_CONFIG.PROCESSED_LABEL);
     var errors = getOrCreateLabel_(PUB_CONFIG.ERROR_LABEL);
     var query = "to:" + PUB_CONFIG.INBOUND_TO +
-      " newer_than:14d -label:" + PUB_CONFIG.ERROR_LABEL;
+      " newer_than:14d subject:PUBLICAR -label:" + PUB_CONFIG.ERROR_LABEL + " -label:" + PUB_CONFIG.PROCESSED_LABEL;
     var threads = GmailApp.search(query, 0, 50);
 
     threads.forEach(function(thread) {
