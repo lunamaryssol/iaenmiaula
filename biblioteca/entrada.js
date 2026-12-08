@@ -172,77 +172,12 @@ function enlaceCompartirRecurso(){
 /* Cargar la regla de enlaces del Método AULA en todos los recursos actuales y futuros. */
 (function(){if(document.querySelector('script[data-metodo-aula]'))return;var s=document.createElement('script');s.src='/biblioteca/metodo-aula.js?v=1';s.setAttribute('data-metodo-aula','');document.head.appendChild(s);})();
 
-
-/* Navegación a la revista digital y tres lecturas relacionadas por recurso. */
+/* La marca del encabezado es texto fijo, sin enlace a la página principal. */
 (function(){
-  var match=location.pathname.match(new RegExp('^/r/([a-z0-9]{8})/(?:index[.]html)?$'));
-  if(!match)return;
-  var actual=match[1];
-  if(document.getElementById('lecturas-relacionadas'))return;
-
-  var E={
-    'c2v7m9q4':{title:'Presentaciones con IA que no parecen hechas por IA',tag:'Materiales',image:'presentaciones-con-ia.webp'},
-    'g4x9r2k7':{title:'Revisa si un trabajo lo hizo la IA: mi método sin detectores',tag:'Evaluación',image:'trabajo-hecho-con-ia.webp'},
-    'h9f4x2m8':{title:'Método AULA: enséñale a la IA cómo es tu clase',tag:'Empieza aquí',image:'ficha-de-tu-clase.webp'},
-    'k7m2q9x4':{title:'Prepara una clase completa con IA: los 6 prompts',tag:'Planificación',image:'clase-completa-con-ia.webp'},
-    'n3q7v5c9':{title:'Kit de domingo: 25 prompts para preparar tu semana',tag:'Planificación',image:'kit-de-domingo.webp'},
-    'p8v3n6t2':{title:'7 errores que me hacían perder tiempo con la IA',tag:'IA con criterio',image:'errores-con-la-ia.webp'},
-    't5k8p3w6':{title:'El prompt que uso cada semana para planificar mis clases',tag:'Planificación',image:'planificar-la-semana.webp'},
-    'w8n3f6p2':{title:'Tus primeros prompts para preparar clases con IA',tag:'Empieza aquí',image:'primeros-prompts.webp'},
-    'x4c9m2f7':{title:'Descubre en qué se van a equivocar tus alumnos antes de la clase',tag:'Evaluación',image:'errores-de-tus-alumnos.webp'},
-    'q8m4v2n7':{title:'99 códigos para crear y transformar imágenes con ChatGPT',tag:'Materiales',emoji:'🖼️'}
-  };
-  var R={
-    'c2v7m9q4':['k7m2q9x4','h9f4x2m8','w8n3f6p2'],
-    'g4x9r2k7':['x4c9m2f7','p8v3n6t2','h9f4x2m8'],
-    'h9f4x2m8':['w8n3f6p2','k7m2q9x4','t5k8p3w6'],
-    'k7m2q9x4':['h9f4x2m8','t5k8p3w6','n3q7v5c9'],
-    'n3q7v5c9':['t5k8p3w6','k7m2q9x4','p8v3n6t2'],
-    'p8v3n6t2':['h9f4x2m8','w8n3f6p2','g4x9r2k7'],
-    't5k8p3w6':['n3q7v5c9','k7m2q9x4','h9f4x2m8'],
-    'w8n3f6p2':['h9f4x2m8','k7m2q9x4','x4c9m2f7'],
-    'x4c9m2f7':['g4x9r2k7','h9f4x2m8','k7m2q9x4'],
-    'q8m4v2n7':['c2v7m9q4','k7m2q9x4','w8n3f6p2']
-  };
-  var lista=(R[actual]||[]).filter(function(id){return E[id];}).slice(0,3);
-  if(lista.length!==3)return;
-
-  var style=document.createElement('style');
-  style.textContent=
-    '#lecturas-relacionadas{max-width:996px;margin:50px auto 38px;padding:30px 0 0;border-top:1.5px solid #000;font-family:Nunito,system-ui,sans-serif;color:#000}'+
-    '#lecturas-relacionadas .lr-head{display:flex;align-items:end;justify-content:space-between;gap:18px;margin-bottom:18px}'+
-    '#lecturas-relacionadas .lr-kicker{margin:0 0 5px;font:800 11px Nunito,system-ui,sans-serif;letter-spacing:2px;text-transform:uppercase;color:#000}'+
-    '#lecturas-relacionadas h2{margin:0;font:800 clamp(24px,3.5vw,32px)/1.1 Poppins,system-ui,sans-serif;letter-spacing:-.7px;color:#000}'+
-    '#lecturas-relacionadas .lr-all{flex:none;font:800 12px Nunito,system-ui,sans-serif;color:#000;text-decoration:underline;text-decoration-color:#EC576B;text-decoration-thickness:3px;text-underline-offset:4px}'+
-    '#lecturas-relacionadas .lr-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}'+
-    '#lecturas-relacionadas .lr-card{display:flex;flex-direction:column;min-width:0;text-decoration:none;color:#000;border:1.5px solid #000;background:#fff;box-shadow:4px 4px 0 #4EC5C1;transition:transform .16s,box-shadow .16s}'+
-    '#lecturas-relacionadas .lr-card:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 #E5E338}'+
-    '#lecturas-relacionadas .lr-card img{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#fff;border-bottom:1px solid #000}'+
-    '#lecturas-relacionadas .lr-emoji{display:grid;place-items:center;width:100%;aspect-ratio:16/9;background:#fff;border-bottom:1px solid #000;font-size:48px}'+
-    '#lecturas-relacionadas .lr-card-body{padding:13px 14px 16px;display:flex;flex-direction:column;align-items:flex-start;flex:1}'+
-    '#lecturas-relacionadas .lr-tag{display:inline-block;margin-bottom:8px;padding:3px 9px;border:1px solid #000;border-radius:999px;background:#4EC5C1;font:800 10px Nunito,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.4px}'+
-    '#lecturas-relacionadas .lr-card h3{margin:0;font:800 16px/1.25 Poppins,system-ui,sans-serif;color:#000}'+
-    '#lecturas-relacionadas .lr-read{margin-top:12px;font:800 11px Nunito,system-ui,sans-serif;letter-spacing:1px;text-transform:uppercase;text-decoration:underline;text-decoration-color:#EC576B;text-decoration-thickness:2px;text-underline-offset:4px}'+
-    '@media(max-width:760px){#lecturas-relacionadas .lr-head{align-items:flex-start;flex-direction:column}#lecturas-relacionadas .lr-grid{grid-template-columns:1fr}#lecturas-relacionadas .lr-card{display:grid;grid-template-columns:112px 1fr}#lecturas-relacionadas .lr-card img,#lecturas-relacionadas .lr-emoji{height:100%;min-height:112px;aspect-ratio:auto;border-bottom:0;border-right:1px solid #000}#lecturas-relacionadas .lr-card-body{padding:12px}#lecturas-relacionadas .lr-card h3{font-size:14px}}';
-  document.head.appendChild(style);
-
-
-  var section=document.createElement('section');
-  section.id='lecturas-relacionadas';
-  section.setAttribute('aria-labelledby','lecturas-relacionadas-title');
-  section.innerHTML='<div class="lr-head"><div><p class="lr-kicker">Continúa explorando</p><h2 id="lecturas-relacionadas-title">También te puede servir</h2></div><a class="lr-all" href="/">Ver todas las publicaciones ↗</a></div><div class="lr-grid">'+
-    lista.map(function(id){
-      var item=E[id];
-      return '<a class="lr-card" href="/r/'+id+'/">'+(item.image?'<img src="/img/blog/'+item.image+'" alt="" loading="lazy">':'<span class="lr-emoji" role="img" aria-label="Imagen">'+(item.emoji||'🖼️')+'</span>')+'<span class="lr-card-body"><span class="lr-tag">'+item.tag+'</span><h3>'+item.title+'</h3><span class="lr-read">Leer publicación ↗</span></span></a>';
-    }).join('')+'</div>';
-
-  var fichaCierre=document.querySelector('.aviso-ficha-wrap');
-  var cierre=document.getElementById('cierre-editorial-recurso');
-  var main=document.querySelector('main');
-  var footer=document.querySelector('footer');
-  if(fichaCierre && fichaCierre.parentNode)fichaCierre.parentNode.insertBefore(section,fichaCierre);
-  else if(cierre && cierre.parentNode)cierre.parentNode.insertBefore(section,cierre);
-  else if(main)main.appendChild(section);
-  else if(footer)footer.parentNode.insertBefore(section,footer);
-  else document.body.appendChild(section);
+  document.querySelectorAll('a.ia-masthead__wordmark').forEach(function(a){
+    var marca=document.createElement('div');
+    marca.className=a.className;
+    marca.innerHTML=a.innerHTML;
+    a.parentNode.replaceChild(marca,a);
+  });
 })();

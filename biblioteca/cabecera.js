@@ -8,7 +8,7 @@
     encabezado.setAttribute('role','banner');
     encabezado.innerHTML=
       '<div class="ia-masthead__inner">'+
-        '<a class="ia-masthead__wordmark" href="/" aria-label="IA en mi aula, ir a la revista digital">IA en mi aula<span>IA PARA PROFESORES</span></a>'+
+        '<div class="ia-masthead__wordmark">IA en mi aula<span>IA PARA PROFESORES</span></div>'+
         '<div class="ia-masthead__right">'+
           '<span class="ia-masthead__dot" aria-hidden="true"></span>'+
           '<span>Revista digital</span>'+
