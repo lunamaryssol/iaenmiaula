@@ -12,9 +12,8 @@ try{if(new URLSearchParams(location.search).get('muro')==='1')document.documentE
 <script>
 /* La portada abre Método AULA; los enlaces individuales conservan su destino. */
 function rutaTrasRegistro(){
-  var destino=new URLSearchParams(location.search).get('destino');
-  if(!destino || destino==='home' || destino==='blog') return null;
-  return /^[a-z0-9]{8}$/.test(destino)?('/r/'+destino+'/'):null;
+  var destino=new URLSearchParams(location.search).get('destino')||'';
+  return /^[a-z0-9]{8}$/.test(destino)?('/r/'+destino+'/'):'/r/h9f4x2m8/';
 }
 (function(){try{if(localStorage.getItem('iaenmiaula_registro')!=='ok')return;var ruta=rutaTrasRegistro();if(!ruta)return;(window.top||window).location.replace(ruta);document.documentElement.style.visibility='hidden';}catch(e){}})();
 </script>
@@ -280,11 +279,8 @@ a[href^="https://iaenmiaula.com/sobre-mi/"]{display:none!important;visibility:hi
 (function(){
   var params=new URLSearchParams(location.search);
   var destino=params.get('destino')||'';
-  try{
-    if(/^[a-z0-9]{8}$/.test(destino)||destino==='home'||destino==='blog'){
-      localStorage.setItem('iaenmiaula_pending_destino',destino);
-    }
-  }catch(e){}
+  if(!/^[a-z0-9]{8}$/.test(destino))destino='h9f4x2m8';
+  try{localStorage.setItem('iaenmiaula_pending_destino',destino);}catch(e){}
 })();
 </script>
 <script src="/biblioteca/metodo-aula.js?v=1" data-metodo-aula defer></script>
