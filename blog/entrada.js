@@ -1,3 +1,12 @@
+/* Evita mostrar la etiqueta editorial «Recurso individual» en entradas presentes o futuras. */
+(function(){
+  document.querySelectorAll('.marca').forEach(function(el){
+    Array.prototype.slice.call(el.childNodes).forEach(function(node){
+      if(node.nodeType === 3 && node.textContent.trim() === 'Recurso individual') node.remove();
+    });
+  });
+})();
+
 /* Botones «Copiar prompt» de las entradas del blog: copian el texto del recuadro que tienen encima. */
 (function(){
   function copiar(texto, cb){
