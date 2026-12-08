@@ -35,6 +35,11 @@
 .ejemplo p{margin:0}
 .ejemplo code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:800;background:#E5E338;padding:2px 5px;border-radius:4px}
 .indice-codigos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px}
+.combos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+.combo{border:1.5px solid #000;border-radius:16px;padding:16px 18px;background:#fff;box-shadow:4px 4px 0 #E5E338}
+.combo h3{font:800 16px/1.25 Poppins,system-ui,sans-serif;margin:0 0 7px}
+.combo p{font-size:15px;line-height:1.5;margin:0}
+.combo code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:800;background:#E5E338;padding:2px 5px;border-radius:4px}
 .indice-codigos a{display:flex;align-items:center;gap:12px;padding:12px 15px;border:1.5px solid #000;border-radius:14px;text-decoration:none;color:#000;background:#fff;transition:box-shadow .16s,transform .16s}
 .indice-codigos a:hover{box-shadow:3px 3px 0 #E5E338;transform:translate(-1px,-1px)}
 .indice-num{display:grid;place-items:center;flex:none;width:38px;height:38px;border-radius:50%;background:#E5E338;font:800 12px Poppins,system-ui,sans-serif}
@@ -52,7 +57,7 @@
 .nota-final{border-left:7px solid #4EC5C1;padding:16px 20px;margin:28px 0;background:#fff}
 .nota-final p{margin:0}
 @media(max-width:760px){
-  .metodo-grid,.indice-codigos,.codigo-grid{grid-template-columns:1fr}
+  .metodo-grid,.indice-codigos,.codigo-grid,.combos{grid-template-columns:1fr}
   .cathead{align-items:flex-start;padding:18px}
   .cathead .num{font-size:34px}
   .cathead .mins{font-size:12px;padding:7px 10px}
@@ -115,6 +120,18 @@
       <p><strong>Ejemplo:</strong> Una ilustración de una célula animal para una ficha de ciencias, con sus partes visibles <code>/render3d</code> <code>/detalle</code> <code>/luzsuave</code></p>
     </div>
     <p class="intro-note">No necesitas utilizar los 99 códigos en una sola instrucción. Elige los que respondan a lo que quieres modificar.</p>
+  </section>
+
+  <section class="bloque" aria-labelledby="combinaciones">
+    <p class="label">Combinaciones de ejemplo</p>
+    <h2 id="combinaciones">Cinco mezclas listas para probar</h2>
+    <div class="combos">
+      <article class="combo"><h3>Retrato de película</h3><p>Una mujer caminando por la ciudad <code>/cinematico</code> <code>/horadorada</code> <code>/anamorfico</code></p></article>
+      <article class="combo"><h3>Producto premium</h3><p>Una taza de café sobre una mesa de madera <code>/fotoproducto</code> <code>/luzsuave</code> <code>/minimalista</code></p></article>
+      <article class="combo"><h3>Escena de fantasía</h3><p>Un castillo sobre las nubes <code>/fantasia</code> <code>/luzvolumetrica</code> <code>/amanecer</code></p></article>
+      <article class="combo"><h3>Recuerdo retro</h3><p>Una cafetería de barrio <code>/polaroid</code> <code>/film35mm</code> <code>/vintage</code></p></article>
+      <article class="combo"><h3>Personaje 3D</h3><p>Un gato astronauta <code>/render3d</code> <code>/espacio</code> <code>/neon</code></p></article>
+    </div>
   </section>
 
   <nav class="bloque" aria-label="Índice de categorías">
