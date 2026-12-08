@@ -404,7 +404,7 @@ function buildArticleHtml_(draft, slug, description, imagePaths) {
     '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>' +
     '<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">' +
     '<link rel="stylesheet" href="/biblioteca/entrada.css?v=neon-2"><link rel="stylesheet" href="/biblioteca/aviso.css?v=contraste-2">' +
-    '<link rel="stylesheet" href="/biblioteca/marca.css?v=neon-3"><link rel="stylesheet" href="/biblioteca/cabecera.css?v=2"><link rel="stylesheet" href="/biblioteca/interacciones.css?v=neon-2">' +
+    '<link rel="stylesheet" href="/biblioteca/marca.css?v=neon-3"><link rel="stylesheet" href="/biblioteca/cabecera.css?v=3"><link rel="stylesheet" href="/biblioteca/interacciones.css?v=neon-2">' +
     (firstImage ? '<meta property="og:image" content="' + escapeHtml_(firstImage) + '"><meta name="twitter:image" content="' + escapeHtml_(firstImage) + '">' : '') +
     '<script type="application/ld+json">' + jsonLd + '</script>' +
     '<script>(function(){var ok=false;try{ok=localStorage.getItem("iaenmiaula_registro")==="ok";}catch(e){}if(!ok){document.documentElement.classList.add("con-muro");document.addEventListener("DOMContentLoaded",function(){for(var i=0,c=document.body.children;i<c.length;i++)c[i].setAttribute("inert","");var m=document.createElement("div");m.className="muro";m.innerHTML=\'<iframe src="/registro/?destino=' + slug + '&amp;muro=1" title="Regístrate para leer la entrada"></iframe>\';document.body.appendChild(m);});}})();</script>' +
