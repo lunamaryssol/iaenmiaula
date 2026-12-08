@@ -261,140 +261,23 @@ function rutaTrasRegistro(){
 
   </div>
   <section class="access-card" id="accessCard">
-    <form id="accessForm" class="access-form" action="https://script.google.com/macros/s/AKfycbwG14bnZrNBKEKQmKyD9rfXTcR16jgW8bVlv5ruv1fV9HpSeElGNkBT8wyL9Pj44H7N/exec" method="post" target="registrationFrame">
-      <label class="access-label" for="accessName">Nombre
-        <input class="access-input" id="accessName" name="nombre" type="text" maxlength="120" autocomplete="name" required>
-      </label>
-      <label class="access-label" for="accessEmail">Correo
-        <input class="access-input" id="accessEmail" name="correo" type="email" maxlength="254" autocomplete="email" required>
-      </label>
-      <label class="access-label" for="accessEmail2">Escribe tu correo otra vez
-        <input class="access-input" id="accessEmail2" type="email" maxlength="254" autocomplete="off" required>
-      </label>
-      <label class="access-consent">
-        <input name="consentimiento_comunicaciones" type="checkbox" value="si" required>
-        <span>Quiero recibir por correo ideas y recursos de IA para mis clases, y también información sobre los cursos y talleres en vivo y otros recursos de IA en mi aula. Puedo darme de baja cuando quiera. (<a href="/politica-tratamiento-datos.html" target="_blank" rel="noopener">Política de datos</a>).</span>
-      </label>
-      <label class="access-consent">
-        <input name="consentimiento" type="checkbox" value="si" required>
-        <span>Autorizo el tratamiento de mi nombre y correo para gestionar mi registro y acceso a los recursos de IA en mi aula, de acuerdo con la <a href="/politica-tratamiento-datos.html" target="_blank" rel="noopener">Política de Tratamiento de Datos Personales</a>.</span>
-      </label>
-      <input id="parentOrigin" name="parentOrigin" type="hidden" value="">
-      <label class="access-trap" aria-hidden="true">Sitio web
-        <input name="website" type="text" tabindex="-1" autocomplete="off">
-      </label>
-      <button class="access-submit" id="accessSubmit" type="submit">¡Envíame el recurso!</button>
-      <p class="access-status" id="accessStatus" role="status" aria-live="polite"></p>
-    </form>
+    <div class="mailrelay-embed" style="width:100%;min-height:680px">
+      <iframe src="https://iaenmiaula.ipzmarketing.com/f/tTE5v6-cOLU" title="Formulario de registro de IA en mi aula" width="100%" height="760" frameborder="0" scrolling="auto" loading="eager" style="border:0;display:block;width:100%;max-width:100%;"></iframe>
+    </div>
     <p class="access-foot">IA en mi aula. La IA de profe a profe.</p>
   </section>
   <p class="about-entry"><a href="/sobre-mi/">Sobre mí · Por qué nació IA en mi aula</a></p>
   </div>
 </div>
-<iframe name="registrationFrame" id="registrationFrame" title="Respuesta del registro" style="position:absolute;left:-10000px;width:1px;height:1px;border:0;opacity:0;pointer-events:none;"></iframe>
 <script>
 (function(){
-  var gate=document.getElementById('accessGate');
-  var form=document.getElementById('accessForm');
-  var submit=document.getElementById('accessSubmit');
-  var status=document.getElementById('accessStatus');
-  var originInput=document.getElementById('parentOrigin');
-  var email1=document.getElementById('accessEmail');
-  var email2=document.getElementById('accessEmail2');
-
-  document.getElementById('accessName').focus({preventScroll:true});
-
-  function revisarCorreos(){
-    var igual=email1.value.trim().toLowerCase()===email2.value.trim().toLowerCase();
-    email2.setCustomValidity(igual?'':'Los dos correos no coinciden. Revísalos.');
-  }
-  email1.addEventListener('input',revisarCorreos);
-  email2.addEventListener('input',revisarCorreos);
-
-  var urlDestino=rutaTrasRegistro();
-
-  var frame=document.getElementById('registrationFrame');
-  var pending=false;
-  var timer=null;
-  var attempt=0;
-
-  function resetAttempt(message){
-    pending=false;
-    clearTimeout(timer);
-    timer=null;
-    submit.disabled=false;
-    form.removeAttribute('aria-busy');
-    status.textContent=message;
-  }
-
-  function fromRegistrationFrame(source){
-    try{
-      var root=frame.contentWindow;
-      for(var i=0;source && i<12;i++){
-        if(source===root) return true;
-        var parent=source.parent;
-        if(parent===source) break;
-        source=parent;
-      }
-    }catch(e){}
-    return false;
-  }
-
-  function receiveRegistration(event){
-    if(!pending || !fromRegistrationFrame(event.source)) return;
-    var origin;
-    try{origin=new URL(event.origin);}catch(e){return;}
-    var host=origin.hostname;
-    if(origin.protocol!=='https:' || origin.port ||
-      (host!=='script.google.com' && host!=='script.googleusercontent.com' &&
-       !host.endsWith('.script.googleusercontent.com') &&
-       !host.endsWith('-script.googleusercontent.com'))) return;
-    var data=event.data;
-    if(typeof data==='string'){try{data=JSON.parse(data);}catch(e){return;}}
-    if(!data || data.type!=='iaenmiaula-registration') return;
-    if(data.ok!==true){
-      resetAttempt(typeof data.message==='string' && data.message ? data.message :
-        'No se pudo guardar el registro. Revisa los datos e inténtalo de nuevo.');
-      return;
+  var params=new URLSearchParams(location.search);
+  var destino=params.get('destino')||'';
+  try{
+    if(/^[a-z0-9]{8}$/.test(destino)||destino==='home'||destino==='blog'){
+      localStorage.setItem('iaenmiaula_pending_destino',destino);
     }
-    try{localStorage.setItem('iaenmiaula_registro','ok');}
-    catch(e){
-      resetAttempt('Tu registro quedó guardado, pero tu navegador no permite recordar el acceso. Habilita el almacenamiento e inténtalo de nuevo.');
-      return;
-    }
-    pending=false;
-    clearTimeout(timer);
-    if(urlDestino){status.textContent='Registro confirmado. Abriendo el recurso…';(window.top||window).location.href=urlDestino;}else{status.textContent='Registro confirmado. Cuando accedas desde el enlace de un recurso, podrás abrirlo directamente.';}
-  }
-
-  window.addEventListener('message',receiveRegistration);
-  // La página de registro también puede estar dentro del muro de la biblioteca.
-  try{if(window.top!==window && window.top.location.origin===window.location.origin)
-    window.top.addEventListener('message',receiveRegistration);
   }catch(e){}
-
-  form.addEventListener('submit',function(event){
-    event.preventDefault();
-    if(pending) return;
-    revisarCorreos();
-    if(!form.reportValidity()) return;
-    originInput.value=window.location.origin;
-    // Un marco distinto por envío evita aceptar respuestas atrasadas de intentos anteriores.
-    var nextFrame=frame.cloneNode(false);
-    nextFrame.name='registrationFrame_'+Date.now()+'_'+(++attempt);
-    frame.replaceWith(nextFrame);
-    frame=nextFrame;
-    form.target=frame.name;
-    pending=true;
-    submit.disabled=true;
-    form.setAttribute('aria-busy','true');
-    status.textContent='Guardando tu registro…';
-    timer=setTimeout(function(){
-      if(pending) resetAttempt('No pudimos confirmar el registro. Revisa tu conexión e inténtalo de nuevo.');
-    },40000);
-    try{HTMLFormElement.prototype.submit.call(form);}
-    catch(e){resetAttempt('No se pudo enviar el registro. Inténtalo de nuevo.');}
-  });
 })();
 </script>
 <script src="/biblioteca/metodo-aula.js?v=1" data-metodo-aula defer></script>
