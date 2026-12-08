@@ -16,6 +16,20 @@ Esta semana tengo [número] clases de [duración] minutos y debo cubrir [tema o 
 Organiza la semana en una tabla con estas columnas: clase, objetivo (qué podrán hacer al final), actividad principal y material necesario.
 La última clase debe incluir un repaso corto.`,
         tip: 'Pídele «ahora en formato lista» si la vas a pegar en tu cuaderno de planificación.',
+        guide: {
+          example: `Actúa como profe de español con un grupo de adultos.
+Esta semana tengo 3 clases de 60 minutos y debo cubrir el futuro simple para hablar de planes.
+
+Organiza la semana en una tabla con estas columnas: clase, objetivo (qué podrán hacer al final), actividad principal y material necesario.
+La última clase debe incluir un repaso corto.`,
+          steps: [
+            { title: 'Describe a tu grupo real', text: 'Añade la edad o el nivel de tus estudiantes. No es lo mismo preparar biología para adolescentes de quince años que inglés para primaria. Cuanto más se parezca la descripción a tu grupo, menos tendrás que corregir.' },
+            { title: 'Escribe el tiempo que tienes de verdad', text: 'Si tu horario dice 60 minutos, pero entre que llegan y te organizas quedan 50, escribe 50. Si esta semana tienes un día sin clase, ajusta también el número de sesiones.' },
+            { title: 'Di qué debes cubrir y para qué', text: 'No pongas solo el nombre del tema. Añade qué quieres que tus estudiantes puedan hacer con él. Por ejemplo: «el futuro simple para hablar de planes» o «las fracciones para repartir y comparar cantidades».' },
+            { title: 'Pide la tabla y úsala como lista', text: 'Revisa especialmente la columna de materiales: ahí tienes lo que debes imprimir, buscar o preparar. Si tu colegio utiliza otro formato, cambia las columnas o pide: «Ahora en formato lista».' },
+            { title: 'Revisa los objetivos y el repaso', text: 'Los objetivos deben describir algo que puedas observar, no solo «conocer» un tema. Comprueba que cada clase avance un poco y deja 10 o 15 minutos para repasar. Lo que no salga bien te sirve para ajustar la semana siguiente.' }
+          ]
+        },
       },
       {
         title: 'Una clase paso a paso',
