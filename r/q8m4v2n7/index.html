@@ -22,6 +22,42 @@
 <meta property="og:description" content="Una lista organizada de palabras clave para experimentar con la cámara, el encuadre, la luz y los estilos visuales.">
 <meta name="twitter:card" content="summary">
 <style>
+
+/* Ficha de marca IA en mi aula · Contraste vibrante */
+:root{--negro:#000000;--aguamarina:#4EC5C1;--lima:#E5E338;--rosa:#EC576B;--blanco:#FFFFFF}
+html,body{background:#FFFFFF;color:var(--negro)}
+body{font-family:'Nunito',system-ui,sans-serif}
+h1,h2,h3,.label,.kicker{font-family:'Poppins',system-ui,sans-serif;color:var(--negro)}
+h1,h2{font-weight:800}
+h3{font-weight:600}
+.hero h1{display:flex;align-items:center;gap:16px;max-width:900px}
+.titulo-circulo{display:inline-grid;place-items:center;flex:none;width:78px;height:78px;border-radius:50%;background:var(--lima);color:var(--negro);font:800 clamp(28px,4vw,38px)/1 'Poppins',system-ui,sans-serif}
+.titulo-texto{flex:1}
+.metodo-title-row{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.metodo-title-row h3{margin:0}
+.paso{display:inline-grid;place-items:center;flex:none;width:42px;height:42px;border:1.5px solid var(--negro);border-radius:12px;background:var(--lima);font-size:23px;line-height:1}
+.cathead{background:#FFFFFF;border:1.5px solid var(--negro);border-left-width:8px;border-radius:22px;box-shadow:4px 4px 0 var(--aguamarina);color:var(--negro)}
+.cathead .num{display:grid;place-items:center;flex:none;width:48px;height:48px;border-radius:50%;background:var(--rosa);color:var(--negro);font:800 18px/1 'Poppins',system-ui,sans-serif}
+.cathead h2{color:var(--negro)}
+.cathead p{color:var(--negro);opacity:.82}
+.cathead .mins{background:#FFFFFF;border:1.5px solid var(--negro);color:var(--negro);font:700 12px 'Nunito',system-ui,sans-serif}
+.cat-emoji{display:block;margin:0 0 5px;font-size:30px;line-height:1}
+.bloque{border:1.5px solid var(--negro);border-radius:24px;box-shadow:4px 4px 0 var(--aguamarina)}
+.metodo-card{border:1.5px solid var(--negro);border-radius:18px;background:#FFFFFF;box-shadow:4px 4px 0 var(--aguamarina);padding:18px 20px}
+.codigo-item{border:1.5px solid var(--negro);border-radius:16px;background:#FFFFFF;box-shadow:3px 3px 0 var(--aguamarina)}
+.combo{border:1.5px solid var(--negro);border-radius:16px;background:#FFFFFF;box-shadow:3px 3px 0 var(--lima)}
+.codigo-num,.indice-num{background:var(--lima);color:var(--negro)}
+.codigo-top code,.combo code,.ejemplo code{background:var(--lima);color:var(--negro)}
+.indice-codigos a{border:1.5px solid var(--negro);border-radius:14px;background:#FFFFFF;color:var(--negro)}
+.indice-codigos a:hover{box-shadow:3px 3px 0 var(--rosa)}
+.nota-final{border-left:7px solid var(--aguamarina);background:#FFFFFF}
+@media(max-width:760px){
+  .hero h1{align-items:flex-start;gap:12px}
+  .titulo-circulo{width:62px;height:62px;font-size:29px}
+  .cathead{align-items:center}
+  .cathead .num{width:42px;height:42px}
+}
+
 .hero{grid-template-columns:1fr}
 .hero h1{max-width:850px}
 .lead{max-width:760px}
@@ -55,7 +91,6 @@
 .cat{scroll-margin-top:110px}
 .cathead{box-shadow:4px 4px 0 #EC576B}
 .nota-final{border-left:7px solid #4EC5C1;padding:16px 20px;margin:28px 0;background:#fff}
-.source-note{margin-top:22px!important;padding-top:14px;border-top:1px solid #ddd;color:#555;font-size:13px}
 .nota-final p{margin:0}
 @media(max-width:760px){
   .metodo-grid,.indice-codigos,.codigo-grid,.combos{grid-template-columns:1fr}
@@ -95,7 +130,7 @@
     <div class="hero">
       <div>
         <p class="kicker">Guía de consulta · Imágenes</p>
-        <h1>99 códigos para crear y transformar imágenes con ChatGPT</h1>
+        <h1><span class="titulo-circulo" role="img" aria-label="99">99</span><span class="titulo-texto">códigos para crear y transformar imágenes con ChatGPT</span></h1>
         <p class="lead">Una lista organizada de palabras clave para orientar la cámara, el encuadre, la iluminación, el ambiente y el estilo de una imagen.</p>
       </div>
     </div>
@@ -113,9 +148,9 @@
     <p class="label">Cómo utilizarlos</p>
     <h2 id="como-usar">Tres pasos para probarlos</h2>
     <div class="metodo-grid">
-      <article class="metodo-card"><span class="paso">1</span><h3>Describe la imagen</h3><p>Explica qué quieres ver, qué elementos deben aparecer y qué necesitas conservar si estás editando una imagen.</p></article>
-      <article class="metodo-card"><span class="paso">2</span><h3>Añade de uno a cuatro códigos</h3><p>Colócalos al final de tu instrucción. Puedes combinar códigos de categorías distintas cuando sus efectos sean compatibles.</p></article>
-      <article class="metodo-card"><span class="paso">3</span><h3>Genera y ajusta</h3><p>Si el resultado no se acerca a lo que buscas, cambia un código cada vez o explica el efecto con palabras normales.</p></article>
+      <article class="metodo-card"><div class="metodo-title-row"><span class="paso" role="img" aria-label="Escribir">📝</span><h3>Paso 1 · Describe la imagen</h3></div><p>Explica qué quieres ver, qué elementos deben aparecer y qué necesitas conservar si estás editando una imagen.</p></article>
+      <article class="metodo-card"><div class="metodo-title-row"><span class="paso" role="img" aria-label="Pegar">📋</span><h3>Paso 2 · Añade de uno a cuatro códigos</h3></div><p>Colócalos al final de tu instrucción. Puedes combinar códigos de categorías distintas cuando sus efectos sean compatibles.</p></article>
+      <article class="metodo-card"><div class="metodo-title-row"><span class="paso" role="img" aria-label="Revisar">✏️</span><h3>Paso 3 · Genera y ajusta</h3></div><p>Si el resultado no se acerca a lo que buscas, cambia un código cada vez o explica el efecto con palabras normales.</p></article>
     </div>
     <div class="ejemplo">
       <p><strong>Ejemplo:</strong> Una ilustración de una célula animal para una ficha de ciencias, con sus partes visibles <code>/render3d</code> <code>/detalle</code> <code>/luzsuave</code></p>
@@ -152,7 +187,7 @@
 
   
 <section class="cat" id="camara-calidad" aria-labelledby="camara-calidad-titulo">
-  <div class="cathead"><span class="num">01</span><div><h2 id="camara-calidad-titulo">Cámara y calidad</h2><p>Define la nitidez, la resolución y el punto de vista general de la imagen.</p></div><span class="mins">10 códigos</span></div>
+  <div class="cathead"><span class="num">01</span><div><span class="cat-emoji" role="img" aria-label="camara calidad">📷</span><h2 id="camara-calidad-titulo">Cámara y calidad</h2><p>Define la nitidez, la resolución y el punto de vista general de la imagen.</p></div><span class="mins">10 códigos</span></div>
   <div class="codigo-grid">
     <article class="codigo-item"><div class="codigo-top"><span class="codigo-num">1</span><code>/4k</code></div><p>Nitidez alta y mucho detalle.</p></article>
 <article class="codigo-item"><div class="codigo-top"><span class="codigo-num">2</span><code>/8k</code></div><p>La máxima resolución posible.</p></article>
@@ -168,7 +203,7 @@
 </section>
 
 <section class="cat" id="encuadres-perspectivas" aria-labelledby="encuadres-perspectivas-titulo">
-  <div class="cathead"><span class="num">02</span><div><h2 id="encuadres-perspectivas-titulo">Encuadres y perspectivas</h2><p>Cambia la distancia, el recorte y la posición desde la que se observa el sujeto.</p></div><span class="mins">10 códigos</span></div>
+  <div class="cathead"><span class="num">02</span><div><span class="cat-emoji" role="img" aria-label="encuadres perspectivas">🖼️</span><h2 id="encuadres-perspectivas-titulo">Encuadres y perspectivas</h2><p>Cambia la distancia, el recorte y la posición desde la que se observa el sujeto.</p></div><span class="mins">10 códigos</span></div>
   <div class="codigo-grid">
     <article class="codigo-item"><div class="codigo-top"><span class="codigo-num">11</span><code>/perfil</code></div><p>Sujeto visto de lado.</p></article>
 <article class="codigo-item"><div class="codigo-top"><span class="codigo-num">12</span><code>/primerplano</code></div><p>Rostro u objeto de cerca.</p></article>
@@ -184,7 +219,7 @@
 </section>
 
 <section class="cat" id="clima-hora" aria-labelledby="clima-hora-titulo">
-  <div class="cathead"><span class="num">03</span><div><h2 id="clima-hora-titulo">Clima y hora del día</h2><p>Modifica la atmósfera de la escena y la luz asociada al momento del día.</p></div><span class="mins">10 códigos</span></div>
+  <div class="cathead"><span class="num">03</span><div><span class="cat-emoji" role="img" aria-label="clima hora">🌦️</span><h2 id="clima-hora-titulo">Clima y hora del día</h2><p>Modifica la atmósfera de la escena y la luz asociada al momento del día.</p></div><span class="mins">10 códigos</span></div>
   <div class="codigo-grid">
     <article class="codigo-item"><div class="codigo-top"><span class="codigo-num">21</span><code>/neblina</code></div><p>Ambiente suave y brumoso.</p></article>
 <article class="codigo-item"><div class="codigo-top"><span class="codigo-num">22</span><code>/lluvianoche</code></div><p>Noche con lluvia y reflejos.</p></article>
@@ -200,7 +235,7 @@
 </section>
 
 <section class="cat" id="iluminacion" aria-labelledby="iluminacion-titulo">
-  <div class="cathead"><span class="num">04</span><div><h2 id="iluminacion-titulo">Iluminación</h2><p>Orienta la intensidad, la dirección y el carácter de la luz.</p></div><span class="mins">10 códigos</span></div>
+  <div class="cathead"><span class="num">04</span><div><span class="cat-emoji" role="img" aria-label="iluminacion">💡</span><h2 id="iluminacion-titulo">Iluminación</h2><p>Orienta la intensidad, la dirección y el carácter de la luz.</p></div><span class="mins">10 códigos</span></div>
   <div class="codigo-grid">
     <article class="codigo-item"><div class="codigo-top"><span class="codigo-num">31</span><code>/neon</code></div><p>Luces de neón vibrantes.</p></article>
 <article class="codigo-item"><div class="codigo-top"><span class="codigo-num">32</span><code>/cyberpunk</code></div><p>Ciudad futurista con neón.</p></article>
@@ -216,7 +251,7 @@
 </section>
 
 <section class="cat" id="fotografia-cine" aria-labelledby="fotografia-cine-titulo">
-  <div class="cathead"><span class="num">05</span><div><h2 id="fotografia-cine-titulo">Fotografía de cine</h2><p>Añade recursos visuales asociados a la película analógica y al lenguaje cinematográfico.</p></div><span class="mins">10 códigos</span></div>
+  <div class="cathead"><span class="num">05</span><div><span class="cat-emoji" role="img" aria-label="fotografia cine">🎬</span><h2 id="fotografia-cine-titulo">Fotografía de cine</h2><p>Añade recursos visuales asociados a la película analógica y al lenguaje cinematográfico.</p></div><span class="mins">10 códigos</span></div>
   <div class="codigo-grid">
     <article class="codigo-item"><div class="codigo-top"><span class="codigo-num">41</span><code>/granodefilm</code></div><p>Textura de película analógica.</p></article>
 <article class="codigo-item"><div class="codigo-top"><span class="codigo-num">42</span><code>/anamorfico</code></div><p>Apariencia panorámica de cine.</p></article>
@@ -232,7 +267,7 @@
 </section>
 
 <section class="cat" id="estilos-visuales" aria-labelledby="estilos-visuales-titulo">
-  <div class="cathead"><span class="num">06</span><div><h2 id="estilos-visuales-titulo">Estilos visuales</h2><p>Cambia el tratamiento estético y la intención visual de la imagen.</p></div><span class="mins">10 códigos</span></div>
+  <div class="cathead"><span class="num">06</span><div><span class="cat-emoji" role="img" aria-label="estilos visuales">🎨</span><h2 id="estilos-visuales-titulo">Estilos visuales</h2><p>Cambia el tratamiento estético y la intención visual de la imagen.</p></div><span class="mins">10 códigos</span></div>
   <div class="codigo-grid">
     <article class="codigo-item"><div class="codigo-top"><span class="codigo-num">51</span><code>/lujo</code></div><p>Apariencia premium y exclusiva.</p></article>
 <article class="codigo-item"><div class="codigo-top"><span class="codigo-num">52</span><code>/minimalista</code></div><p>Pocos elementos y composición limpia.</p></article>
@@ -248,7 +283,7 @@
 </section>
 
 <section class="cat" id="escenarios" aria-labelledby="escenarios-titulo">
-  <div class="cathead"><span class="num">07</span><div><h2 id="escenarios-titulo">Escenarios</h2><p>Traslada la escena a un entorno natural, urbano o imaginario.</p></div><span class="mins">10 códigos</span></div>
+  <div class="cathead"><span class="num">07</span><div><span class="cat-emoji" role="img" aria-label="escenarios">🏞️</span><h2 id="escenarios-titulo">Escenarios</h2><p>Traslada la escena a un entorno natural, urbano o imaginario.</p></div><span class="mins">10 códigos</span></div>
   <div class="codigo-grid">
     <article class="codigo-item"><div class="codigo-top"><span class="codigo-num">61</span><code>/bajoelagua</code></div><p>Escena submarina.</p></article>
 <article class="codigo-item"><div class="codigo-top"><span class="codigo-num">62</span><code>/espacio</code></div><p>Ambiente cósmico con estrellas.</p></article>
@@ -264,7 +299,7 @@
 </section>
 
 <section class="cat" id="mundos-generos" aria-labelledby="mundos-generos-titulo">
-  <div class="cathead"><span class="num">08</span><div><h2 id="mundos-generos-titulo">Mundos y géneros</h2><p>Sitúa la imagen dentro de un universo narrativo o una tradición visual.</p></div><span class="mins">10 códigos</span></div>
+  <div class="cathead"><span class="num">08</span><div><span class="cat-emoji" role="img" aria-label="mundos generos">🎭</span><h2 id="mundos-generos-titulo">Mundos y géneros</h2><p>Sitúa la imagen dentro de un universo narrativo o una tradición visual.</p></div><span class="mins">10 códigos</span></div>
   <div class="codigo-grid">
     <article class="codigo-item"><div class="codigo-top"><span class="codigo-num">71</span><code>/fantasia</code></div><p>Mundo mágico.</p></article>
 <article class="codigo-item"><div class="codigo-top"><span class="codigo-num">72</span><code>/cienciaficcion</code></div><p>Estética de ciencia ficción.</p></article>
@@ -280,7 +315,7 @@
 </section>
 
 <section class="cat" id="arte" aria-labelledby="arte-titulo">
-  <div class="cathead"><span class="num">09</span><div><h2 id="arte-titulo">Conviértelo en arte</h2><p>Prueba técnicas y materiales artísticos con una misma idea o sujeto.</p></div><span class="mins">10 códigos</span></div>
+  <div class="cathead"><span class="num">09</span><div><span class="cat-emoji" role="img" aria-label="arte">🖌️</span><h2 id="arte-titulo">Conviértelo en arte</h2><p>Prueba técnicas y materiales artísticos con una misma idea o sujeto.</p></div><span class="mins">10 códigos</span></div>
   <div class="codigo-grid">
     <article class="codigo-item"><div class="codigo-top"><span class="codigo-num">81</span><code>/acuarela</code></div><p>Pintura suave en acuarela.</p></article>
 <article class="codigo-item"><div class="codigo-top"><span class="codigo-num">82</span><code>/boceto</code></div><p>Dibujo hecho a mano.</p></article>
@@ -296,7 +331,7 @@
 </section>
 
 <section class="cat" id="efectos-especiales" aria-labelledby="efectos-especiales-titulo">
-  <div class="cathead"><span class="num">10</span><div><h2 id="efectos-especiales-titulo">Efectos especiales</h2><p>Incorpora reflejos, transparencias, distorsiones y otros efectos visuales.</p></div><span class="mins">9 códigos</span></div>
+  <div class="cathead"><span class="num">10</span><div><span class="cat-emoji" role="img" aria-label="efectos especiales">✨</span><h2 id="efectos-especiales-titulo">Efectos especiales</h2><p>Incorpora reflejos, transparencias, distorsiones y otros efectos visuales.</p></div><span class="mins">9 códigos</span></div>
   <div class="codigo-grid">
     <article class="codigo-item"><div class="codigo-top"><span class="codigo-num">91</span><code>/holografico</code></div><p>Material holográfico futurista.</p></article>
 <article class="codigo-item"><div class="codigo-top"><span class="codigo-num">92</span><code>/dobleexposicion</code></div><p>Dos imágenes fusionadas.</p></article>
@@ -315,7 +350,6 @@
     <h2 id="nota-final">Prueba pocos cambios cada vez</h2>
     <p>Empieza con uno o dos códigos y observa qué cambia. Después añade otro si lo necesitas. Así podrás identificar qué indicación modifica el resultado y cuáles combinaciones funcionan mejor para el tipo de imagen que estás preparando.</p>
     <div class="nota-final"><p><strong>Recuerda:</strong> estos códigos orientan el estilo; no garantizan una composición exacta. Describe también con claridad los elementos que deben aparecer y los que no deben modificarse.</p></div>
-    <p class="source-note">Material de referencia: guía «99 códigos para transformar cualquier imagen con ChatGPT», de Heidy Rivera (@tuactivodigitalconia).</p>
   </section>
 </main>
 <footer>
