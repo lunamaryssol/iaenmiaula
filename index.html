@@ -103,6 +103,8 @@ h1 .highlight:after{content:"";position:absolute;z-index:-1;left:0;right:0;botto
 .bottom-note{border-top:1px solid var(--negro);padding:22px 0 38px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:13px;color:var(--gris)}
 .bottom-note strong{color:var(--negro)}
 .bottom-note a{text-decoration-color:var(--rosa);text-decoration-thickness:2px;text-underline-offset:3px}
+.visitas-totales{font-size:13px;color:var(--gris);font-weight:700;white-space:nowrap}
+.visitas-totales strong{color:var(--negro);font-variant-numeric:tabular-nums}
 @media(max-width:900px){
   .intro{grid-template-columns:1fr;gap:18px;padding-top:44px}
   .intro__text{max-width:620px}
@@ -243,6 +245,7 @@ h1 .highlight:after{content:"";position:absolute;z-index:-1;left:0;right:0;botto
 <footer class="site-wrap bottom-note">
   <strong>IA en mi aula. La IA de profe a profe.</strong>
   <span><a href="/r/h9f4x2m8/">Método AULA</a> · <a href="/politica-tratamiento-datos.html">Política de datos</a></span>
+  <span class="visitas-totales" aria-label="Visitas totales de IA en mi aula">👁️ Visitas totales: <strong id="busuanzi_site_pv">—</strong></span>
 </footer>
 <script>
 (function(){
@@ -270,5 +273,6 @@ h1 .highlight:after{content:"";position:absolute;z-index:-1;left:0;right:0;botto
   filtrar('all');
 })();
 </script>
+<script src="/biblioteca/contador-visitas.js?v=1"></script>
 </body>
 </html>
