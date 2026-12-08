@@ -1,0 +1,68 @@
+/* Encabezado global compartido por todas las entradas de IA en mi aula. */
+.ia-masthead{
+  position:sticky;
+  top:0;
+  z-index:9998;
+  width:100%;
+  padding:14px 0 12px;
+  background:#FFFFFF;
+  border-bottom:1px solid #000000;
+}
+.ia-masthead__inner{
+  width:min(1180px,calc(100% - 48px));
+  min-height:42px;
+  margin:0 auto;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:18px;
+}
+.ia-masthead__wordmark{
+  display:block;
+  flex:none;
+  color:#000000;
+  text-decoration:none;
+  font:800 19px/1.1 'Poppins',system-ui,sans-serif;
+  letter-spacing:-.7px;
+}
+.ia-masthead__wordmark span{
+  display:block;
+  margin-top:5px;
+  font:700 10px/1.2 'Nunito',system-ui,sans-serif;
+  letter-spacing:2.4px;
+}
+.ia-masthead__right{
+  width:393px;
+  flex-shrink:0;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px;
+  color:#000000;
+  font:800 13px/1.2 'Nunito',system-ui,sans-serif;
+  letter-spacing:1.3px;
+  text-transform:uppercase;
+}
+.ia-masthead__dot{
+  display:inline-block;
+  flex:none;
+  width:12px;
+  height:12px;
+  border-radius:50%;
+  background:#E5E338;
+}
+@media(max-width:620px){
+  .ia-masthead{padding:12px 0 10px}
+  .ia-masthead__inner{width:calc(100% - 32px);gap:10px}
+  .ia-masthead__wordmark{font-size:16px}
+  .ia-masthead__wordmark span{font-size:8px;letter-spacing:1.8px}
+  .ia-masthead__right{
+    width:auto;
+    min-width:0;
+    justify-content:flex-end;
+    gap:8px;
+    font-size:10px;
+    letter-spacing:1px;
+  }
+  .ia-masthead__dot{width:10px;height:10px}
+}
