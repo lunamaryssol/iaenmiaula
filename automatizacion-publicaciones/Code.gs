@@ -238,6 +238,16 @@ function doGet(e) {
 
 /** Ejecuta la decisión solo cuando se pulsa un botón en la página de revisión. */
 function doPost(e) {
+  var lock = LockService.getScriptLock();
+  if (!lock.tryLock(10000)) return simplePage_("Solicitud en curso", "Espera unos segundos y vuelve a abrir la vista previa.");
+  try {
+    return handleApprovalPost_(e);
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+function handleApprovalPost_(e) {
   var p = e && e.parameter ? e.parameter : {};
   var id = p.id || "";
   var token = p.token || "";
