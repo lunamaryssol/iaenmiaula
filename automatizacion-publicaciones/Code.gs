@@ -82,23 +82,19 @@ function revisarBandeja() {
     var processed = getOrCreateLabel_(PUB_CONFIG.PROCESSED_LABEL);
     var errors = getOrCreateLabel_(PUB_CONFIG.ERROR_LABEL);
     var query = "to:" + PUB_CONFIG.INBOUND_TO +
-      " newer_than:14d -label:" + PUB_CONFIG.PROCESSED_LABEL +
-      " -label:" + PUB_CONFIG.ERROR_LABEL;
+      " newer_than:14d -label:" + PUB_CONFIG.ERROR_LABEL;
     var threads = GmailApp.search(query, 0, 50);
 
     threads.forEach(function(thread) {
       var messages = thread.getMessages();
       var handled = false;
       messages.forEach(function(message) {
-        if (handled || message.isDraft()) return;
+        if (message.isDraft()) return;
         var recipients = ((message.getTo() || "") + " " + (message.getCc() || "")).toLowerCase();
         if (recipients.indexOf(PUB_CONFIG.INBOUND_TO.toLowerCase()) === -1) return;
 
         var messageId = message.getId();
-        if (findQueueRowByMessageId_(messageId)) {
-          handled = true;
-          return;
-        }
+        if (findQueueRowByMessageId_(messageId)) return;
 
         var sender = extractEmail_(message.getFrom());
         if (PUB_CONFIG.ALLOWED_SENDERS.indexOf(sender) === -1) {
@@ -271,7 +267,11 @@ function doPost(e) {
   try {
     var url = publicarEnGitHub_(draft);
     updateQueuePublished_(record.row, url);
-    sendResultEmail_("Publicación publicada en IA en mi aula", "Tu publicación ya está disponible:\n\n" + url);
+    try {
+      sendResultEmail_("Publicación publicada en IA en mi aula", "Tu publicación ya está disponible:\n\n" + url);
+    } catch (mailErr) {
+      Logger.log("La publicación se completó, pero falló el correo de confirmación: " + mailErr.message);
+    }
     return simplePage_("Publicación realizada", "Ya está publicada en IA en mi aula.", url);
   } catch (err) {
     updateQueueStatus_(record.row, "PENDIENTE");
@@ -356,7 +356,7 @@ function actualizarPortada_(title, description, slug, imageUrl) {
     "$1" + count + " publicaciones$2");
 
   githubPutFile_("index.html", Utilities.base64Encode(Utilities.newBlob(html, "text/html", "index.html").getBytes()),
-    "Añadir publicación a la portada: " + title, false);
+    "Añadir publicación a la portada: " + title, true);
 }
 
 /** Plantilla de entrada compatible con el diseño y el muro de registro actuales. */
