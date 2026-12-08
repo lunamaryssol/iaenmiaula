@@ -53,10 +53,8 @@ button{font:inherit}
 .masthead__inner{display:flex;align-items:center;justify-content:space-between;gap:18px}
 .wordmark{font:800 19px/1.1 var(--titulos);letter-spacing:-.7px;text-decoration:none}
 .wordmark span{display:block;margin-top:5px;font:700 10px/1.2 var(--texto);letter-spacing:2.4px}
-.masthead__right{display:flex;align-items:center;gap:14px;font-size:13px;font-weight:800;letter-spacing:1.3px;text-transform:uppercase}
+.masthead__right{width:393px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-shrink:0;font-size:13px;font-weight:800;letter-spacing:1.3px;text-transform:uppercase}
 .masthead__dot{width:12px;height:12px;border-radius:50%;background:var(--lima);display:inline-block}
-.back-method{border:1.5px solid var(--negro);padding:8px 14px;border-radius:999px;text-decoration:none;transition:box-shadow .18s,transform .18s}
-.back-method:hover{box-shadow:3px 3px 0 var(--agua);transform:translate(-1px,-1px)}
 .intro{padding:58px 0 38px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(240px,.7fr);gap:42px;align-items:end}
 .eyebrow{margin:0 0 12px;font:800 12px/1.2 var(--texto);letter-spacing:2.6px;text-transform:uppercase}
 .eyebrow:before{content:"";display:inline-block;width:28px;height:5px;margin:0 10px 3px 0;background:var(--rosa)}
@@ -113,8 +111,7 @@ h1 .highlight:after{content:"";position:absolute;z-index:-1;left:0;right:0;botto
 }
 @media(max-width:620px){
   .site-wrap{width:min(100% - 32px,1180px)}
-  .masthead__right{font-size:10px;gap:8px}
-  .back-method{padding:7px 10px}
+  .masthead__right{width:auto;min-width:0;font-size:10px;gap:8px;justify-content:flex-end}
   .intro{padding:38px 0 28px}
   h1{font-size:clamp(40px,13vw,60px);letter-spacing:-2.6px}
   h1 .highlight{white-space:normal}
@@ -146,7 +143,7 @@ h1 .highlight:after{content:"";position:absolute;z-index:-1;left:0;right:0;botto
 <header class="masthead">
   <div class="site-wrap masthead__inner">
     <a class="wordmark" href="/" aria-label="IA en mi aula, ir al Método AULA">IA en mi aula<span>IA PARA PROFESORES</span></a>
-    <div class="masthead__right"><span class="masthead__dot" aria-hidden="true"></span><span>Revista digital</span><a class="back-method" href="/r/h9f4x2m8/">IA en mi aula ↗</a></div>
+    <div class="masthead__right"><span class="masthead__dot" aria-hidden="true"></span><span>Revista digital</span></div>
   </div>
 </header>
 <main class="site-wrap">
