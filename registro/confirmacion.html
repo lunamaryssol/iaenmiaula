@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Abriendo tu recurso · IA en mi aula</title>
+<style>
+body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;box-sizing:border-box;background:#fff;color:#000;font:18px/1.6 Nunito,system-ui,sans-serif;text-align:center}
+main{max-width:640px}h1{font:800 clamp(28px,5vw,40px)/1.15 Poppins,system-ui,sans-serif}p{font-size:18px}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&family=Poppins:wght@600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+<main><h1>¡Correo confirmado!</h1><p>Estamos abriendo el recurso que solicitaste.</p><p id="fallback" hidden>Si no se abre automáticamente, <a href="/">entra a la Biblioteca de recursos</a>.</p></main>
+<script>
+(function(){
+  var destino='';
+  try{
+    localStorage.setItem('iaenmiaula_registro','ok');
+    destino=localStorage.getItem('iaenmiaula_pending_destino')||'';
+    localStorage.removeItem('iaenmiaula_pending_destino');
+  }catch(e){}
+  var ruta='/';
+  if(/^[a-z0-9]{8}$/.test(destino)) ruta='/r/'+destino+'/';
+  else if(destino==='home'||destino==='blog') ruta='/';
+  document.getElementById('fallback').hidden=false;
+  setTimeout(function(){location.replace(ruta);},900);
+})();
+</script>
+</body>
+</html>
