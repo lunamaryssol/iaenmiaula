@@ -90,9 +90,6 @@ function revisarBandeja() {
       var handled = false;
       messages.forEach(function(message) {
         if (message.isDraft()) return;
-        var recipients = ((message.getTo() || "") + " " + (message.getCc() || "")).toLowerCase();
-        if (recipients.indexOf(PUB_CONFIG.INBOUND_TO.toLowerCase()) === -1) return;
-
         var messageId = message.getId();
         if (findQueueRowByMessageId_(messageId)) return;
 
@@ -380,7 +377,7 @@ function buildArticleHtml_(draft, slug, description, imagePaths) {
     "headline": draft.title,
     "description": description,
     "url": PUB_CONFIG.SITE_URL + "/r/" + slug + "/",
-    "datePublished": date,
+    "datePublished": draft.createdAt,
     "inLanguage": "es",
     "author": {"@type": "Organization", "name": "IA en mi aula", "url": PUB_CONFIG.SITE_URL + "/"}
   }).replace(/</g, "\\u003c");
