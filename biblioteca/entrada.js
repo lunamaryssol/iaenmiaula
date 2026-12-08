@@ -200,8 +200,6 @@ function enlaceCompartirRecurso(){
 
   var style=document.createElement('style');
   style.textContent=
-    '.biblioteca-nav{display:inline-flex;align-items:center;gap:6px;margin-right:auto;padding:7px 12px;border:1.5px solid #000;border-radius:999px;color:#000;text-decoration:none;font:800 12px Nunito,system-ui,sans-serif;transition:box-shadow .16s,transform .16s}'+
-    '.biblioteca-nav:hover{box-shadow:3px 3px 0 #4EC5C1;transform:translate(-1px,-1px)}'+
     '#lecturas-relacionadas{max-width:996px;margin:50px auto 38px;padding:30px 0 0;border-top:1.5px solid #000;font-family:Nunito,system-ui,sans-serif;color:#000}'+
     '#lecturas-relacionadas .lr-head{display:flex;align-items:end;justify-content:space-between;gap:18px;margin-bottom:18px}'+
     '#lecturas-relacionadas .lr-kicker{margin:0 0 5px;font:800 11px Nunito,system-ui,sans-serif;letter-spacing:2px;text-transform:uppercase;color:#000}'+
@@ -219,12 +217,6 @@ function enlaceCompartirRecurso(){
     '@media(max-width:760px){#lecturas-relacionadas .lr-head{align-items:flex-start;flex-direction:column}#lecturas-relacionadas .lr-grid{grid-template-columns:1fr}#lecturas-relacionadas .lr-card{display:grid;grid-template-columns:112px 1fr}#lecturas-relacionadas .lr-card img,#lecturas-relacionadas .lr-emoji{height:100%;min-height:112px;aspect-ratio:auto;border-bottom:0;border-right:1px solid #000}#lecturas-relacionadas .lr-card-body{padding:12px}#lecturas-relacionadas .lr-card h3{font-size:14px}}';
   document.head.appendChild(style);
 
-  var nav=document.createElement('a');
-  nav.className='biblioteca-nav';
-  nav.href='/';
-  nav.textContent='← Biblioteca completa';
-  var top=document.querySelector('.top');
-  if(top && !top.querySelector('.biblioteca-nav'))top.insertBefore(nav,top.firstChild);
 
   var section=document.createElement('section');
   section.id='lecturas-relacionadas';
