@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<script>
+/* Muro de registro: dentro de una entrada (?muro=1) el formulario se ve encima de la entrada, con fondo translúcido */
+try{if(new URLSearchParams(location.search).get('muro')==='1')document.documentElement.classList.add('muro');}catch(e){}
+</script>
+<style>html.muro body{background:rgba(255,255,255,.8)}html.muro .access-gate{background:transparent}.about-entry{margin:22px auto 0;text-align:center;font:600 15px var(--titulos);color:var(--tinta-suave)}.about-entry a{display:inline-block;color:var(--petroleo);text-decoration:underline;text-underline-offset:4px}.about-entry a:hover{color:var(--coral)}</style>
+<script>
+/* La portada abre Método AULA; los enlaces individuales conservan su destino. */
+function rutaTrasRegistro(){
+  var destino=new URLSearchParams(location.search).get('destino');
+  if(!destino || destino==='home' || destino==='blog') return '/';
+  return /^[a-z0-9]{8}$/.test(destino)?('/r/'+destino+'/'):null;
+}
+(function(){try{if(localStorage.getItem('iaenmiaula_registro')!=='ok')return;var ruta=rutaTrasRegistro();if(!ruta)return;(window.top||window).location.replace(ruta);document.documentElement.style.visibility='hidden';}catch(e){}})();
+</script>
+<title>Registro de acceso · IA en mi aula</title>
+<link rel="icon" href="/favicon.svg?v=logo-c" type="image/svg+xml">
+<link rel="icon" href="/img/favicon-32.png?v=logo-c" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png?v=logo-c">
+<meta name="description" content="Regístrate para acceder al recurso de IA en mi aula al que llegaste.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Poppins:wght@600;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --petroleo:#000000;
+    --mostaza:#E5E338;
+    --crema:#FFFFFF;
+    --coral:#EC576B;
+    --coral-sombra:#000000;
+    --tinta:#000000;
+    --tinta-suave:#000000;
+    --linea:#000000;
+    --titulos:'Poppins',system-ui,sans-serif;
+    --texto:'Nunito',system-ui,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--crema);color:var(--tinta);font-family:var(--texto);font-size:17px;line-height:1.6}
+  a{color:var(--petroleo)}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+
+  /* Acceso al kit */
+  [hidden]{display:none!important}
+  .access-notice{max-width:1040px;margin:14px auto;padding:12px 18px;border:1px solid #E5E338;border-radius:14px;background:#FFFFFF;color:#000000;font-size:15px}
+  .access-gate{position:fixed;inset:0;z-index:10000;display:flex;flex-direction:column;align-items:center;overflow-y:auto;padding:0 0 40px;background:#fff}
+  .gate-wrap{width:100%;max-width:1040px;padding:14px 22px 0}
+  .gate-head{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-top:44px}
+  .gate-volver{font:800 15px var(--titulos);color:var(--petroleo);border:2px solid var(--linea);border-radius:999px;padding:7px 16px}
+  .gate-marca{font:600 15px/1.35 var(--titulos);color:var(--tinta);text-align:right}
+  .gate-marca small{display:block;font:400 14px var(--texto);color:var(--tinta-suave)}
+  .gate-hero{display:grid;grid-template-columns:1.5fr 1fr;gap:20px;align-items:center;margin-top:22px}
+  .gate-kicker{font:600 20px var(--titulos);color:var(--coral);margin:0 0 6px}
+  .gate-h1{font-family:var(--titulos);font-weight:800;color:var(--petroleo);font-size:clamp(32px,5.4vw,50px);line-height:1.1;margin:0 0 14px;letter-spacing:-.5px}
+  .gate-h1 .subr{position:relative;white-space:nowrap}
+  .gate-h1 .subr svg{position:absolute;left:0;bottom:-10px;width:100%;height:14px}
+  .gate-texto{font-size:19px;line-height:1.55;color:var(--tinta);margin:18px 0 0;max-width:600px}
+  .gate-texto.fuerte{font:700 20px var(--titulos);color:var(--coral);margin-top:12px}
+  .gate-robi{justify-self:center;width:min(300px,70%)}
+  .gate-robi svg{width:100%;height:auto;display:block}
+  .access-card{margin-top:28px;padding:30px 32px 22px;background:#fff;border:2px solid var(--linea);border-radius:28px;box-shadow:0 10px 30px rgba(0,0,0,.08)}
+  .access-card>p{margin:0 0 22px;color:var(--tinta-suave)}
+  .access-form{display:grid;gap:14px 18px;grid-template-columns:repeat(3,1fr)}
+  .access-form>*{grid-column:1/-1}
+  .access-form>.access-label{grid-column:auto}
+  .access-submit{max-width:420px;justify-self:start}
+  .access-label{display:grid;gap:5px;font-weight:700;font-size:14.5px;color:var(--tinta)}
+  .access-input{width:100%;padding:10px 13px;border:1px solid #000000;border-radius:10px;background:#fff;color:var(--tinta);font:600 15.5px var(--texto)}
+  .access-input:focus{outline:3px solid rgba(78,197,193,.22);border-color:var(--petroleo)}
+  .access-consent{display:flex;align-items:flex-start;gap:9px;color:var(--tinta-suave);font-size:14px;line-height:1.5}
+  .access-consent input{flex:0 0 auto;width:16px;height:16px;margin:2px 0 0;accent-color:var(--petroleo)}
+  .access-submit{width:100%;margin-top:4px;border:0;border-radius:999px;padding:12px 20px;background:var(--coral);color:#fff;font:800 16px var(--titulos);cursor:pointer;box-shadow:0 3px 0 var(--coral-sombra)}
+  .access-submit:hover{background:#EC576B}
+  .access-submit:disabled{opacity:.65;cursor:wait}
+  .access-status{min-height:24px;margin:0;color:var(--tinta-suave);font-size:14px}
+  .access-foot{margin:16px 0 0!important;font-size:13px;color:var(--tinta-suave);text-align:center}
+  .social{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin:20px 0 0}
+  .social a{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border:2px solid var(--linea);border-radius:999px;background:#fff;color:var(--petroleo);font:800 15px var(--titulos);text-decoration:none}
+  .social a:hover{border-color:var(--petroleo)}
+  .social svg{width:22px;height:22px;flex:0 0 auto}
+  .access-spam{padding:14px 16px;border:2px solid #E5E338;border-radius:14px;background:#fff;color:var(--tinta)!important}
+  .access-trap{position:absolute!important;left:-10000px!important;width:1px!important;height:1px!important;overflow:hidden!important}
+  @media(max-width:760px){.gate-hero{grid-template-columns:1fr}.gate-robi{order:-1;width:170px;justify-self:start}.gate-marca{text-align:left}.gate-h1 .subr{white-space:normal}.access-card{padding:22px 18px 18px}.access-form{grid-template-columns:1fr}.access-submit{max-width:none}.gate-wrap{padding:14px 16px 0}.gate-head{padding-top:24px}}
+
+  /* Cabecera */
+  header{padding:44px 0 8px}
+  .top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+  .pill{display:inline-block;background:var(--mostaza);color:var(--tinta);font-family:var(--titulos);font-weight:600;font-size:14px;padding:7px 16px;border-radius:999px}
+  .marca{font-family:var(--titulos);font-weight:600;font-size:15px;text-align:right;line-height:1.35}
+  .marca small{display:block;font-family:var(--texto);font-weight:400;color:var(--tinta-suave);font-size:14px}
+  .hero{display:grid;grid-template-columns:1.5fr 1fr;gap:20px;align-items:center;margin-top:22px}
+  .kicker{font-family:var(--titulos);font-weight:600;color:var(--coral);font-size:20px;margin:0 0 6px}
+  h1{font-family:var(--titulos);font-weight:800;color:var(--petroleo);font-size:clamp(32px,5.4vw,50px);line-height:1.1;margin:0 0 14px;letter-spacing:-.5px}
+  h1 .subr{position:relative;white-space:nowrap}
+  h1 .subr svg{position:absolute;left:0;bottom:-10px;width:100%;height:14px}
+  .lead{color:var(--tinta-suave);font-size:19px;margin:22px 0 0;max-width:540px}
+  .robi{justify-self:center;width:min(300px,70%)}
+  .robi svg{width:100%;height:auto;display:block}
+
+  /* Bloques de contenido */
+  .bloque{background:#fff;border-radius:28px;padding:30px 32px;box-shadow:0 10px 30px rgba(0,0,0,.08);margin:28px 0}
+  .bloque>p{margin:10px 0 0}
+  .label{font-family:var(--titulos);font-weight:600;letter-spacing:2.5px;font-size:13px;color:var(--petroleo);text-transform:uppercase;margin:0}
+  h2{font-family:var(--titulos);font-weight:800;color:var(--petroleo);font-size:clamp(26px,4vw,34px);line-height:1.15;margin:6px 0 6px;letter-spacing:-.3px}
+  h3{font-family:var(--titulos);font-weight:600;color:var(--petroleo);font-size:19px;line-height:1.25;margin:0}
+  .hl{background:linear-gradient(transparent 60%, var(--mostaza) 60%, var(--mostaza) 92%, transparent 92%);padding:0 2px}
+  .ph{background:var(--mostaza);border-radius:5px;padding:0 4px;font-weight:700;color:var(--tinta)}
+  .fill{background:#E5E338;border-radius:5px;padding:0 4px;font-weight:700;color:var(--tinta)}
+  .pasos{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:12px}
+  .mini{background:var(--crema);border-radius:20px;padding:18px 20px}
+  .mini p{margin:8px 0 0;font-size:16px;color:var(--tinta-suave)}
+  .bola{display:inline-flex;width:32px;height:32px;border-radius:50%;background:var(--mostaza);font:800 16px var(--titulos);align-items:center;justify-content:center;margin-bottom:8px}
+  .nota{margin-top:16px!important;color:var(--petroleo);font-size:16px}
+
+  .prompt{margin-top:12px;border:2.5px solid var(--petroleo);border-radius:16px;overflow:hidden}
+  .barra{background:var(--petroleo);padding:8px 14px;display:flex;align-items:center;gap:7px}
+  .barra i{width:10px;height:10px;border-radius:50%;display:block;background:var(--crema)}
+  .barra i:first-child{background:var(--coral)}.barra i:nth-child(2){background:var(--mostaza)}
+  .barra span{margin-left:auto;font:600 12px var(--titulos);color:var(--crema);letter-spacing:1.5px;text-transform:uppercase;text-align:right}
+  .txt{padding:16px 18px;white-space:pre-wrap;font-size:16.5px;line-height:1.6;background:#FFFFFF}
+
+  /* Índice */
+  .indice{display:grid;gap:10px;margin-top:16px}
+  .indice a{display:flex;align-items:center;gap:16px;background:var(--crema);border-radius:18px;padding:14px 20px;text-decoration:none;color:var(--tinta);border:2px solid transparent;transition:border-color .15s}
+  .indice a:hover{border-color:var(--mostaza)}
+  .indice .min{flex:none;width:58px;text-align:center;font:800 24px/1 var(--titulos);color:var(--petroleo)}
+  .indice .min small{display:block;font-size:11px;letter-spacing:1px;margin-top:3px}
+  .indice .sep{width:3px;align-self:stretch;background:var(--mostaza);border-radius:3px}
+  .indice h3{font-size:17px}
+  .indice p{margin:2px 0 0;font-size:14px;color:var(--tinta-suave)}
+
+  /* Categorías */
+  .cat{margin:40px 0 0;scroll-margin-top:20px}
+  .cathead{display:flex;align-items:center;gap:18px;background:var(--petroleo);border-radius:26px;padding:22px 28px;color:var(--crema)}
+  .cathead .num{font:800 46px/1 var(--titulos);color:var(--mostaza)}
+  .cathead h2{color:var(--crema);margin:0;font-size:clamp(22px,3.4vw,28px)}
+  .cathead p{margin:4px 0 0;color:#4EC5C1;font-size:16px}
+  .cathead .mins{margin-left:auto;flex:none;background:var(--crema);color:var(--petroleo);font:600 14px var(--titulos);padding:8px 16px;border-radius:999px}
+  .card{background:#fff;border-radius:24px;padding:24px 28px;box-shadow:0 10px 30px rgba(0,0,0,.08);margin-top:18px}
+  .card .hd{display:flex;align-items:center;gap:12px}
+  .card .n{flex:none;width:36px;height:36px;border-radius:50%;background:var(--petroleo);color:var(--crema);font:800 16px var(--titulos);display:flex;align-items:center;justify-content:center}
+  .card .uso{margin:6px 0 0 48px;color:var(--tinta-suave);font-size:15.5px}
+  .card .truco{margin:14px 0 0;color:var(--petroleo);font-size:15.5px}
+  .card .truco b{font-family:var(--titulos);font-weight:600}
+  .acciones{display:flex;gap:12px;margin-top:14px}
+  .btn{font:800 16px var(--titulos);cursor:pointer;border-radius:999px;padding:11px 22px;border:2.5px solid var(--coral);background:var(--coral);color:#fff;box-shadow:0 4px 0 var(--coral-sombra)}
+  .btn:hover{background:#EC576B}
+  .btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--coral-sombra)}
+  .btn.ok{background:var(--petroleo);border-color:var(--petroleo);box-shadow:0 4px 0 #000000}
+  .btn:focus-visible,.cta:focus-visible,.indice a:focus-visible{outline:3px solid var(--mostaza);outline-offset:2px}
+
+  /* Cierre */
+  .cierre{background:var(--petroleo);color:#fff;border-radius:32px;padding:34px 34px;margin:44px 0 40px;display:flex;gap:24px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+  .cierre h2{color:#fff;font-size:28px;margin:0 0 8px}
+  .cierre h2 span{color:var(--mostaza)}
+  .cierre p{margin:0;max-width:540px;color:#4EC5C1}
+  .cierre-botones{display:flex;flex-direction:column;gap:14px}
+  .cta{display:inline-block;text-align:center;background:var(--coral);color:#fff;font:800 18px var(--titulos);text-decoration:none;padding:15px 30px;border-radius:999px;box-shadow:0 5px 0 var(--coral-sombra)}
+  .cta:hover{background:#EC576B}
+  .cta.secundario{background:transparent;border:2.5px solid var(--crema);box-shadow:none;font-size:16px;padding:12px 24px}
+  .cta.secundario:hover{background:rgba(255,255,255,.08)}
+  .yt{display:inline-flex;align-items:center;justify-content:center;gap:10px}
+  @media (max-width:560px){.yt-banda .cta{width:100%;font-size:16px;padding:13px 18px}}
+  .yt-ico{width:28px;height:20px;flex:none}
+  .hero .yt{margin-top:24px}
+  .yt-banda{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;background:#fff;border:2.5px dashed var(--mostaza);border-radius:24px;padding:20px 26px;margin-top:24px}
+  .yt-banda h3{font-size:19px}
+  .yt-banda p{margin:4px 0 0;color:var(--tinta-suave);font-size:15.5px}
+  .yt-fija{position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--petroleo);box-shadow:0 -6px 20px rgba(0,0,0,.08);transform:translateY(110%);transition:transform .25s}
+  .yt-fija.on{transform:none}
+  .yt-fija .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-top:10px;padding-bottom:10px}
+  .yt-fija p{margin:0;color:#fff;font:600 15px var(--titulos)}
+  .yt-fija .cta{font-size:15px;padding:10px 20px;box-shadow:0 3px 0 var(--coral-sombra);white-space:nowrap}
+  #appContent{padding-bottom:80px}
+  @media (max-width:560px){.yt-fija p{display:none}.yt-fija .wrap{justify-content:center}.yt-fija .cta{width:100%}}
+  footer{padding:0 0 46px;text-align:center;color:var(--tinta-suave);font-size:15px}
+
+  @media (max-width:760px){
+    .hero{grid-template-columns:1fr}
+    .robi{order:-1;width:170px;justify-self:start}
+    .marca{text-align:left}
+    .pasos{grid-template-columns:1fr}
+    .bloque{padding:24px 20px}
+    .card{padding:20px 18px}
+    .card .uso{margin-left:0}
+    .cathead{flex-wrap:wrap;padding:20px}
+    .cathead .mins{margin-left:0}
+    .cierre{padding:28px 22px}
+    .cierre-botones{width:100%}
+    .txt{font-size:15.5px;padding:14px}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+<link rel="stylesheet" href="/biblioteca/marca.css?v=neon-2">
+<style>
+/* Formulario sin imagen de vista previa */
+.gate-hero{grid-template-columns:1fr;gap:0;max-width:680px;margin:0 auto}
+</style>
+<style>
+/* Botón principal del formulario */
+#accessSubmit,#accessSubmit:hover,#accessSubmit:focus-visible{color:#FFFFFF;font-size:22px;font-weight:800;line-height:1.25;padding:15px 20px}
+</style>
+
+<style>
+/* Firma visual del formulario: logo sobre el círculo lima de la marca */
+.gate-logo-wrap{
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:130px;
+  height:124px;
+  margin:0 auto 12px;
+}
+.gate-logo-wrap::before{
+  content:"";
+  position:absolute;
+  width:112px;
+  height:112px;
+  left:calc(50% - 45px);
+  top:7px;
+  border-radius:50%;
+  background:#E5E338;
+}
+.gate-logo{
+  position:relative;
+  z-index:1;
+  display:block;
+  width:102px;
+  height:102px;
+  object-fit:contain;
+}
+@media(max-width:760px){
+  .gate-logo-wrap{width:118px;height:112px;margin-bottom:10px}
+  .gate-logo-wrap::before{width:100px;height:100px;left:calc(50% - 40px);top:6px}
+  .gate-logo{width:92px;height:92px}
+}
+</style>
+  <link rel="stylesheet" href="/biblioteca/interacciones.css?v=neon-1">
+</head>
+<body>
+<div id="accessGate" class="access-gate" role="dialog" aria-modal="true" aria-labelledby="accessTitle">
+  <div class="gate-wrap">
+  
+  <div class="gate-hero">
+    <div class="gate-logo-wrap">
+      <img class="gate-logo" src="/img/logo-iaenmiaula.png?v=logo-c" alt="Logo de IA en mi aula" width="320" height="320" decoding="async">
+    </div>
+    <div>
+      <p class="gate-kicker">Hola, profe</p>
+      <h1 id="accessTitle" class="gate-h1">Te doy la bienvenida a la Biblioteca de recursos de <span class="subr">IA en mi aula
+        <svg viewBox="0 0 300 14" preserveAspectRatio="none" aria-hidden="true"><path d="M3 9 C 30 2, 55 13, 85 7 S 140 3, 170 8 S 235 12, 297 5" fill="none" stroke="#EC576B" stroke-width="4" stroke-linecap="round"/></svg>
+      </span></h1>
+      <p class="gate-texto">Aquí ponemos la IA al alcance de todos: fácil de usar y sin tecnicismos, para que prepares mejores clases en menos tiempo y recuperes tu domingo.</p>
+    </div>
+
+  </div>
+  <section class="access-card" id="accessCard">
+    <form id="accessForm" class="access-form" action="https://script.google.com/macros/s/AKfycbwG14bnZrNBKEKQmKyD9rfXTcR16jgW8bVlv5ruv1fV9HpSeElGNkBT8wyL9Pj44H7N/exec" method="post" target="registrationFrame">
+      <label class="access-label" for="accessName">Nombre
+        <input class="access-input" id="accessName" name="nombre" type="text" maxlength="120" autocomplete="name" required>
+      </label>
+      <label class="access-label" for="accessEmail">Correo
+        <input class="access-input" id="accessEmail" name="correo" type="email" maxlength="254" autocomplete="email" required>
+      </label>
+      <label class="access-label" for="accessEmail2">Escribe tu correo otra vez
+        <input class="access-input" id="accessEmail2" type="email" maxlength="254" autocomplete="off" required>
+      </label>
+      <label class="access-consent">
+        <input name="consentimiento_comunicaciones" type="checkbox" value="si" required>
+        <span>Quiero recibir por correo ideas y recursos de IA para mis clases, y también información sobre los cursos y talleres en vivo y otros recursos de IA en mi aula. Puedo darme de baja cuando quiera. (<a href="/politica-tratamiento-datos.html" target="_blank" rel="noopener">Política de datos</a>).</span>
+      </label>
+      <label class="access-consent">
+        <input name="consentimiento" type="checkbox" value="si" required>
+        <span>Autorizo el tratamiento de mi nombre y correo para gestionar mi registro y acceso a los recursos de IA en mi aula, de acuerdo con la <a href="/politica-tratamiento-datos.html" target="_blank" rel="noopener">Política de Tratamiento de Datos Personales</a>.</span>
+      </label>
+      <input id="parentOrigin" name="parentOrigin" type="hidden" value="">
+      <label class="access-trap" aria-hidden="true">Sitio web
+        <input name="website" type="text" tabindex="-1" autocomplete="off">
+      </label>
+      <button class="access-submit" id="accessSubmit" type="submit">¡Envíame el recurso!</button>
+      <p class="access-status" id="accessStatus" role="status" aria-live="polite"></p>
+    </form>
+    <p class="access-foot">IA en mi aula · La IA ayuda, el profe decide.</p>
+  </section>
+  <p class="about-entry"><a href="/sobre-mi/">Sobre mí · Por qué nació IA en mi aula</a></p>
+  </div>
+</div>
+<iframe name="registrationFrame" id="registrationFrame" title="Respuesta del registro" style="position:absolute;left:-10000px;width:1px;height:1px;border:0;opacity:0;pointer-events:none;"></iframe>
+<script>
+(function(){
+  var gate=document.getElementById('accessGate');
+  var form=document.getElementById('accessForm');
+  var submit=document.getElementById('accessSubmit');
+  var status=document.getElementById('accessStatus');
+  var originInput=document.getElementById('parentOrigin');
+  var email1=document.getElementById('accessEmail');
+  var email2=document.getElementById('accessEmail2');
+
+  document.getElementById('accessName').focus({preventScroll:true});
+
+  function revisarCorreos(){
+    var igual=email1.value.trim().toLowerCase()===email2.value.trim().toLowerCase();
+    email2.setCustomValidity(igual?'':'Los dos correos no coinciden. Revísalos.');
+  }
+  email1.addEventListener('input',revisarCorreos);
+  email2.addEventListener('input',revisarCorreos);
+
+  var urlDestino=rutaTrasRegistro();
+
+  var frame=document.getElementById('registrationFrame');
+  var pending=false;
+  var timer=null;
+  var attempt=0;
+
+  function resetAttempt(message){
+    pending=false;
+    clearTimeout(timer);
+    timer=null;
+    submit.disabled=false;
+    form.removeAttribute('aria-busy');
+    status.textContent=message;
+  }
+
+  function fromRegistrationFrame(source){
+    try{
+      var root=frame.contentWindow;
+      for(var i=0;source && i<12;i++){
+        if(source===root) return true;
+        var parent=source.parent;
+        if(parent===source) break;
+        source=parent;
+      }
+    }catch(e){}
+    return false;
+  }
+
+  function receiveRegistration(event){
+    if(!pending || !fromRegistrationFrame(event.source)) return;
+    var origin;
+    try{origin=new URL(event.origin);}catch(e){return;}
+    var host=origin.hostname;
+    if(origin.protocol!=='https:' || origin.port ||
+      (host!=='script.google.com' && host!=='script.googleusercontent.com' &&
+       !host.endsWith('.script.googleusercontent.com') &&
+       !host.endsWith('-script.googleusercontent.com'))) return;
+    var data=event.data;
+    if(typeof data==='string'){try{data=JSON.parse(data);}catch(e){return;}}
+    if(!data || data.type!=='iaenmiaula-registration') return;
+    if(data.ok!==true){
+      resetAttempt(typeof data.message==='string' && data.message ? data.message :
+        'No se pudo guardar el registro. Revisa los datos e inténtalo de nuevo.');
+      return;
+    }
+    try{localStorage.setItem('iaenmiaula_registro','ok');}
+    catch(e){
+      resetAttempt('Tu registro quedó guardado, pero tu navegador no permite recordar el acceso. Habilita el almacenamiento e inténtalo de nuevo.');
+      return;
+    }
+    pending=false;
+    clearTimeout(timer);
+    if(urlDestino){status.textContent='Registro confirmado. Abriendo el recurso…';(window.top||window).location.href=urlDestino;}else{status.textContent='Registro confirmado. Cuando accedas desde el enlace de un recurso, podrás abrirlo directamente.';}
+  }
+
+  window.addEventListener('message',receiveRegistration);
+  // La página de registro también puede estar dentro del muro de la biblioteca.
+  try{if(window.top!==window && window.top.location.origin===window.location.origin)
+    window.top.addEventListener('message',receiveRegistration);
+  }catch(e){}
+
+  form.addEventListener('submit',function(event){
+    event.preventDefault();
+    if(pending) return;
+    revisarCorreos();
+    if(!form.reportValidity()) return;
+    originInput.value=window.location.origin;
+    // Un marco distinto por envío evita aceptar respuestas atrasadas de intentos anteriores.
+    var nextFrame=frame.cloneNode(false);
+    nextFrame.name='registrationFrame_'+Date.now()+'_'+(++attempt);
+    frame.replaceWith(nextFrame);
+    frame=nextFrame;
+    form.target=frame.name;
+    pending=true;
+    submit.disabled=true;
+    form.setAttribute('aria-busy','true');
+    status.textContent='Guardando tu registro…';
+    timer=setTimeout(function(){
+      if(pending) resetAttempt('No pudimos confirmar el registro. Revisa tu conexión e inténtalo de nuevo.');
+    },40000);
+    try{HTMLFormElement.prototype.submit.call(form);}
+    catch(e){resetAttempt('No se pudo enviar el registro. Inténtalo de nuevo.');}
+  });
+})();
+</script>
+<script src="/biblioteca/metodo-aula.js?v=1" data-metodo-aula defer></script>
+<script src="/biblioteca/emojis.js?v=1"></script>
+</body>
+</html>
