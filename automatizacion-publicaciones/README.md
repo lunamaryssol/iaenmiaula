@@ -61,17 +61,12 @@ No pegues el token en el repositorio ni en un correo.
 4. En **Configuración del proyecto → Propiedades del script**, crea:
    - Propiedad: `GITHUB_TOKEN`
    - Valor: el token de GitHub que acabas de crear.
-5. Guarda el proyecto.
+5. Si vas a usar el manifiesto incluido, activa la opción para mostrar `appsscript.json` y sustituye su contenido por el archivo de este repositorio.
+6. Guarda el proyecto.
 
 Este debe ser un proyecto nuevo. **No pegues el código en el proyecto «Registro de docentes»**.
 
-### 4. Inicializar y autorizar
-
-1. Selecciona la función `configurarSistema` y pulsa Ejecutar.
-2. Autoriza los permisos de Gmail, Drive, Sheets y conexiones externas.
-3. La función crea una hoja privada de control, una carpeta privada de borradores y un activador que revisa el correo cada cinco minutos.
-
-### 5. Publicar como aplicación web
+### 4. Publicar como aplicación web
 
 1. Pulsa **Implementar → Nueva implementación**.
 2. Tipo: **Aplicación web**.
@@ -80,6 +75,14 @@ Este debe ser un proyecto nuevo. **No pegues el código en el proyecto «Registr
 5. Implementa y conserva la URL terminada en `/exec`.
 
 La aplicación necesita acceso público al endpoint para abrir el enlace de aprobación. La acción de publicar sigue protegida por el token secreto, su caducidad y su uso único. No compartas los enlaces de aprobación.
+
+### 5. Inicializar y autorizar
+
+1. Selecciona la función `configurarSistema` y pulsa Ejecutar.
+2. Autoriza los permisos de Gmail, Drive, Sheets y conexiones externas.
+3. La función verifica el acceso a GitHub, crea una hoja privada de control, una carpeta privada de borradores y un activador que revisa el correo cada cinco minutos.
+
+Implementa primero la aplicación web y después instala el activador para evitar que llegue un correo antes de que exista el enlace de aprobación.
 
 ### 6. Probar sin publicar
 
