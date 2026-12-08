@@ -25,7 +25,7 @@ if(!ok){document.documentElement.classList.add("con-muro");document.addEventList
 <link rel="icon" href="/favicon.svg?v=logo-c" type="image/svg+xml">
 <link rel="icon" href="/img/favicon-32.png?v=logo-c" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png?v=logo-c">
-<meta name="description" content="Kit de domingo: 25 prompts gratis para preparar tu semana de clases en 1 hora. Para profesores de cualquier materia. Por IA en mi aula.">
+<meta name="description" content="Kit de domingo: 25 prompts para preparar tu semana de clases en 1 hora. Incluye el prompt semanal para organizar objetivos, actividades y materiales en una tabla. Para profes de cualquier materia.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Poppins:wght@600;800&display=swap" rel="stylesheet">
@@ -112,6 +112,14 @@ if(!ok){document.documentElement.classList.add("con-muro");document.addEventList
   .card .uso{margin:6px 0 0 48px;color:var(--tinta-suave);font-size:15.5px}
   .card .truco{margin:14px 0 0;color:var(--petroleo);font-size:15.5px}
   .card .truco b{font-family:var(--titulos);font-weight:600}
+  .guia-prompt{margin-top:16px;padding-top:14px;border-top:1px solid #d9d9d9}
+  .guia-prompt summary{cursor:pointer;color:var(--petroleo);font-family:var(--titulos);font-weight:700}
+  .guia-prompt summary:hover{color:#EC576B}
+  .guia-prompt__contenido{padding-top:14px}
+  .guia-prompt__ejemplo{margin-bottom:16px}
+  .guia-prompt__contenido ol{padding-left:22px}
+  .guia-prompt__contenido li{margin:12px 0}
+  .guia-prompt__contenido li p{margin:4px 0 0}
   .acciones{display:flex;gap:12px;margin-top:14px}
   .btn{font:800 16px var(--titulos);cursor:pointer;border-radius:999px;padding:11px 22px;border:2.5px solid var(--coral);background:var(--coral);color:#fff;box-shadow:0 4px 0 var(--coral-sombra)}
   .btn:hover{background:#EC576B}
@@ -180,7 +188,7 @@ if(!ok){document.documentElement.classList.add("con-muro");document.addEventList
   <div class="wrap">
     <div class="top">
       
-      <div class="marca"><small>29 de noviembre de 2026 · Lectura de 10 min</small></div>
+      <div class="marca"><small>29 de noviembre de 2026 · Lectura de 12 min</small></div>
 
     </div>
     <div class="hero">
@@ -288,6 +296,20 @@ El acceso se controla con localStorage (iaenmiaula_registro) y lo marca index.ht
           setTimeout(function(){ b.textContent = 'Copiar prompt'; b.classList.remove('ok'); }, 2200);
         });
       });
+      if(p.guide){
+        var guide = document.createElement('details');
+        guide.className = 'guia-prompt';
+        var steps = p.guide.steps.map(function(s){
+          return '<li><b>'+esc(s.title)+'</b><p>'+esc(s.text)+'</p></li>';
+        }).join('');
+        guide.innerHTML = '<summary>Ver cómo adaptar este prompt a tu semana</summary>'+
+          '<div class="guia-prompt__contenido">'+
+            '<div class="guia-prompt__ejemplo"><p><b>Así lo relleno yo</b></p>'+
+              '<div class="prompt"><div class="barra"><i></i><i></i><i></i><span>Ejemplo rellenado</span></div><div class="txt">'+esc(p.guide.example)+'</div></div>'+
+            '</div><ol>'+steps+'</ol>'+
+          '</div>';
+        el.appendChild(guide);
+      }
       sec.appendChild(el);
     });
     bloques.appendChild(sec);
