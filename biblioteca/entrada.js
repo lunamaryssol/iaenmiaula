@@ -194,7 +194,7 @@ function enlaceCompartirRecurso(){
   style.textContent=
     '.biblioteca-nav{display:inline-flex;align-items:center;gap:6px;margin-right:auto;padding:7px 12px;border:1.5px solid #000;border-radius:999px;color:#000;text-decoration:none;font:800 12px Nunito,system-ui,sans-serif;transition:box-shadow .16s,transform .16s}'+
     '.biblioteca-nav:hover{box-shadow:3px 3px 0 #4EC5C1;transform:translate(-1px,-1px)}'+
-    '#lecturas-relacionadas{margin:50px 0 38px;padding:30px 0 0;border-top:1.5px solid #000;font-family:Nunito,system-ui,sans-serif;color:#000}'+
+    '#lecturas-relacionadas{max-width:996px;margin:50px auto 38px;padding:30px 0 0;border-top:1.5px solid #000;font-family:Nunito,system-ui,sans-serif;color:#000}'+
     '#lecturas-relacionadas .lr-head{display:flex;align-items:end;justify-content:space-between;gap:18px;margin-bottom:18px}'+
     '#lecturas-relacionadas .lr-kicker{margin:0 0 5px;font:800 11px Nunito,system-ui,sans-serif;letter-spacing:2px;text-transform:uppercase;color:#000}'+
     '#lecturas-relacionadas h2{margin:0;font:800 clamp(24px,3.5vw,32px)/1.1 Poppins,system-ui,sans-serif;letter-spacing:-.7px;color:#000}'+
