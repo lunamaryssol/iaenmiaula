@@ -1,3 +1,11 @@
+(function () {
+  if (document.querySelector('script[data-contador-visitas]')) return;
+  var script = document.createElement('script');
+  script.src = '/biblioteca/contador-visitas.js?v=1';
+  script.setAttribute('data-contador-visitas', '');
+  document.head.appendChild(script);
+})();
+
 /* Botones «Copiar prompt» de los recursos de la biblioteca: copian el texto del recuadro que tienen encima. */
 (function(){
   function copiar(texto, cb){
