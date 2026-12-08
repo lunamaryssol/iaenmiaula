@@ -21,3 +21,6 @@
 ## Referencia interna obligatoria de diseño
 
 Antes de crear o editar cualquier publicación, portada o diseño de IA en mi aula, consultar `r/b6w2r8k5/index.html` en el repositorio GitHub: es la ficha de estilo oficial (paleta, fuentes y reglas visuales). No tratarla como publicación ni incluirla en el catálogo, filtros, recomendaciones, sitemap o enlaces públicos. `_config.yml` excluye la ficha, su ruta histórica y su miniatura de GitHub Pages; conservar el archivo fuente en GitHub.
+
+
+- **Contador global de visitas:** la portada principal carga `/biblioteca/contador-visitas.js?v=1` y muestra el total del sitio mediante `busuanzi_site_pv`. Cada recurso individual actual y futuro debe cargar el archivo común `/biblioteca/entrada.js?v=contador-1`, que incorpora automáticamente el mismo contador. Se cuentan visualizaciones de la portada y de las publicaciones bajo `/r/<id>/`; no se cuentan el formulario, páginas informativas ni la ficha interna de estilo. No duplicar el script ni el identificador del contador en cada entrada.
