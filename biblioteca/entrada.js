@@ -164,7 +164,6 @@ function enlaceCompartirRecurso(){
   if(document.getElementById('lecturas-relacionadas'))return;
 
   var E={
-    'b6w2r8k5':{title:'Ficha de estilo: así se ve IA en mi aula',tag:'Materiales',image:'fichadeestilo.png'},
     'c2v7m9q4':{title:'Presentaciones con IA que no parecen hechas por IA',tag:'Materiales',image:'presentaciones-con-ia.png'},
     'g4x9r2k7':{title:'Revisa si un trabajo lo hizo la IA: mi método sin detectores',tag:'Evaluación',image:'trabajo-hecho-con-ia.png'},
     'h9f4x2m8':{title:'Método AULA: enséñale a la IA cómo es tu clase',tag:'Empieza aquí',image:'ficha-de-tu-clase.png'},
@@ -176,8 +175,7 @@ function enlaceCompartirRecurso(){
     'x4c9m2f7':{title:'Descubre en qué se van a equivocar tus alumnos antes de la clase',tag:'Evaluación',image:'errores-de-tus-alumnos.png'}
   };
   var R={
-    'b6w2r8k5':['c2v7m9q4','k7m2q9x4','n3q7v5c9'],
-    'c2v7m9q4':['b6w2r8k5','k7m2q9x4','h9f4x2m8'],
+    'c2v7m9q4':['k7m2q9x4','h9f4x2m8','w8n3f6p2'],
     'g4x9r2k7':['x4c9m2f7','p8v3n6t2','h9f4x2m8'],
     'h9f4x2m8':['w8n3f6p2','k7m2q9x4','t5k8p3w6'],
     'k7m2q9x4':['h9f4x2m8','t5k8p3w6','n3q7v5c9'],
