@@ -70,7 +70,7 @@ h1 .highlight:after{content:"";position:absolute;z-index:-1;left:0;right:0;botto
 .result-count{font-size:13px;color:var(--gris);font-weight:700}
 .filters{display:flex;flex-wrap:wrap;gap:9px}
 .filter-chip{appearance:none;border:1.5px solid var(--negro);border-radius:999px;padding:9px 17px;background:var(--blanco);color:var(--negro);font:800 13px/1 var(--texto);cursor:pointer;transition:background .16s,color .16s,box-shadow .16s,transform .16s}
-.filter-chip:hover{box-shadow:3px 3px 0 var(--agua);transform:translate(-1px,-1px)}
+.filter-chip:hover,.filter-chip[aria-pressed="true"]:hover,.filter-chip:focus-visible{background:var(--lima);color:var(--negro);border-color:var(--negro);box-shadow:0 0 0 2px var(--lima),0 0 8px rgba(229,227,56,.95),0 0 16px rgba(229,227,56,.7);transform:translate(-1px,-1px)}
 .filter-chip[aria-pressed="true"]{background:var(--negro);color:var(--blanco);box-shadow:3px 3px 0 var(--lima)}
 .magazine-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 22px;padding:10px 0 70px}
 .story{min-width:0;display:flex;flex-direction:column}
