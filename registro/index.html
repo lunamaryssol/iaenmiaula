@@ -13,7 +13,7 @@ try{if(new URLSearchParams(location.search).get('muro')==='1')document.documentE
 /* La portada abre Método AULA; los enlaces individuales conservan su destino. */
 function rutaTrasRegistro(){
   var destino=new URLSearchParams(location.search).get('destino');
-  if(!destino || destino==='home' || destino==='blog') return '/';
+  if(!destino || destino==='home' || destino==='blog') return null;
   return /^[a-z0-9]{8}$/.test(destino)?('/r/'+destino+'/'):null;
 }
 (function(){try{if(localStorage.getItem('iaenmiaula_registro')!=='ok')return;var ruta=rutaTrasRegistro();if(!ruta)return;(window.top||window).location.replace(ruta);document.documentElement.style.visibility='hidden';}catch(e){}})();
