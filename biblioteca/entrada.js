@@ -212,7 +212,7 @@ function enlaceCompartirRecurso(){
 
   var nav=document.createElement('a');
   nav.className='biblioteca-nav';
-  nav.href='/blog/';
+  nav.href='/';
   nav.textContent='← Biblioteca completa';
   var top=document.querySelector('.top');
   if(top && !top.querySelector('.biblioteca-nav'))top.insertBefore(nav,top.firstChild);
@@ -220,7 +220,7 @@ function enlaceCompartirRecurso(){
   var section=document.createElement('section');
   section.id='lecturas-relacionadas';
   section.setAttribute('aria-labelledby','lecturas-relacionadas-title');
-  section.innerHTML='<div class="lr-head"><div><p class="lr-kicker">Continúa explorando</p><h2 id="lecturas-relacionadas-title">También te puede servir</h2></div><a class="lr-all" href="/blog/">Ver todas las publicaciones ↗</a></div><div class="lr-grid">'+
+  section.innerHTML='<div class="lr-head"><div><p class="lr-kicker">Continúa explorando</p><h2 id="lecturas-relacionadas-title">También te puede servir</h2></div><a class="lr-all" href="/">Ver todas las publicaciones ↗</a></div><div class="lr-grid">'+
     lista.map(function(id){
       var item=E[id];
       return '<a class="lr-card" href="/r/'+id+'/"><img src="/img/blog/'+item.image+'" alt="" loading="lazy"><span class="lr-card-body"><span class="lr-tag">'+item.tag+'</span><h3>'+item.title+'</h3><span class="lr-read">Leer publicación ↗</span></span></a>';
