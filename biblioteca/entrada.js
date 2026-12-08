@@ -200,7 +200,7 @@ function enlaceCompartirRecurso(){
     '#lecturas-relacionadas .lr-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}'+
     '#lecturas-relacionadas .lr-card{display:flex;flex-direction:column;min-width:0;text-decoration:none;color:#000;border:1.5px solid #000;background:#fff;box-shadow:4px 4px 0 #4EC5C1;transition:transform .16s,box-shadow .16s}'+
     '#lecturas-relacionadas .lr-card:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 #E5E338}'+
-    '#lecturas-relacionadas .lr-card img{display:block;width:100%;aspect-ratio:1.55;object-fit:cover;border-bottom:1px solid #000}'+
+    '#lecturas-relacionadas .lr-card img{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#fff;border-bottom:1px solid #000}'+
     '#lecturas-relacionadas .lr-card-body{padding:13px 14px 16px;display:flex;flex-direction:column;align-items:flex-start;flex:1}'+
     '#lecturas-relacionadas .lr-tag{display:inline-block;margin-bottom:8px;padding:3px 9px;border:1px solid #000;border-radius:999px;background:#4EC5C1;font:800 10px Nunito,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.4px}'+
     '#lecturas-relacionadas .lr-card h3{margin:0;font:800 16px/1.25 Poppins,system-ui,sans-serif;color:#000}'+
