@@ -180,7 +180,8 @@ function enlaceCompartirRecurso(){
     'p8v3n6t2':{title:'7 errores que me hacían perder tiempo con la IA',tag:'IA con criterio',image:'errores-con-la-ia.webp'},
     't5k8p3w6':{title:'El prompt que uso cada semana para planificar mis clases',tag:'Planificación',image:'planificar-la-semana.webp'},
     'w8n3f6p2':{title:'Tus primeros prompts para preparar clases con IA',tag:'Empieza aquí',image:'primeros-prompts.webp'},
-    'x4c9m2f7':{title:'Descubre en qué se van a equivocar tus alumnos antes de la clase',tag:'Evaluación',image:'errores-de-tus-alumnos.webp'}
+    'x4c9m2f7':{title:'Descubre en qué se van a equivocar tus alumnos antes de la clase',tag:'Evaluación',image:'errores-de-tus-alumnos.webp'},
+    'q8m4v2n7':{title:'99 códigos para crear y transformar imágenes con ChatGPT',tag:'Materiales',emoji:'🖼️'}
   };
   var R={
     'c2v7m9q4':['k7m2q9x4','h9f4x2m8','w8n3f6p2'],
@@ -191,7 +192,8 @@ function enlaceCompartirRecurso(){
     'p8v3n6t2':['h9f4x2m8','w8n3f6p2','g4x9r2k7'],
     't5k8p3w6':['n3q7v5c9','k7m2q9x4','h9f4x2m8'],
     'w8n3f6p2':['h9f4x2m8','k7m2q9x4','x4c9m2f7'],
-    'x4c9m2f7':['g4x9r2k7','h9f4x2m8','k7m2q9x4']
+    'x4c9m2f7':['g4x9r2k7','h9f4x2m8','k7m2q9x4'],
+    'q8m4v2n7':['c2v7m9q4','k7m2q9x4','w8n3f6p2']
   };
   var lista=(R[actual]||[]).filter(function(id){return E[id];}).slice(0,3);
   if(lista.length!==3)return;
@@ -209,11 +211,12 @@ function enlaceCompartirRecurso(){
     '#lecturas-relacionadas .lr-card{display:flex;flex-direction:column;min-width:0;text-decoration:none;color:#000;border:1.5px solid #000;background:#fff;box-shadow:4px 4px 0 #4EC5C1;transition:transform .16s,box-shadow .16s}'+
     '#lecturas-relacionadas .lr-card:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 #E5E338}'+
     '#lecturas-relacionadas .lr-card img{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#fff;border-bottom:1px solid #000}'+
+    '#lecturas-relacionadas .lr-emoji{display:grid;place-items:center;width:100%;aspect-ratio:16/9;background:#fff;border-bottom:1px solid #000;font-size:48px}'+
     '#lecturas-relacionadas .lr-card-body{padding:13px 14px 16px;display:flex;flex-direction:column;align-items:flex-start;flex:1}'+
     '#lecturas-relacionadas .lr-tag{display:inline-block;margin-bottom:8px;padding:3px 9px;border:1px solid #000;border-radius:999px;background:#4EC5C1;font:800 10px Nunito,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.4px}'+
     '#lecturas-relacionadas .lr-card h3{margin:0;font:800 16px/1.25 Poppins,system-ui,sans-serif;color:#000}'+
     '#lecturas-relacionadas .lr-read{margin-top:12px;font:800 11px Nunito,system-ui,sans-serif;letter-spacing:1px;text-transform:uppercase;text-decoration:underline;text-decoration-color:#EC576B;text-decoration-thickness:2px;text-underline-offset:4px}'+
-    '@media(max-width:760px){#lecturas-relacionadas .lr-head{align-items:flex-start;flex-direction:column}#lecturas-relacionadas .lr-grid{grid-template-columns:1fr}#lecturas-relacionadas .lr-card{display:grid;grid-template-columns:112px 1fr}#lecturas-relacionadas .lr-card img{height:100%;min-height:112px;aspect-ratio:auto;border-bottom:0;border-right:1px solid #000}#lecturas-relacionadas .lr-card-body{padding:12px}#lecturas-relacionadas .lr-card h3{font-size:14px}}';
+    '@media(max-width:760px){#lecturas-relacionadas .lr-head{align-items:flex-start;flex-direction:column}#lecturas-relacionadas .lr-grid{grid-template-columns:1fr}#lecturas-relacionadas .lr-card{display:grid;grid-template-columns:112px 1fr}#lecturas-relacionadas .lr-card img,#lecturas-relacionadas .lr-emoji{height:100%;min-height:112px;aspect-ratio:auto;border-bottom:0;border-right:1px solid #000}#lecturas-relacionadas .lr-card-body{padding:12px}#lecturas-relacionadas .lr-card h3{font-size:14px}}';
   document.head.appendChild(style);
 
   var nav=document.createElement('a');
@@ -229,7 +232,7 @@ function enlaceCompartirRecurso(){
   section.innerHTML='<div class="lr-head"><div><p class="lr-kicker">Continúa explorando</p><h2 id="lecturas-relacionadas-title">También te puede servir</h2></div><a class="lr-all" href="/">Ver todas las publicaciones ↗</a></div><div class="lr-grid">'+
     lista.map(function(id){
       var item=E[id];
-      return '<a class="lr-card" href="/r/'+id+'/"><img src="/img/blog/'+item.image+'" alt="" loading="lazy"><span class="lr-card-body"><span class="lr-tag">'+item.tag+'</span><h3>'+item.title+'</h3><span class="lr-read">Leer publicación ↗</span></span></a>';
+      return '<a class="lr-card" href="/r/'+id+'/">'+(item.image?'<img src="/img/blog/'+item.image+'" alt="" loading="lazy">':'<span class="lr-emoji" role="img" aria-label="Imagen">'+(item.emoji||'🖼️')+'</span>')+'<span class="lr-card-body"><span class="lr-tag">'+item.tag+'</span><h3>'+item.title+'</h3><span class="lr-read">Leer publicación ↗</span></span></a>';
     }).join('')+'</div>';
 
   var fichaCierre=document.querySelector('.aviso-ficha-wrap');
