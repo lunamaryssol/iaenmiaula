@@ -1,5 +1,5 @@
 /* Bloques FIJOS al final de cada entrada (se insertan solos donde esté <div id="relacionadas">):
-   1) Robot + botón «Ver el video en YouTube» (sin título ni texto, pedido de Profe 4-dic). No sale en la bienvenida.
+   1) Botón «Ver el video en YouTube» (sin título ni texto, pedido de Profe 4-dic). No sale en la bienvenida.
    2) «Sigue leyendo · Te puede servir también»: 3 entradas relacionadas.
    Al crear una entrada nueva: añádela a E y elige sus 3 relacionadas en R
    (si no está en R, se muestran 3 entradas cualesquiera distintas de ella). */
@@ -67,11 +67,10 @@
   var yt=document.createElement('section');
   yt.className='yt-fijo';
   yt.setAttribute('aria-label','Video en YouTube');
-  yt.innerHTML='<img src="/img/iconos/robot-youtube.svg" alt="" width="260" height="220" loading="lazy">'+
-    '<div class="yt-texto"><a class="yt-btn" href="https://www.youtube.com/@i.a.para.profesores?sub_confirmation=1" target="_blank" rel="noopener">Ver el video en YouTube</a></div>';
+  yt.innerHTML='<div class="yt-texto"><a class="yt-btn" href="https://www.youtube.com/@i.a.para.profesores?sub_confirmation=1" target="_blank" rel="noopener">Ver el video en YouTube</a></div>';
   if(yo!=='bienvenida')caja.parentNode.insertBefore(yt,caja); /* En «Mi historia» (bienvenida) no va este bloque */
   function esc(t){return t.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
   caja.className='relacionadas';
   caja.innerHTML='<p class="rel-label">Sigue leyendo</p><h2>Te puede servir también</h2><div class="rel-grid">'+
-    lista.map(function(s){var e=E[s];return '<a class="rel" href="/'+s+'/"><img src="/img/blog/'+(I[s]||s)+(["ficha-de-tu-clase","fichadeestilo","clase-completa-con-ia","errores-con-la-ia","errores-de-tus-alumnos","kit-de-domingo","planificar-la-semana","presentaciones-con-ia","primeros-prompts","trabajo-hecho-con-ia"].indexOf(I[s]||s)!==-1?'.png':'.svg')+'" alt="" width="400" height="250"><span class="tag">'+esc(e[0])+'</span><h3>'+esc(e[1])+'</h3></a>';}).join('')+'</div>';
+    lista.map(function(s){var e=E[s];return '<a class="rel" href="/'+s+'/"><img src="/img/blog/'+(I[s]||s)+(["ficha-de-tu-clase","clase-completa-con-ia","errores-con-la-ia","errores-de-tus-alumnos","kit-de-domingo","planificar-la-semana","presentaciones-con-ia","primeros-prompts","trabajo-hecho-con-ia"].indexOf(I[s]||s)!==-1?'.webp':'.svg')+'" alt="" width="400" height="250"><span class="tag">'+esc(e[0])+'</span><h3>'+esc(e[1])+'</h3></a>';}).join('')+'</div>';
 })();

@@ -164,15 +164,15 @@ function enlaceCompartirRecurso(){
   if(document.getElementById('lecturas-relacionadas'))return;
 
   var E={
-    'c2v7m9q4':{title:'Presentaciones con IA que no parecen hechas por IA',tag:'Materiales',image:'presentaciones-con-ia.png'},
-    'g4x9r2k7':{title:'Revisa si un trabajo lo hizo la IA: mi método sin detectores',tag:'Evaluación',image:'trabajo-hecho-con-ia.png'},
-    'h9f4x2m8':{title:'Método AULA: enséñale a la IA cómo es tu clase',tag:'Empieza aquí',image:'ficha-de-tu-clase.png'},
-    'k7m2q9x4':{title:'Prepara una clase completa con IA: los 6 prompts',tag:'Planificación',image:'clase-completa-con-ia.png'},
-    'n3q7v5c9':{title:'Kit de domingo: 25 prompts para preparar tu semana',tag:'Planificación',image:'kit-de-domingo.png'},
-    'p8v3n6t2':{title:'7 errores que me hacían perder tiempo con la IA',tag:'IA con criterio',image:'errores-con-la-ia.png'},
-    't5k8p3w6':{title:'El prompt que uso cada semana para planificar mis clases',tag:'Planificación',image:'planificar-la-semana.png'},
-    'w8n3f6p2':{title:'Tus primeros prompts para preparar clases con IA',tag:'Empieza aquí',image:'primeros-prompts.png'},
-    'x4c9m2f7':{title:'Descubre en qué se van a equivocar tus alumnos antes de la clase',tag:'Evaluación',image:'errores-de-tus-alumnos.png'}
+    'c2v7m9q4':{title:'Presentaciones con IA que no parecen hechas por IA',tag:'Materiales',image:'presentaciones-con-ia.webp'},
+    'g4x9r2k7':{title:'Revisa si un trabajo lo hizo la IA: mi método sin detectores',tag:'Evaluación',image:'trabajo-hecho-con-ia.webp'},
+    'h9f4x2m8':{title:'Método AULA: enséñale a la IA cómo es tu clase',tag:'Empieza aquí',image:'ficha-de-tu-clase.webp'},
+    'k7m2q9x4':{title:'Prepara una clase completa con IA: los 6 prompts',tag:'Planificación',image:'clase-completa-con-ia.webp'},
+    'n3q7v5c9':{title:'Kit de domingo: 25 prompts para preparar tu semana',tag:'Planificación',image:'kit-de-domingo.webp'},
+    'p8v3n6t2':{title:'7 errores que me hacían perder tiempo con la IA',tag:'IA con criterio',image:'errores-con-la-ia.webp'},
+    't5k8p3w6':{title:'El prompt que uso cada semana para planificar mis clases',tag:'Planificación',image:'planificar-la-semana.webp'},
+    'w8n3f6p2':{title:'Tus primeros prompts para preparar clases con IA',tag:'Empieza aquí',image:'primeros-prompts.webp'},
+    'x4c9m2f7':{title:'Descubre en qué se van a equivocar tus alumnos antes de la clase',tag:'Evaluación',image:'errores-de-tus-alumnos.webp'}
   };
   var R={
     'c2v7m9q4':['k7m2q9x4','h9f4x2m8','w8n3f6p2'],

@@ -69,22 +69,9 @@
     var src = img.getAttribute("src") || "";
     var filename = src.split("/").pop().split("?")[0];
 
-    if (filename === "vista-previa-robi.png") {
-      removeIllustration(img);
-      return;
-    }
-
     if (filename === "profe.jpg") return; // Se conserva la fotografía personal, no es una ilustración.
 
-    if (filename === "robi-favicon.png") {
-      replaceWithEmoji(img, "🤖", "Robi, asistente de IA", "emoji-mascota");
-      return;
-    }
-
-    if (filename === "fichadeestilo.png") {
-      replaceWithEmoji(img, "🎨", "Guía visual", "emoji-guia");
-      return;
-    }
+    if (/^\/img\/blog\/[a-z0-9-]+\.webp(?:[?#].*)?$/i.test(src)) return;
 
     if (/\/img\/blog\//.test(src)) {
       removeIllustration(img);
@@ -129,13 +116,12 @@
     ".emoji-replacement{display:inline-flex;align-items:center;justify-content:center;flex:none;line-height:1;text-align:center;vertical-align:middle;font-family:system-ui,sans-serif}"+
     ".emoji-replacement.ico{width:56px!important;height:56px!important;margin-left:auto;font-size:30px}"+
     ".emoji-replacement.ico-mini{display:flex;width:60px!important;height:60px!important;margin:0 0 8px;font-size:42px}"+
-    ".emoji-replacement.emoji-mascota{width:104px!important;height:104px!important;font-size:64px;object-fit:initial}"+
     ".emoji-replacement.emoji-guia{width:132px!important;height:83px!important;font-size:48px}"+
     ".emoji-replacement.emoji-dibujo{width:96px!important;height:96px!important;font-size:54px}"+
     ".compartir-recurso .emoji-replacement{width:48px!important;height:48px!important;margin:0 0 12px;font-size:38px}"+
     ".reglas-comunes__mini .emoji-replacement{width:60px!important;height:60px!important;margin:0 0 8px;font-size:46px}"+
     ".hero.hero-sin-ilustracion{grid-template-columns:1fr!important}"+
-    "@media(max-width:760px){.emoji-replacement.ico{width:48px!important;height:48px!important;font-size:27px}.emoji-replacement.emoji-mascota{width:72px!important;height:72px!important;font-size:48px}}";
+    "@media(max-width:760px){.emoji-replacement.ico{width:48px!important;height:48px!important;font-size:27px}}";
   document.head.appendChild(css);
 
   processNode(document.body);
