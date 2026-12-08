@@ -1,7 +1,8 @@
-# IA en mi aula · Biblioteca de recursos
+# IA en mi aula · Revista digital y biblioteca de recursos
 
-- `index.html`: formulario de registro de iaenmiaula.com (nombre, correo y autorizaciones). Sin destino, abre el Método AULA después de confirmar el guardado. Con `?destino=blog`, devuelve a la revista digital `/blog/` después de confirmar el registro.
-- `blog/index.html`: revista digital de la biblioteca, con publicaciones destacadas y filtros por tema. La ruta exige el registro previo en el mismo navegador.
+- `index.html`: portada principal de `https://iaenmiaula.com/`. Presenta la revista digital, con Método AULA como publicación destacada, el resto de los recursos en tarjetas editoriales y filtros por tema.
+- `registro/index.html`: formulario de acceso (nombre, correo y autorizaciones). Tras confirmar el guardado, devuelve a la portada principal o al recurso solicitado. La ruta se utiliza también como muro de registro superpuesto en cada publicación.
+- `blog/index.html`: redirección heredada hacia la portada principal `/`. La dirección oficial de la revista es el dominio raíz, no `/blog/`.
 - Los recursos individuales se publican en `r/<identificador-aleatorio>/index.html`. Cada recurso conserva su muro de registro y, al final, muestra tres lecturas relacionadas mediante `/biblioteca/entrada.js`.
 - El registro se recuerda en el navegador; es una barrera de acceso por formulario, no un sistema de seguridad de contenido del lado del servidor.
 - Política de datos: `politica-tratamiento-datos.html`.
