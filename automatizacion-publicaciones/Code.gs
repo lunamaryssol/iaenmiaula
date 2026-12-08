@@ -404,17 +404,17 @@ function buildArticleHtml_(draft, slug, description, imagePaths) {
     '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>' +
     '<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">' +
     '<link rel="stylesheet" href="/biblioteca/entrada.css?v=neon-2"><link rel="stylesheet" href="/biblioteca/aviso.css?v=contraste-2">' +
-    '<link rel="stylesheet" href="/biblioteca/marca.css?v=neon-3"><link rel="stylesheet" href="/biblioteca/cabecera.css?v=1"><link rel="stylesheet" href="/biblioteca/interacciones.css?v=neon-2">' +
+    '<link rel="stylesheet" href="/biblioteca/marca.css?v=neon-3"><link rel="stylesheet" href="/biblioteca/cabecera.css?v=2"><link rel="stylesheet" href="/biblioteca/interacciones.css?v=neon-2">' +
     (firstImage ? '<meta property="og:image" content="' + escapeHtml_(firstImage) + '"><meta name="twitter:image" content="' + escapeHtml_(firstImage) + '">' : '') +
     '<script type="application/ld+json">' + jsonLd + '</script>' +
     '<script>(function(){var ok=false;try{ok=localStorage.getItem("iaenmiaula_registro")==="ok";}catch(e){}if(!ok){document.documentElement.classList.add("con-muro");document.addEventListener("DOMContentLoaded",function(){for(var i=0,c=document.body.children;i<c.length;i++)c[i].setAttribute("inert","");var m=document.createElement("div");m.className="muro";m.innerHTML=\'<iframe src="/registro/?destino=' + slug + '&amp;muro=1" title="Regístrate para leer la entrada"></iframe>\';document.body.appendChild(m);});}})();</script>' +
-    '</head><body class="contenido-registro"><div id="appContent"><header><div class="wrap"><div class="top"><div class="marca">Recurso individual<small>' +
+    '</head><body class="contenido-registro"><div id="appContent"><div class="ia-masthead" role="banner"><div class="ia-masthead__inner"><a class="ia-masthead__wordmark" href="/" aria-label="IA en mi aula, ir a la revista digital">IA en mi aula<span>IA PARA PROFESORES</span></a><div class="ia-masthead__right"><span class="ia-masthead__dot" aria-hidden="true"></span><span>Revista digital</span></div></div></div><header><div class="wrap"><div class="top"><div class="marca">Recurso individual<small>' +
     escapeHtml_(date) + ' · Lectura de ' + minutes + ' min</small></div></div><div class="hero"><div><p class="kicker">Ideas prácticas para el aula</p><h1>' +
     escapeHtml_(draft.title) + '</h1><p class="lead">' + escapeHtml_(description) + '</p></div>' + hero +
     '</div></div></header><main class="wrap"><section class="bloque" aria-label="Contenido de la publicación">' +
     '<p class="label">Publicación</p>' + content + extraImages +
     '</section></main><footer><p>IA en mi aula. La IA de profe a profe.</p></footer></div>' +
-    '<script src="/biblioteca/cabecera.js?v=1"></script><script src="/biblioteca/entrada.js?v=cierre-3"></script></body></html>';
+    '<script src="/biblioteca/entrada.js?v=cierre-3"></script></body></html>';
 }
 
 /** Convierte texto plano en HTML seguro con párrafos, títulos, listas y enlaces. */
