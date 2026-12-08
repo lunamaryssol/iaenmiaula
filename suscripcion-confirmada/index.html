@@ -44,7 +44,26 @@ footer{padding:20px 0 28px;border-top:1px solid var(--negro);font-size:13px;font
     <p>Revisa tu bandeja de entrada. Si el mensaje no aparece, comprueba también las carpetas de Spam o Promociones.</p>
     <p>Si lo encuentras en Spam, márcalo como <strong>«No es spam»</strong> para que los próximos correos lleguen a tu bandeja de entrada.</p>
   </section>
+  <p class="lead" id="nextStep">En unos segundos abriremos el recurso que solicitaste. <a id="continueLink" href="/r/h9f4x2m8/">Si no ocurre, continúa aquí.</a></p>
 </main>
 <footer>IA en mi aula. La IA de profe a profe.</footer>
+<script>
+(function(){
+  var destino='';
+  try{
+    localStorage.setItem('iaenmiaula_registro','ok');
+    destino=localStorage.getItem('iaenmiaula_pending_destino')||'';
+    localStorage.removeItem('iaenmiaula_pending_destino');
+  }catch(e){}
+  var ruta='/r/h9f4x2m8/';
+  if(/^[a-z0-9]{8}$/.test(destino)) ruta='/r/'+destino+'/';
+  var enlace=document.getElementById('continueLink');
+  if(enlace){
+    enlace.href=ruta;
+    enlace.textContent=destino==='h9f4x2m8'||!destino?'abre el Método AULA aquí.':'abre el recurso aquí.';
+  }
+  setTimeout(function(){(window.top||window).location.replace(ruta);},2200);
+})();
+</script>
 </body>
 </html>
