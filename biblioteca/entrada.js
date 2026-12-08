@@ -158,7 +158,7 @@ function enlaceCompartirRecurso(){
 
 /* Navegación a la revista digital y tres lecturas relacionadas por recurso. */
 (function(){
-  var match=location.pathname.match(/^\\/r\\/([a-z0-9]{8})\\/(?:index\\.html)?$/);
+  var match=location.pathname.match(new RegExp('^/r/([a-z0-9]{8})/(?:index[.]html)?$'));
   if(!match)return;
   var actual=match[1];
   if(document.getElementById('lecturas-relacionadas'))return;
