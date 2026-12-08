@@ -325,6 +325,8 @@ function publicarEnGitHub_(draft) {
 /** Añade la nueva entrada a la portada sin reemplazar el contenido existente. */
 function actualizarPortada_(title, description, slug, imageUrl) {
   var file = githubGetFile_("index.html");
+  // El dominio raíz es una puerta de registro hacia Método AULA, no una portada pública.
+  if (file.content.indexOf("IAENMIAULA_ROOT_REGISTRO_A_METODO_AULA") !== -1) return;
   if (file.content.indexOf('/r/' + slug + '/') !== -1) return;
 
   var html = file.content;
@@ -408,7 +410,7 @@ function buildArticleHtml_(draft, slug, description, imagePaths) {
     (firstImage ? '<meta property="og:image" content="' + escapeHtml_(firstImage) + '"><meta name="twitter:image" content="' + escapeHtml_(firstImage) + '">' : '') +
     '<script type="application/ld+json">' + jsonLd + '</script>' +
     '<script>(function(){var ok=false;try{ok=localStorage.getItem("iaenmiaula_registro")==="ok";}catch(e){}if(!ok){document.documentElement.classList.add("con-muro");document.addEventListener("DOMContentLoaded",function(){for(var i=0,c=document.body.children;i<c.length;i++)c[i].setAttribute("inert","");var m=document.createElement("div");m.className="muro";m.innerHTML=\'<iframe src="/registro/?destino=' + slug + '&amp;muro=1" title="Regístrate para leer la entrada"></iframe>\';document.body.appendChild(m);});}})();</script>' +
-    '</head><body class="contenido-registro"><div id="appContent"><div class="ia-masthead" role="banner"><div class="ia-masthead__inner"><a class="ia-masthead__wordmark" href="/" aria-label="IA en mi aula, ir a la revista digital">IA en mi aula<span>IA PARA PROFESORES</span></a><div class="ia-masthead__right"><span class="ia-masthead__dot" aria-hidden="true"></span><span>Revista digital</span></div></div></div><header><div class="wrap"><div class="top"><div class="marca"><small>' +
+    '</head><body class="contenido-registro"><div id="appContent"><div class="ia-masthead" role="banner"><div class="ia-masthead__inner"><div class="ia-masthead__wordmark">IA en mi aula<span>IA PARA PROFESORES</span></div><div class="ia-masthead__right"><span class="ia-masthead__dot" aria-hidden="true"></span><span>Revista digital</span></div></div></div><header><div class="wrap"><div class="top"><div class="marca"><small>' +
     escapeHtml_(date) + ' · Lectura de ' + minutes + ' min</small></div></div><div class="hero"><div><p class="kicker">Ideas prácticas para el aula</p><h1>' +
     escapeHtml_(draft.title) + '</h1><p class="lead">' + escapeHtml_(description) + '</p></div>' + hero +
     '</div></div></header><main class="wrap"><section class="bloque" aria-label="Contenido de la publicación">' +
