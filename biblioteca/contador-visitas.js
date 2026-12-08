@@ -4,9 +4,9 @@
 (function () {
   'use strict';
 
-  var path = window.location.pathname.replace(/index\\.html$/, '');
+  var path = window.location.pathname.replace(/index\.html$/, '');
   var isHome = path === '/' || path === '';
-  var isEntry = /^\\/r\\/[a-z0-9]{8}\\/?$/.test(path) && !/^\\/r\\/b6w2r8k5\\/?$/.test(path);
+  var isEntry = /^\/r\/[a-z0-9]{8}\/?$/.test(path) && !/^\/r\/b6w2r8k5\/?$/.test(path);
 
   if (!isHome && !isEntry) return;
   if (window.__iaenmiaulaContadorVisitasCargado) return;
