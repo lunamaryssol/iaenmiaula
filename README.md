@@ -17,3 +17,7 @@
 - **Regla fija para toda la web:** toda mención visible de «Método AULA» (incluidas variantes en mayúsculas, títulos, subtítulos, instrucciones y marcadores de prompts) debe enlazar directamente a `/r/h9f4x2m8/`, la entrada que explica el método. No anidar enlaces ni cambiar el texto del prompt al copiarlo. El script común `/biblioteca/metodo-aula.js?v=1` añade automáticamente estos enlaces, y `/biblioteca/entrada.js?v=aula-1` lo carga en todos los recursos. Las demás páginas con contenido deben cargar directamente el script de enlaces. No cambiar metadatos ni introducir HTML en el texto copiado. Mantener el muro de registro.
 
 - Botones principales de las entradas: texto blanco Poppins ExtraBold de 17 px, relleno 10 × 18 px y altura mínima de 44 px. El botón principal del formulario conserva 22 px y relleno de 15 × 20 px. No modificar los iconos flotantes ni los botones de WhatsApp.
+
+## Referencia interna obligatoria de diseño
+
+Antes de crear o editar cualquier publicación, portada o diseño de IA en mi aula, consultar `r/b6w2r8k5/index.html` en el repositorio GitHub: es la ficha de estilo oficial (paleta, fuentes y reglas visuales). No tratarla como publicación ni incluirla en el catálogo, filtros, recomendaciones, sitemap o enlaces públicos. `_config.yml` excluye la ficha, su ruta histórica y su miniatura de GitHub Pages; conservar el archivo fuente en GitHub.
