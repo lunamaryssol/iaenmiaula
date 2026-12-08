@@ -216,6 +216,10 @@ function doGet(e) {
   });
 
   var webUrl = ScriptApp.getService().getUrl();
+  var approvalNotice = draft.testMode
+    ? "<p><b>Esta es una prueba técnica.</b> Al confirmarla no se publicará ninguna entrada en la web.</p>"
+    : "<p><b>Revisa el texto y las imágenes antes de publicar.</b> Al aprobar, el contenido y las imágenes pasarán a ser públicos en iaenmiaula.com y en el repositorio GitHub.</p>";
+  var approvalButton = draft.testMode ? "Confirmar prueba" : "Aprobar y publicar";
   var html = "<!doctype html><html lang='es'><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'>" +
     "<title>Revisar publicación · IA en mi aula</title>" +
     "<body style='margin:0;background:#fff;font:16px/1.6 Nunito,Arial,sans-serif;color:#000'>" +
@@ -225,11 +229,11 @@ function doGet(e) {
     "<p style='color:#555'>Borrador recibido el " + escapeHtml_(formatDate_(new Date(draft.createdAt))) + "</p>" +
     "<section style='border:2px solid #000;border-radius:18px;padding:22px;margin:24px 0'>" +
     textToHtml_(draft.body) + imageHtml + "</section>" +
-    "<p><b>Revisa el texto y las imágenes antes de publicar.</b> Al aprobar, el contenido y las imágenes pasarán a ser públicos en iaenmiaula.com y en el repositorio GitHub.</p>" +
+    approvalNotice +
     "<form method='post' action='" + escapeHtml_(webUrl) + "' style='display:flex;gap:12px;flex-wrap:wrap;margin-top:24px'>" +
     "<input type='hidden' name='id' value='" + escapeHtml_(id) + "'>" +
     "<input type='hidden' name='token' value='" + escapeHtml_(token) + "'>" +
-    "<button type='submit' name='action' value='approve' style='background:#EC576B;color:#fff;border:0;border-radius:999px;padding:14px 24px;font-weight:bold;font-size:16px;cursor:pointer'>Aprobar y publicar</button>" +
+    "<button type='submit' name='action' value='approve' style='background:#EC576B;color:#fff;border:0;border-radius:999px;padding:14px 24px;font-weight:bold;font-size:16px;cursor:pointer'>" + approvalButton + "</button>" +
     "<button type='submit' name='action' value='cancel' style='background:#fff;color:#000;border:2px solid #000;border-radius:999px;padding:12px 24px;font-weight:bold;font-size:16px;cursor:pointer'>Cancelar publicación</button>" +
     "</form><p style='font-size:13px;color:#666;margin-top:30px'>Enlace privado de un solo uso. Caduca en siete días.</p>" +
     "</main></body></html>";
