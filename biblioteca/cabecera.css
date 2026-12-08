@@ -32,12 +32,12 @@
   letter-spacing:2.4px;
 }
 .ia-masthead__right{
-  width:393px;
+  width:auto;
   flex-shrink:0;
   display:flex;
   align-items:center;
-  justify-content:space-between;
-  gap:14px;
+  justify-content:flex-end;
+  gap:12px;
   color:#000000;
   font:800 13px/1.2 'Nunito',system-ui,sans-serif;
   letter-spacing:1.3px;
