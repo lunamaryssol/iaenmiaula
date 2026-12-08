@@ -1,17 +1,20 @@
-/* IA en mi aula · Resaltado de enlaces de texto al pasar el cursor */
-a[href]:not(.btn):not(.cta):not(.volver):not(.indice a):not(.social a):not([role="button"]):not(.compartir-recurso__whatsapp):not(.yt-fija a):hover{
+/* IA en mi aula · Efecto lima neón para enlaces de texto */
+a[href]:not(.btn):not(.cta):not(.volver):not(.gate-volver):not(.indice a):not(.story__link):not(.back-method):not(.filter-chip):not(.social a):not([role="button"]):not(.compartir-recurso__whatsapp):not(.yt-fija a):not(.yt-banda a):hover{
   color:#000!important;
   background-color:#E5E338;
-  box-shadow:0 0 0 2px #E5E338;
+  box-shadow:0 0 0 2px #E5E338,0 0 8px rgba(229,227,56,.95),0 0 16px rgba(229,227,56,.7);
   border-radius:3px;
   text-decoration-color:#000!important;
-  transition:background-color .12s ease,color .12s ease;
+  transition:background-color .12s ease,color .12s ease,box-shadow .12s ease;
 }
-a[href]:not(.btn):not(.cta):not(.volver):not(.indice a):not(.social a):not([role="button"]):not(.compartir-recurso__whatsapp):not(.yt-fija a):focus-visible{
+a[href]:not(.btn):not(.cta):not(.volver):not(.gate-volver):not(.indice a):not(.story__link):not(.back-method):not(.filter-chip):not(.social a):not([role="button"]):not(.compartir-recurso__whatsapp):not(.yt-fija a):not(.yt-banda a):focus-visible{
   color:#000!important;
   background-color:#E5E338;
-  box-shadow:0 0 0 2px #E5E338;
+  box-shadow:0 0 0 2px #E5E338,0 0 8px rgba(229,227,56,.95);
   border-radius:3px;
   outline:2px solid #000;
   outline-offset:3px;
+}
+.indice a:hover,.story__link:hover{
+  box-shadow:0 0 0 2px #E5E338,0 0 12px rgba(229,227,56,.9)!important;
 }
