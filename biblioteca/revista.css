@@ -186,3 +186,6 @@ html.rv .rv-relacionadas__todas a{
 html.rv .rv-relacionadas__todas a:hover{background:#E5E338!important}
 @media(max-width:760px){html.rv .rv-relacionadas__rejilla{grid-template-columns:1fr;gap:30px}}
 @media print{html.rv .rv-relacionadas{display:none}}
+html.rv a.rv-pie__marca{text-decoration:none}
+html.rv a.rv-pie__marca:hover{background:none!important;box-shadow:none!important}
+html.rv a.rv-pie__marca:hover strong{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}

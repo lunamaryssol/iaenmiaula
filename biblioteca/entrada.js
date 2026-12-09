@@ -1,7 +1,7 @@
 /* Diseño de revista digital: toda entrada presente o futura lo recibe desde aquí. */
 (function(){
   if(window.__iaRevista||document.querySelector('script[src*="/biblioteca/revista.js"]'))return;
-  var s=document.createElement('script');s.src='/biblioteca/revista.js?v=1';document.head.appendChild(s);
+  var s=document.createElement('script');s.src='/biblioteca/revista.js?v=2';document.head.appendChild(s);
 })();
 
 /* Evita mostrar la etiqueta editorial «Recurso individual» en entradas presentes o futuras. */
