@@ -28,7 +28,8 @@
     '.muro-panel iframe{display:block;width:100%;height:760px;border:0;background:transparent;overflow:hidden}'+
     '.muro-fundido{position:absolute;left:0;right:0;bottom:0;height:140px;z-index:19;background:linear-gradient(rgba(255,255,255,0),#fff);pointer-events:none}'+
     '@media(max-width:680px){.muro-panel{padding:0 10px}.muro-panel__caja{padding-top:16px;border-radius:20px}.muro-panel__aviso{padding:0 14px}}'+
-    '@media print{.muro-panel,.muro-fundido{display:none}}';
+    '.muro-velo{position:absolute;left:0;right:0;bottom:0;z-index:18;pointer-events:none;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);background:linear-gradient(rgba(255,255,255,0),rgba(255,255,255,.35) 60px);-webkit-mask-image:linear-gradient(transparent,#000 8px);mask-image:linear-gradient(transparent,#000 8px)}'+
+    '@media print{.muro-panel,.muro-fundido,.muro-velo{display:none}}';
   document.head.appendChild(css);
 
   function puntoDeCorte(main){
@@ -74,6 +75,13 @@
       '</div>';
     var fundido=document.createElement('div');
     fundido.className='muro-fundido';
+    /* El difuminado empieza a mitad del último párrafo visible, para que se note que la entrada sigue. */
+    var velo=document.createElement('div');
+    velo.className='muro-velo';
+    main.appendChild(velo);
+    var textos=corte.querySelectorAll('p,li');
+    var ultimo=null;
+    for(var t=textos.length-1;t>=0;t--){if(textos[t].textContent.trim().length>40){ultimo=textos[t];break;}}
     main.appendChild(panel);
     main.appendChild(fundido);
     var iframe=panel.querySelector('iframe');
@@ -91,6 +99,14 @@
       ajustarIframe();
       var arribaMain=main.getBoundingClientRect().top;
       var finCorte=corte.getBoundingClientRect().bottom-arribaMain;
+      var inicioVelo=finCorte;
+      if(ultimo){
+        var r=ultimo.getBoundingClientRect();
+        var lineas=Math.max(1,Math.round(r.height/(parseFloat(getComputedStyle(ultimo).lineHeight)||24)));
+        /* Con una sola línea, el difuminado empieza a mitad de esa línea; con varias, a partir de la mitad del párrafo. */
+        inicioVelo=r.top-arribaMain+(lineas>1?Math.floor(lineas/2)*(r.height/lineas):r.height*0.45);
+      }
+      velo.style.top=Math.round(inicioVelo)+'px';
       panel.style.top=Math.round(finCorte+18)+'px';
       /* Se deja ver un poco del contenido borroso por debajo del formulario. */
       main.style.height=Math.round(finCorte+18+panel.offsetHeight+160)+'px';
