@@ -341,14 +341,14 @@ function actualizarFeed_(draft, slug, description) {
     "      <description>" + escapeHtml_(description) + "</description>",
     "      <category>IA para profesores</category>",
     "    </item>"
-  ].join("\\n");
+  ].join("\n");
 
   var now = new Date().toUTCString();
-  var updated = file.content.replace(/<lastBuildDate>[\\s\\S]*?<\\/lastBuildDate>/,
+  var updated = file.content.replace(/<lastBuildDate>[\s\S]*?<\/lastBuildDate>/,
     "<lastBuildDate>" + now + "</lastBuildDate>");
   var firstItem = updated.indexOf("    <item>");
   if (firstItem === -1) throw new Error("No se encontró el punto de inserción en feed.xml.");
-  updated = updated.slice(0, firstItem) + item + "\\n" + updated.slice(firstItem);
+  updated = updated.slice(0, firstItem) + item + "\n" + updated.slice(firstItem);
 
   githubPutFile_("feed.xml",
     Utilities.base64Encode(Utilities.newBlob(updated, "application/rss+xml", "feed.xml").getBytes()),
