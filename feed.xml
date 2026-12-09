@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>IA en mi aula · Revista digital</title>
+    <link>https://iaenmiaula.com/</link>
+    <description>Ideas prácticas de inteligencia artificial para preparar mejores clases y en menos tiempo.</description>
+    <language>es-CO</language>
+    <atom:link href="https://iaenmiaula.com/feed.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Wed, 09 Dec 2026 21:23:00 GMT</lastBuildDate>
+    <item>
+      <title>99 códigos para crear y transformar imágenes con ChatGPT</title>
+      <link>https://iaenmiaula.com/r/q8m4v2n7/</link>
+      <guid isPermaLink="true">https://iaenmiaula.com/r/q8m4v2n7/</guid>
+      <pubDate>Tue, 08 Dec 2026 00:00:00 GMT</pubDate>
+      <description>99 palabras clave para orientar la cámara, el encuadre, la iluminación, los escenarios y el estilo de tus imágenes con ChatGPT.</description>
+      <category>IA para profesores</category>
+    </item>
+    <item>
+      <title>Descubre en qué se van a equivocar tus alumnos antes de dar la clase</title>
+      <link>https://iaenmiaula.com/r/x4c9m2f7/</link>
+      <guid isPermaLink="true">https://iaenmiaula.com/r/x4c9m2f7/</guid>
+      <pubDate>Fri, 04 Dec 2026 00:00:00 GMT</pubDate>
+      <description>El prompt que te dice los 3 errores más comunes de cualquier tema y cómo evitarlos, con el paso a paso para usarlo en ChatGPT o Gemini. Para profesores de cualquier materia.</description>
+      <category>IA para profesores</category>
+    </item>
+    <item>
+      <title>Presentaciones con IA que no parecen hechas por IA</title>
+      <link>https://iaenmiaula.com/r/c2v7m9q4/</link>
+      <guid isPermaLink="true">https://iaenmiaula.com/r/c2v7m9q4/</guid>
+      <pubDate>Wed, 02 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Crea con IA tu guía de estilo y tu guía de ilustraciones, júntalas en una ficha de estilo y haz presentaciones de clase que se ven tuyas. Todo con Gemini. Para profesores de cualquier materia.</description>
+      <category>IA para profesores</category>
+    </item>
+    <item>
+      <title>Revisa si un trabajo lo hizo la IA: mi método sin detectores</title>
+      <link>https://iaenmiaula.com/r/g4x9r2k7/</link>
+      <guid isPermaLink="true">https://iaenmiaula.com/r/g4x9r2k7/</guid>
+      <pubDate>Mon, 30 Nov 2026 00:00:00 GMT</pubDate>
+      <description>Mi método para revisar en pocos minutos si un trabajo lo hizo la IA, sin detectores: 5 prompts y una conversación de dos minutos. Para profesores de cualquier materia.</description>
+      <category>IA para profesores</category>
+    </item>
+    <item>
+      <title>Kit de domingo · 25 prompts para preparar tu semana de clases</title>
+      <link>https://iaenmiaula.com/r/n3q7v5c9/</link>
+      <guid isPermaLink="true">https://iaenmiaula.com/r/n3q7v5c9/</guid>
+      <pubDate>Sun, 29 Nov 2026 00:00:00 GMT</pubDate>
+      <description>Kit de domingo: 25 prompts para preparar tu semana de clases en 1 hora. Incluye el prompt semanal para organizar objetivos, actividades y materiales en una tabla. Para profes de cualquier materia.</description>
+      <category>IA para profesores</category>
+    </item>
+    <item>
+      <title>7 errores que me hacían perder tiempo con la IA (y el prompt que los evita)</title>
+      <link>https://iaenmiaula.com/r/p8v3n6t2/</link>
+      <guid isPermaLink="true">https://iaenmiaula.com/r/p8v3n6t2/</guid>
+      <pubDate>Sun, 29 Nov 2026 00:00:00 GMT</pubDate>
+      <description>Los 7 errores que me hacían perder tiempo al usar la IA para preparar clases y el prompt que los evita todos, listo para copiar. Para profesores de cualquier materia.</description>
+      <category>IA para profesores</category>
+    </item>
+    <item>
+      <title>Preparo una clase completa con IA: los 6 prompts</title>
+      <link>https://iaenmiaula.com/r/k7m2q9x4/</link>
+      <guid isPermaLink="true">https://iaenmiaula.com/r/k7m2q9x4/</guid>
+      <pubDate>Thu, 26 Nov 2026 00:00:00 GMT</pubDate>
+      <description>Los 6 prompts para preparar una clase completa con IA: plan, inicio y cierre, explicación, actividades, hoja de apoyo y ticket de salida. Para cualquier materia.</description>
+      <category>IA para profesores</category>
+    </item>
+    <item>
+      <title>Método AULA: el primer paso para preparar tus clases con IA</title>
+      <link>https://iaenmiaula.com/r/h9f4x2m8/</link>
+      <guid isPermaLink="true">https://iaenmiaula.com/r/h9f4x2m8/</guid>
+      <pubDate>Wed, 25 Nov 2026 00:00:00 GMT</pubDate>
+      <description>Aprende el Método AULA de IA en mi aula: crea tu mapa de clase y úsalo antes de cualquier prompt para obtener propuestas ajustadas a tus estudiantes, objetivos y recursos.</description>
+      <category>IA para profesores</category>
+    </item>
+    <item>
+      <title>Tus primeros prompts para preparar clases con IA</title>
+      <link>https://iaenmiaula.com/r/w8n3f6p2/</link>
+      <guid isPermaLink="true">https://iaenmiaula.com/r/w8n3f6p2/</guid>
+      <pubDate>Tue, 24 Nov 2026 00:00:00 GMT</pubDate>
+      <description>Los 4 datos que necesita la IA para prepararte una clase, con los prompts del video de bienvenida, listos para copiar. Para profesores de cualquier materia.</description>
+      <category>IA para profesores</category>
+    </item>
+  </channel>
+</rss>
