@@ -174,13 +174,13 @@
 (function(){
 /* Ambos botones comparten la URL individual, sin parámetros ni fragmentos.
    El muro de cada recurso mantiene su identificador de destino y exige registro en el navegador. */
-/* Cierre editorial común para todos los recursos: reglas y novedades. */
+/* Cierre editorial común para todos los recursos: seguridad y captación de la revista digital. */
 (function(){
-  if(!/^\/r\/[a-z0-9]{8}\/(?:index\.html)?$/.test(location.pathname))return;
+  if(!/^\\/r\\/[a-z0-9]{8}\\/(?:index\\.html)?$/.test(location.pathname))return;
   if(document.getElementById('cierre-editorial-recurso'))return;
-  if(!document.querySelector('link[href="/biblioteca/aviso.css?v=revista-4"]')){
+  if(!document.querySelector('link[href="/biblioteca/aviso.css?v=revista-5"]')){
     var css=document.createElement('link');
-    css.rel='stylesheet';css.href='/biblioteca/aviso.css?v=revista-4';
+    css.rel='stylesheet';css.href='/biblioteca/aviso.css?v=revista-5';
     document.head.appendChild(css);
   }
   var cierre=document.createElement('div');
@@ -196,12 +196,27 @@
   aviso.className='aviso-talleres';
   aviso.setAttribute('aria-labelledby','aviso-talleres-titulo');
   aviso.innerHTML=
-    '<p class="aviso-talleres__eyebrow">Novedades de IA en mi aula</p>'+
-    '<h2 id="aviso-talleres-titulo">¿Quieres tener cada semana una idea de IA para llevar a tu aula?</h2>'+
-    '<p>Cada semana te envío un correo breve, de unos 10 minutos de lectura, con lo que estoy probando de IA para preparar clases, crear actividades y adaptar materiales.</p>'+
-    '<p>Ideas y recursos que puedes revisar, adaptar y poner en práctica con tus estudiantes. Así no tienes que buscar por dónde empezar: te lo comparto directamente en tu correo.</p>'+
-    '<p>Déjame tu nombre y correo para recibir la revista digital.</p>'+
+    '<div class="aviso-talleres__editorial">'+
+      '<div class="aviso-talleres__marca">'+
+        '<span class="aviso-talleres__logo-fondo"><img class="aviso-talleres__logo" src="/img/logo-iaenmiaula-3200.webp" alt="Logo de IA en mi aula" width="96" height="96" loading="lazy"></span>'+
+        '<span class="aviso-talleres__marca-texto"><span class="aviso-talleres__marca-nombre">IA en mi aula</span><span class="aviso-talleres__marca-firma">DE MI AULA A LA TUYA</span></span>'+
+      '</div>'+
+      '<p class="aviso-talleres__eyebrow">REVISTA DIGITAL · EDICIÓN SEMANAL</p>'+
+      '<h2 id="aviso-talleres-titulo">Una idea de IA para preparar mejores clases, <span>cada semana.</span></h2>'+
+      '<p class="aviso-talleres__descripcion">Cada semana te envío una edición de unos 10 minutos de lectura con lo que estoy probando para planificar, crear actividades y adaptar materiales. Te comparto ideas y recursos que puedes ajustar a tu grupo, sin tecnicismos.</p>'+
+      '<ul class="aviso-talleres__beneficios">'+
+        '<li><span class="aviso-talleres__beneficio-icono" aria-hidden="true">💡</span><span>Ideas para preparar actividades más variadas y participativas.</span></li>'+
+        '<li><span class="aviso-talleres__beneficio-icono" aria-hidden="true">📄</span><span>Recursos que puedes adaptar a tu materia y a tu grupo.</span></li>'+
+        '<li><span class="aviso-talleres__beneficio-icono" aria-hidden="true">✔️</span><span>Criterios para revisar lo que propone la IA antes de llevarlo al aula.</span></li>'+
+      '</ul>'+
+      '<p class="aviso-talleres__firma">IA en mi aula. La IA de profe a profe.</p>'+
+    '</div>'+
     '<div class="aviso-talleres__formulario">'+
+      '<div class="aviso-talleres__formulario-cabecera">'+
+        '<span class="aviso-talleres__sello">TU PRÓXIMA EDICIÓN</span>'+
+        '<h3>Recibe la revista en tu correo</h3>'+
+        '<p>Déjame tu nombre y correo para enviártela cada semana.</p>'+
+      '</div>'+
       '<form class="simple_form form form-vertical" id="subscribe-form" action="https://iaenmiaula.ipzmarketing.com/f/tTE5v6-cOLU" accept-charset="UTF-8" method="post">'+
         '<input type="text" name="anotheremail" id="anotheremail" class="access-trap" tabindex="-1" autocomplete="new-password" aria-hidden="true">'+
         '<div class="signup-form-content">'+
@@ -217,14 +232,18 @@
             '<input autocomplete="off" value="0" type="hidden" name="subscriber[custom_fields][2]">'+
             '<label class="boolean optional" for="subscriber_custom_fields_2"><input class="boolean optional" type="checkbox" value="1" name="subscriber[custom_fields][2]" id="subscriber_custom_fields_2" required> Autorizo el tratamiento de mi nombre y correo para gestionar mi registro y acceso a los recursos de IA en mi aula, de acuerdo con la Política de Tratamiento de Datos Personales.</label>'+
           '</div></div></div>'+
-          '<div class="mailrelay-field"><div class="form-group boolean optional subscriber_custom_fields_1"><div class="checkbox">'+
-            '<input autocomplete="off" value="0" type="hidden" name="subscriber[custom_fields][1]">'+
-            '<label class="boolean optional" for="subscriber_custom_fields_1"><input class="boolean optional" type="checkbox" value="1" name="subscriber[custom_fields][1]" id="subscriber_custom_fields_1"> Quiero recibir por correo ideas y recursos de IA para mis clases, e información sobre los cursos y talleres en vivo y otros recursos de IA en mi aula. Puedo darme de baja cuando quiera.</label>'+
-          '</div></div></div>'+
+          '<div class="mailrelay-field mailrelay-field--newsletter">'+
+            '<p class="aviso-talleres__consent-title">Para recibir la revista semanal, marca esta casilla:</p>'+
+            '<div class="form-group boolean optional subscriber_custom_fields_1"><div class="checkbox">'+
+              '<input autocomplete="off" value="0" type="hidden" name="subscriber[custom_fields][1]">'+
+              '<label class="boolean optional" for="subscriber_custom_fields_1"><input class="boolean optional" type="checkbox" value="1" name="subscriber[custom_fields][1]" id="subscriber_custom_fields_1"> Quiero recibir por correo ideas y recursos de IA para mis clases, e información sobre los cursos y talleres en vivo y otros recursos de IA en mi aula. Puedo darme de baja cuando quiera.</label>'+
+            '</div></div>'+
+          '</div>'+
           '<div class="mailrelay-field"><div class="custom-text-wrapper">Lee la Política de Tratamiento de Datos Personales. <a href="https://iaenmiaula.com/politica-tratamiento-datos.html" target="_blank" rel="noopener">Política de Tratamiento de Datos Personales</a></div></div>'+
-          '<div class="submit-wrapper"><input type="submit" name="commit" value="Quiero recibir la revista" class="btn btn-primary" data-disable-with="Procesando"></div>'+
+          '<div class="submit-wrapper"><input type="submit" name="commit" value="Quiero recibir la próxima edición" class="btn btn-primary" data-disable-with="Procesando"></div>'+
         '</div>'+
       '</form>'+
+      '<p class="aviso-talleres__microcopy">Una edición semanal. Sin spam. Puedes darte de baja cuando quieras.</p>'+
     '</div>';
   cierre.appendChild(reglas);cierre.appendChild(aviso);
   var anterior=document.querySelector('section[aria-labelledby="reglas"]');
