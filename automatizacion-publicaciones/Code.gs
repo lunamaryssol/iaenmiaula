@@ -416,7 +416,7 @@ function buildArticleHtml_(draft, slug, description, imagePaths) {
     '</div></div></header><main class="wrap"><section class="bloque" aria-label="Contenido de la publicación">' +
     '<p class="label">Publicación</p>' + content + extraImages +
     '</section></main><footer><p>IA en mi aula. La IA de profe a profe.</p></footer></div>' +
-    '<script src="/biblioteca/entrada.js?v=revista-3"></script></body></html>';
+    '<script src="/biblioteca/entrada.js?v=revista-4"></script></body></html>';
 }
 
 /** Convierte texto plano en HTML seguro con párrafos, títulos, listas y enlaces. */
