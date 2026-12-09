@@ -1,7 +1,7 @@
 # IA en mi aula · Revista digital y biblioteca de recursos
 
 - El dominio raíz `https://iaenmiaula.com/` no tiene página principal ni catálogo. Los enlaces públicos deben dirigir directamente a la URL individual de cada recurso (`/r/<identificador-aleatorio>/`).
-- `registro/index.html`: formulario de acceso (nombre, correo y autorizaciones). Tras confirmar el guardado, devuelve únicamente al recurso solicitado mediante su identificador. La ruta se utiliza también como muro de registro superpuesto en cada publicación.
+- `registro/index.html`: formulario de acceso (nombre, correo y autorizaciones). Tras confirmar el guardado, devuelve únicamente al recurso solicitado mediante su identificador. La ruta se utiliza también como muro de registro en cada publicación: `/biblioteca/muro.js?v=2` (cargado en el `<head>` de cada entrada) muestra nítidos la introducción y el primer paso o primer prompt completo, coloca el formulario justo debajo (`/registro/?destino=<id>&muro=linea`) y deja borroso el resto. El corte se puede fijar con el atributo `data-muro-corte` en el elemento tras el cual aparece el formulario.
 - `blog/index.html` y `biblioteca/index.html` son rutas heredadas; no deben utilizarse como páginas de inicio ni como catálogos.
 - Los recursos individuales se publican en `r/<identificador-aleatorio>/index.html`. Cada recurso conserva su muro de registro y muestra únicamente su propio contenido, junto con los cierres institucionales aprobados. No se insertan lecturas relacionadas. La marca «IA en mi aula · IA PARA PROFESORES» es texto fijo, no un enlace.
 - El registro se recuerda en el navegador; es una barrera de acceso por formulario, no un sistema de seguridad de contenido del lado del servidor.

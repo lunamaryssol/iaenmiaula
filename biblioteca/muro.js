@@ -1,0 +1,114 @@
+/* Muro de registro de las entradas (/r/<id>/).
+   Quien todavía no dejó nombre y correo ve la introducción y el primer paso (o el primer prompt completo) nítidos.
+   Justo debajo aparece el formulario de registro, encima del resto de la entrada, que sigue borrosa.
+   El texto completo sigue en la página (Google lo lee, marcado como contenido para registrados).
+   Punto de corte: el elemento con data-muro-corte; si no hay, la tarjeta del primer «Copiar prompt»;
+   si no hay prompts, la primera tarjeta o la primera sección.
+   Se carga en el <head>, sin defer, para que el corte se haga antes de mostrar la página. */
+(function(){
+  'use strict';
+  var html=document.documentElement;
+  var ok=false;
+  try{ok=localStorage.getItem('iaenmiaula_registro')==='ok';}catch(e){}
+  if(ok){html.classList.remove('con-muro');return;}
+  html.classList.add('con-muro');
+
+  var m=location.pathname.match(/^\/r\/([a-z0-9]{8})\//);
+  var destino=m?m[1]:'h9f4x2m8';
+
+  var css=document.createElement('style');
+  css.textContent=
+    'html.con-muro main{position:relative;overflow:hidden}'+
+    'html.con-muro .muro-tapado{filter:blur(9px);pointer-events:none;user-select:none;-webkit-user-select:none}'+
+    'html.con-muro .cierre-editorial-recurso{display:none!important}'+
+    '.muro-panel{position:absolute;left:0;right:0;z-index:20;padding:0 22px}'+
+    '.muro-panel__caja{max-width:1180px;margin:0 auto;background:rgba(255,255,255,.9);border-radius:24px;padding:22px 0 8px;box-shadow:0 -30px 40px 10px rgba(255,255,255,.9)}'+
+    '.muro-panel__aviso{margin:0 auto 4px;padding:0 28px;max-width:1180px;box-sizing:border-box;font:800 clamp(19px,2.4vw,24px)/1.3 Poppins,system-ui,sans-serif;color:#000;text-align:center}'+
+    '.muro-panel__aviso span{background:linear-gradient(transparent 62%,#E5E338 62%,#E5E338 92%,transparent 92%)}'+
+    '.muro-panel iframe{display:block;width:100%;height:760px;border:0;background:transparent;overflow:hidden}'+
+    '.muro-fundido{position:absolute;left:0;right:0;bottom:0;height:140px;z-index:19;background:linear-gradient(rgba(255,255,255,0),#fff);pointer-events:none}'+
+    '@media(max-width:680px){.muro-panel{padding:0 10px}.muro-panel__caja{padding-top:16px;border-radius:20px}.muro-panel__aviso{padding:0 14px}}'+
+    '@media print{.muro-panel,.muro-fundido{display:none}}';
+  document.head.appendChild(css);
+
+  function puntoDeCorte(main){
+    var marcado=main.querySelector('[data-muro-corte]');
+    if(marcado)return marcado;
+    var boton=main.querySelector('.btn.copiar');
+    if(boton){
+      var tarjeta=boton.closest('article.card');
+      if(tarjeta)return tarjeta;
+      var el=boton;
+      while(el.parentElement&&el.parentElement!==main)el=el.parentElement;
+      if(el.parentElement===main)return el;
+    }
+    return main.querySelector('article.card')||main.firstElementChild;
+  }
+
+  function montar(){
+    if(document.querySelector('.muro-panel'))return;
+    var main=document.querySelector('main');
+    if(!main){return;}
+    var corte=puntoDeCorte(main);
+    if(!corte)return;
+
+    /* Todo lo que viene después del corte, hasta el final de <main>, queda borroso e inactivo. */
+    var tapados=[];
+    var nodo=corte;
+    while(nodo&&nodo!==main){
+      for(var s=nodo.nextElementSibling;s;s=s.nextElementSibling){
+        if(s.classList.contains('cierre-editorial-recurso'))continue;
+        s.classList.add('muro-tapado');
+        s.setAttribute('inert','');
+        tapados.push(s);
+      }
+      nodo=nodo.parentElement;
+    }
+
+    var panel=document.createElement('div');
+    panel.className='muro-panel';
+    panel.innerHTML=
+      '<div class="muro-panel__caja">'+
+        '<p class="muro-panel__aviso"><span>Lo mejor viene ahora.</span> Regístrate en mi revista digital para ver todos los prompts.</p>'+
+        '<iframe src="/registro/?destino='+destino+'&amp;muro=linea" title="Regístrate para leer la entrada completa" scrolling="no"></iframe>'+
+      '</div>';
+    var fundido=document.createElement('div');
+    fundido.className='muro-fundido';
+    main.appendChild(panel);
+    main.appendChild(fundido);
+    var iframe=panel.querySelector('iframe');
+
+    function ajustarIframe(){
+      try{
+        var d=iframe.contentDocument;
+        if(!d||!d.body)return;
+        var g=d.getElementById('accessGate')||d.body;
+        var alto=Math.ceil(g.scrollHeight);
+        if(alto>100)iframe.style.height=alto+'px';
+      }catch(e){}
+    }
+    function colocar(){
+      ajustarIframe();
+      var arribaMain=main.getBoundingClientRect().top;
+      var finCorte=corte.getBoundingClientRect().bottom-arribaMain;
+      panel.style.top=Math.round(finCorte+18)+'px';
+      /* Se deja ver un poco del contenido borroso por debajo del formulario. */
+      main.style.height=Math.round(finCorte+18+panel.offsetHeight+160)+'px';
+    }
+    iframe.addEventListener('load',function(){
+      colocar();
+      try{
+        var d=iframe.contentDocument;
+        if(d&&window.ResizeObserver){new ResizeObserver(colocar).observe(d.body);}
+      }catch(e){}
+      setTimeout(colocar,400);
+    });
+    window.addEventListener('resize',colocar);
+    window.addEventListener('load',colocar);
+    if(document.fonts&&document.fonts.ready)document.fonts.ready.then(colocar);
+    colocar();
+  }
+
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',montar,{once:true});
+  else montar();
+})();

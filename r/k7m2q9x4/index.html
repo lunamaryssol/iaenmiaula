@@ -3,12 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow">
-<style>html.con-muro,html.con-muro body{overflow:hidden;height:100%}html.con-muro body>*:not(.muro){filter:blur(10px);pointer-events:none;user-select:none}.muro{position:fixed;inset:0;z-index:9999}.muro iframe{width:100%;height:100%;border:0;display:block;background:transparent}</style>
-<script>
-/* Muro de registro: el texto completo está en la página (Google lo lee), pero quien no ha dejado nombre y correo ve el formulario encima, con la entrada borrosa detrás. */
-(function(){var ok=false;try{ok=localStorage.getItem("iaenmiaula_registro")==="ok";}catch(e){}
-if(!ok){document.documentElement.classList.add("con-muro");document.addEventListener("DOMContentLoaded",function(){for(var i=0,c=document.body.children;i<c.length;i++)c[i].setAttribute("inert","");var m=document.createElement("div");m.className="muro";m.innerHTML='<iframe src="/registro/?destino=k7m2q9x4&amp;muro=1" title="Regístrate para leer la entrada"></iframe>';document.body.appendChild(m);});}})();
-</script>
+<script src="/biblioteca/muro.js?v=2"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Preparo una clase completa con IA: los 6 prompts · IA en mi aula</title>
 <link rel="icon" href="/favicon.svg?v=logo-c" type="image/svg+xml">
