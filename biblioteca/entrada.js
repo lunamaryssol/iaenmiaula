@@ -111,9 +111,35 @@ function enlaceCompartirRecurso(){
   aviso.setAttribute('aria-labelledby','aviso-talleres-titulo');
   aviso.innerHTML=
     '<p class="aviso-talleres__eyebrow">Novedades de IA en mi aula</p>'+
-    '<h2 id="aviso-talleres-titulo">Próximamente: talleres y cursos de IA para docentes</h2>'+
-    '<p>Estamos preparando nuevas experiencias prácticas para ayudarte a integrar la inteligencia artificial en tus clases.</p>'+
-    '<p class="aviso-talleres__nota">Como ya tenemos tu correo electrónico, serás de las primeras personas en recibir el aviso cuando abramos las inscripciones.</p>';
+    '<h2 id="aviso-talleres-titulo">¿Quieres tener cada semana una idea de IA para llevar a tu aula?</h2>'+
+    '<p>Cada semana te envío un correo breve, de unos 2 minutos de lectura, con lo que estoy probando de IA para preparar clases, crear actividades y adaptar materiales.</p>'+
+    '<p>Ideas y recursos que puedes revisar, adaptar y poner en práctica con tus estudiantes. Así no tienes que buscar por dónde empezar: te lo comparto directamente en tu correo.</p>'+
+    '<p>Déjame tu nombre y correo para recibir la revista digital.</p>'+
+    '<div class="aviso-talleres__formulario">'+
+      '<form class="simple_form form form-vertical" id="subscribe-form" action="https://iaenmiaula.ipzmarketing.com/f/tTE5v6-cOLU" accept-charset="UTF-8" method="post">'+
+        '<input type="text" name="anotheremail" id="anotheremail" class="access-trap" tabindex="-1" autocomplete="new-password" aria-hidden="true">'+
+        '<div class="signup-form-content">'+
+          '<div class="mailrelay-field"><div class="form-group string optional subscriber_name">'+
+            '<label class="control-label string optional" for="subscriber_name">Nombre</label>'+
+            '<input class="form-control string optional" placeholder="Tu nombre" type="text" name="subscriber[name]" id="subscriber_name" required>'+
+          '</div></div>'+
+          '<div class="mailrelay-field"><div class="form-group email optional subscriber_email">'+
+            '<label class="control-label email optional" for="subscriber_email">Correo electrónico</label>'+
+            '<input class="form-control string email optional" placeholder="Tu correo electrónico" type="email" name="subscriber[email]" id="subscriber_email" required>'+
+          '</div></div>'+
+          '<div class="mailrelay-field"><div class="form-group boolean optional subscriber_custom_fields_2"><div class="checkbox">'+
+            '<input autocomplete="off" value="0" type="hidden" name="subscriber[custom_fields][2]">'+
+            '<label class="boolean optional" for="subscriber_custom_fields_2"><input class="boolean optional" type="checkbox" value="1" name="subscriber[custom_fields][2]" id="subscriber_custom_fields_2" required> Autorizo el tratamiento de mi nombre y correo para gestionar mi registro y acceso a los recursos de IA en mi aula, de acuerdo con la Política de Tratamiento de Datos Personales.</label>'+
+          '</div></div></div>'+
+          '<div class="mailrelay-field"><div class="form-group boolean optional subscriber_custom_fields_1"><div class="checkbox">'+
+            '<input autocomplete="off" value="0" type="hidden" name="subscriber[custom_fields][1]">'+
+            '<label class="boolean optional" for="subscriber_custom_fields_1"><input class="boolean optional" type="checkbox" value="1" name="subscriber[custom_fields][1]" id="subscriber_custom_fields_1"> Quiero recibir por correo ideas y recursos de IA para mis clases, e información sobre los cursos y talleres en vivo y otros recursos de IA en mi aula. Puedo darme de baja cuando quiera.</label>'+
+          '</div></div></div>'+
+          '<div class="mailrelay-field"><div class="custom-text-wrapper">Lee la Política de Tratamiento de Datos Personales. <a href="https://iaenmiaula.com/politica-tratamiento-datos.html" target="_blank" rel="noopener">Política de Tratamiento de Datos Personales</a></div></div>'+
+          '<div class="submit-wrapper"><input type="submit" name="commit" value="Quiero recibir la revista" class="btn btn-primary" data-disable-with="Procesando"></div>'+
+        '</div>'+
+      '</form>'+
+    '</div>';
   cierre.appendChild(compartir);cierre.appendChild(reglas);cierre.appendChild(aviso);
   var anterior=document.querySelector('section[aria-labelledby="reglas"]');
   if(anterior)anterior.remove();
