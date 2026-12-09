@@ -112,7 +112,7 @@ function enlaceCompartirRecurso(){
   aviso.innerHTML=
     '<p class="aviso-talleres__eyebrow">Novedades de IA en mi aula</p>'+
     '<h2 id="aviso-talleres-titulo">¿Quieres tener cada semana una idea de IA para llevar a tu aula?</h2>'+
-    '<p>Cada semana te envío un correo breve, de unos 2 minutos de lectura, con lo que estoy probando de IA para preparar clases, crear actividades y adaptar materiales.</p>'+
+    '<p>Cada semana te envío un correo breve, de unos 10 minutos de lectura, con lo que estoy probando de IA para preparar clases, crear actividades y adaptar materiales.</p>'+
     '<p>Ideas y recursos que puedes revisar, adaptar y poner en práctica con tus estudiantes. Así no tienes que buscar por dónde empezar: te lo comparto directamente en tu correo.</p>'+
     '<p>Déjame tu nombre y correo para recibir la revista digital.</p>'+
     '<div class="aviso-talleres__formulario">'+
