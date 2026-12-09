@@ -28,11 +28,11 @@
 <link rel="stylesheet" href="/biblioteca/marca.css?v=neon-3">
 <link rel="stylesheet" href="/biblioteca/interacciones.css?v=neon-2">
 <link rel="stylesheet" href="/biblioteca/cabecera.css?v=3">
-<link rel="stylesheet" href="/biblioteca/revista.css?v=1" data-revista>
-<link rel="stylesheet" href="/biblioteca/portada.css?v=2">
-<script src="/biblioteca/revista.js?v=1" defer></script>
-<script src="/biblioteca/portada.js?v=2" defer></script>
-<script>document.documentElement.classList.add('pt-js');</script>
+<link rel="stylesheet" href="/biblioteca/revista.css?v=2" data-revista>
+<link rel="stylesheet" href="/biblioteca/portada.css?v=3">
+<script src="/biblioteca/revista.js?v=2" defer></script>
+<script src="/biblioteca/portada.js?v=3" defer></script>
+<script>document.documentElement.classList.add('pt-js');try{if(localStorage.getItem('iaenmiaula_registro')==='ok')document.documentElement.classList.add('pt-registrada');}catch(e){}</script>
 <script type="application/ld+json">{{JSONLD}}</script>
 </head>
 <body class="portada-revista">
@@ -62,13 +62,19 @@
       </div>
     </div>
     <div class="pt-hero__form">
-      <iframe class="pt-registro" src="/registro/?destino=h9f4x2m8&amp;muro=linea&amp;vista=tarjeta" title="Formulario para recibir la revista digital" scrolling="no" height="700"></iframe>
+      <div class="pt-dentro">
+        <p class="pt-etiqueta">Ya estás dentro</p>
+        <h2>Tienes acceso a todas las entradas de la revista</h2>
+        <p>Empieza por lo más nuevo o sigue la ruta de Empieza aquí si es tu primera vez con la IA.</p>
+        <a class="btn pt-dentro__btn" href="#pt-nuevo">Ver lo más nuevo</a>
+      </div>
+      <iframe class="pt-registro" data-src="/registro/?destino=h9f4x2m8&amp;muro=linea&amp;vista=tarjeta" title="Formulario para recibir la revista digital" scrolling="no" height="700"></iframe>
     </div>
   </section>
 
   <!-- 2. Lo más nuevo: la entrada más reciente y las 3 siguientes -->
   <section class="pt-seccion" aria-labelledby="pt-nuevo">
-    <h2 class="pt-titulo-seccion" id="pt-nuevo">Lo más nuevo</h2>
+    <h2 class="pt-titulo-seccion" id="pt-nuevo" tabindex="-1">Lo más nuevo</h2>
     <div class="pt-nuevo">
       <article class="pt-destacada">
         {{NUEVA_IMG}}

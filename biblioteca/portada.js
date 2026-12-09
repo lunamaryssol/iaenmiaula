@@ -6,6 +6,8 @@
   var io='IntersectionObserver' in window;
 
   var marco=document.querySelector('.pt-registro');
+  /* El formulario solo se carga si el navegador no está registrado. */
+  if(marco&&!document.documentElement.classList.contains('pt-registrada'))marco.src=marco.getAttribute('data-src');
   addEventListener('message',function(ev){
     if(ev.origin!==location.origin||!marco||!ev.data||!ev.data.iaRegistroAlto)return;
     marco.style.height=ev.data.iaRegistroAlto+'px';

@@ -14,7 +14,7 @@
 
   if(!document.querySelector('link[data-revista]')&&!document.querySelector('link[href*="/biblioteca/revista.css"]')){
     var l=document.createElement('link');
-    l.rel='stylesheet';l.href='/biblioteca/revista.css?v=1';l.setAttribute('data-revista','');
+    l.rel='stylesheet';l.href='/biblioteca/revista.css?v=2';l.setAttribute('data-revista','');
     document.head.appendChild(l);
   }
 
@@ -69,10 +69,10 @@
     f.classList.add('rv-pie');
     f.innerHTML=
       '<div class="wrap rv-pie__in">'+
-        '<div class="rv-pie__marca">'+
+        '<a class="rv-pie__marca" href="/" aria-label="IA en mi aula: ir a la portada de la revista">'+
           '<img src="/img/logo-iaenmiaula.png" alt="" width="48" height="48">'+
           '<div><strong>IA en mi aula</strong><span>Revista digital para profes. La IA de profe a profe.</span></div>'+
-        '</div>'+
+        '</a>'+
         '<nav class="rv-pie__enlaces" aria-label="Pie de página">'+
           '<a href="/sobre-mi/">Sobre mí</a>'+
           '<a href="/politica-tratamiento-datos.html">Política de Tratamiento de Datos Personales</a>'+

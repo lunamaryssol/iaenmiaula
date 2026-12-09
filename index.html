@@ -28,11 +28,11 @@
 <link rel="stylesheet" href="/biblioteca/marca.css?v=neon-3">
 <link rel="stylesheet" href="/biblioteca/interacciones.css?v=neon-2">
 <link rel="stylesheet" href="/biblioteca/cabecera.css?v=3">
-<link rel="stylesheet" href="/biblioteca/revista.css?v=1" data-revista>
-<link rel="stylesheet" href="/biblioteca/portada.css?v=2">
-<script src="/biblioteca/revista.js?v=1" defer></script>
-<script src="/biblioteca/portada.js?v=2" defer></script>
-<script>document.documentElement.classList.add('pt-js');</script>
+<link rel="stylesheet" href="/biblioteca/revista.css?v=2" data-revista>
+<link rel="stylesheet" href="/biblioteca/portada.css?v=3">
+<script src="/biblioteca/revista.js?v=2" defer></script>
+<script src="/biblioteca/portada.js?v=3" defer></script>
+<script>document.documentElement.classList.add('pt-js');try{if(localStorage.getItem('iaenmiaula_registro')==='ok')document.documentElement.classList.add('pt-registrada');}catch(e){}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Blog", "name": "IA en mi aula", "url": "https://iaenmiaula.com/", "inLanguage": "es", "description": "Revista digital de IA para profesores de cualquier materia.", "blogPost": [{"@type": "BlogPosting", "headline": "99 códigos para crear y transformar imágenes con ChatGPT", "url": "https://iaenmiaula.com/r/q8m4v2n7/", "datePublished": "2026-12-08"}, {"@type": "BlogPosting", "headline": "Descubre en qué se van a equivocar tus alumnos antes de dar la clase", "url": "https://iaenmiaula.com/r/x4c9m2f7/", "datePublished": "2026-12-04"}, {"@type": "BlogPosting", "headline": "Presentaciones con IA que no parecen hechas por IA", "url": "https://iaenmiaula.com/r/c2v7m9q4/", "datePublished": "2026-12-02"}, {"@type": "BlogPosting", "headline": "Revisa si un trabajo lo hizo la IA: mi método sin detectores", "url": "https://iaenmiaula.com/r/g4x9r2k7/", "datePublished": "2026-11-30"}, {"@type": "BlogPosting", "headline": "Kit de domingo: 25 prompts para preparar tu semana de clases", "url": "https://iaenmiaula.com/r/n3q7v5c9/", "datePublished": "2026-11-29"}, {"@type": "BlogPosting", "headline": "7 errores que me hacían perder tiempo con la IA (y el prompt que los evita)", "url": "https://iaenmiaula.com/r/p8v3n6t2/", "datePublished": "2026-11-29"}, {"@type": "BlogPosting", "headline": "Preparo una clase completa con IA: los 6 prompts", "url": "https://iaenmiaula.com/r/k7m2q9x4/", "datePublished": "2026-11-26"}, {"@type": "BlogPosting", "headline": "Método AULA: el primer paso para preparar tus clases con IA", "url": "https://iaenmiaula.com/r/h9f4x2m8/", "datePublished": "2026-11-25"}, {"@type": "BlogPosting", "headline": "Tus primeros prompts para preparar clases con IA", "url": "https://iaenmiaula.com/r/w8n3f6p2/", "datePublished": "2026-11-24"}, {"@type": "BlogPosting", "headline": "Por qué nació IA en mi aula", "url": "https://iaenmiaula.com/sobre-mi/", "datePublished": "2026-11-23"}]}</script>
 </head>
 <body class="portada-revista">
@@ -62,13 +62,19 @@
       </div>
     </div>
     <div class="pt-hero__form">
-      <iframe class="pt-registro" src="/registro/?destino=h9f4x2m8&amp;muro=linea&amp;vista=tarjeta" title="Formulario para recibir la revista digital" scrolling="no" height="700"></iframe>
+      <div class="pt-dentro">
+        <p class="pt-etiqueta">Ya estás dentro</p>
+        <h2>Tienes acceso a todas las entradas de la revista</h2>
+        <p>Empieza por lo más nuevo o sigue la ruta de Empieza aquí si es tu primera vez con la IA.</p>
+        <a class="btn pt-dentro__btn" href="#pt-nuevo">Ver lo más nuevo</a>
+      </div>
+      <iframe class="pt-registro" data-src="/registro/?destino=h9f4x2m8&amp;muro=linea&amp;vista=tarjeta" title="Formulario para recibir la revista digital" scrolling="no" height="700"></iframe>
     </div>
   </section>
 
   <!-- 2. Lo más nuevo: la entrada más reciente y las 3 siguientes -->
   <section class="pt-seccion" aria-labelledby="pt-nuevo">
-    <h2 class="pt-titulo-seccion" id="pt-nuevo">Lo más nuevo</h2>
+    <h2 class="pt-titulo-seccion" id="pt-nuevo" tabindex="-1">Lo más nuevo</h2>
     <div class="pt-nuevo">
       <article class="pt-destacada">
         <a class="pt-destacada__img" href="/r/q8m4v2n7/" tabindex="-1" aria-hidden="true"><img src="/img/blog/99-codigos-chatgpt.webp" alt="" width="800" height="450" decoding="async" loading="lazy"></a>
