@@ -111,16 +111,21 @@ def linea_fecha(e, corta=False):
 
 
 def tarjeta(e):
-    return ('<article class="pt-tarjeta" data-seccion="%s">%s<p class="pt-etiqueta">%s</p>'
-            '<h3><a href="%s">%s</a></h3><p class="pt-resumen">%s</p><p class="pt-fecha">%s</p></article>'
+    oculta = ' data-oculta="1" hidden' if e.get('oculta') else ''
+    return (('<article class="pt-tarjeta" data-seccion="%s"' + oculta + '>%s<p class="pt-etiqueta">%s</p>'
+            '<h3><a href="%s">%s</a></h3><p class="pt-resumen">%s</p><p class="pt-fecha">%s</p></article>')
             % (E(e['seccion']), img(e, 'pt-tarjeta__img'), E(e['seccion']), E(e['url']), E(e['titulo']),
                E(e['resumen']), linea_fecha(e, True)))
 
 
 def generar():
     cfg, lista = entradas()
-    por_id = {e['id']: e for e in lista}
-    nueva, siguientes = lista[0], lista[1:4]
+    ocultas = set(cfg.get('ocultas', []))
+    for e in lista:
+        e['oculta'] = e['id'] in ocultas
+    por_id = {e['id']: e for e in lista if not e['oculta']}
+    visibles = [e for e in lista if not e['oculta']]
+    nueva, siguientes = visibles[0], visibles[1:4]
 
     lateral = ''.join(
         '<li><a class="pt-lista__img" href="%s" tabindex="-1" aria-hidden="true"><img src="%s" alt="" width="264" height="148" decoding="async" loading="lazy"></a>'
@@ -136,8 +141,8 @@ def generar():
 
     imprescindibles = ''.join(tarjeta(por_id[i]) for i in cfg.get('imprescindibles', []) if i in por_id)
 
-    presentes = [s for s in cfg.get('secciones', []) if any(e['seccion'] == s for e in lista)]
-    presentes += sorted({e['seccion'] for e in lista} - set(presentes) - {'Sobre mí'})
+    presentes = [s for s in cfg.get('secciones', []) if any(e['seccion'] == s for e in visibles)]
+    presentes += sorted({e['seccion'] for e in visibles} - set(presentes) - {'Sobre mí'})
     filtros = '<button type="button" class="pt-filtro" aria-pressed="true" data-filtro="">Todas</button>' + ''.join(
         '<button type="button" class="pt-filtro" aria-pressed="false" data-filtro="%s">%s</button>' % (E(s), E(s))
         for s in presentes)
@@ -163,16 +168,16 @@ def generar():
         '{{IMPRESCINDIBLES}}': imprescindibles,
         '{{FILTROS}}': filtros,
         '{{TODAS}}': todas,
-        '{{TOTAL}}': str(len(lista)),
+        '{{TOTAL}}': str(len(visibles)),
     }
     for k, v in reemplazos.items():
         plantilla = plantilla.replace(k, v)
     with open(os.path.join(RAIZ, 'index.html'), 'w', encoding='utf-8') as f:
         f.write(plantilla)
-    datos = [{k: e.get(k, '') for k in ('id', 'url', 'titulo', 'seccion', 'imagen', 'fecha', 'minutos', 'resumen')} for e in lista]
+    datos = [{k: e.get(k, '') for k in ('id', 'url', 'titulo', 'seccion', 'imagen', 'fecha', 'minutos', 'resumen', 'oculta')} for e in lista]
     with open(os.path.join(RAIZ, 'revista/entradas.json'), 'w', encoding='utf-8') as f:
         json.dump(datos, f, ensure_ascii=False, indent=1)
-    print('Portada lista con %d entradas. La más nueva: %s' % (len(lista), nueva['titulo']))
+    print('Portada lista con %d entradas visibles (%d solo en el buscador). La más nueva: %s' % (len(visibles), len(lista) - len(visibles), nueva['titulo']))
 
 
 if __name__ == '__main__':

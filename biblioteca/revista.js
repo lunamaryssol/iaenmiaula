@@ -89,7 +89,7 @@
       var actual=null;
       lista.forEach(function(e){if(e.id===id)actual=e;});
       if(!actual)return;
-      var otras=lista.filter(function(e){return e.id!==id&&e.seccion!=='Sobre mí';});
+      var otras=lista.filter(function(e){return e.id!==id&&e.seccion!=='Sobre mí'&&!e.oculta;});
       var misma=otras.filter(function(e){return e.seccion===actual.seccion;});
       var resto=otras.filter(function(e){return e.seccion!==actual.seccion;});
       var tres=misma.slice(0,2).concat(resto).slice(0,3);

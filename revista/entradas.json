@@ -7,7 +7,8 @@
   "imagen": "/img/mini/99-codigos-chatgpt.webp",
   "fecha": "2026-12-08",
   "minutos": "10",
-  "resumen": "99 palabras clave para orientar la cámara, el encuadre, la luz y el estilo de tus imágenes."
+  "resumen": "99 palabras clave para orientar la cámara, el encuadre, la luz y el estilo de tus imágenes.",
+  "oculta": true
  },
  {
   "id": "x4c9m2f7",
@@ -17,7 +18,8 @@
   "imagen": "/img/mini/errores-de-tus-alumnos.webp",
   "fecha": "2026-12-04",
   "minutos": "6",
-  "resumen": "El prompt que te dice los 3 errores más comunes de cualquier tema y cómo evitarlos."
+  "resumen": "El prompt que te dice los 3 errores más comunes de cualquier tema y cómo evitarlos.",
+  "oculta": false
  },
  {
   "id": "c2v7m9q4",
@@ -27,7 +29,8 @@
   "imagen": "/img/mini/presentaciones-con-ia.webp",
   "fecha": "2026-12-02",
   "minutos": "8",
-  "resumen": "Crea tu guía de estilo y tu guía de ilustraciones, y haz presentaciones de clase que se ven tuyas."
+  "resumen": "Crea tu guía de estilo y tu guía de ilustraciones, y haz presentaciones de clase que se ven tuyas.",
+  "oculta": false
  },
  {
   "id": "g4x9r2k7",
@@ -37,7 +40,8 @@
   "imagen": "/img/mini/trabajo-hecho-con-ia.webp",
   "fecha": "2026-11-30",
   "minutos": "8",
-  "resumen": "5 prompts y una conversación de dos minutos para revisarlo con tus ojos de profe."
+  "resumen": "5 prompts y una conversación de dos minutos para revisarlo con tus ojos de profe.",
+  "oculta": false
  },
  {
   "id": "n3q7v5c9",
@@ -47,7 +51,8 @@
   "imagen": "/img/mini/kit-de-domingo.webp",
   "fecha": "2026-11-29",
   "minutos": "12",
-  "resumen": "Objetivos, actividades y materiales de toda tu semana, organizados en una tabla en 1 hora."
+  "resumen": "Objetivos, actividades y materiales de toda tu semana, organizados en una tabla en 1 hora.",
+  "oculta": false
  },
  {
   "id": "p8v3n6t2",
@@ -57,7 +62,8 @@
   "imagen": "/img/mini/errores-con-la-ia.webp",
   "fecha": "2026-11-29",
   "minutos": "7",
-  "resumen": "Lo que me hacía perder tiempo al preparar clases con IA y el prompt que lo evita."
+  "resumen": "Lo que me hacía perder tiempo al preparar clases con IA y el prompt que lo evita.",
+  "oculta": false
  },
  {
   "id": "k7m2q9x4",
@@ -67,7 +73,8 @@
   "imagen": "/img/mini/clase-completa-con-ia.webp",
   "fecha": "2026-11-26",
   "minutos": "8",
-  "resumen": "Plan, inicio y cierre, explicación, actividades, hoja de apoyo y ticket de salida."
+  "resumen": "Plan, inicio y cierre, explicación, actividades, hoja de apoyo y ticket de salida.",
+  "oculta": false
  },
  {
   "id": "h9f4x2m8",
@@ -77,7 +84,8 @@
   "imagen": "/img/mini/ficha-de-tu-clase.webp",
   "fecha": "2026-11-25",
   "minutos": "9",
-  "resumen": "Crea tu mapa de clase y úsalo antes de cualquier prompt para que la IA conozca a tu grupo."
+  "resumen": "Crea tu mapa de clase y úsalo antes de cualquier prompt para que la IA conozca a tu grupo.",
+  "oculta": false
  },
  {
   "id": "w8n3f6p2",
@@ -87,7 +95,8 @@
   "imagen": "/img/mini/primeros-prompts.webp",
   "fecha": "2026-11-24",
   "minutos": "6",
-  "resumen": "Los 4 datos que necesita la IA para prepararte una clase, con los prompts listos para copiar."
+  "resumen": "Los 4 datos que necesita la IA para prepararte una clase, con los prompts listos para copiar.",
+  "oculta": false
  },
  {
   "id": "sobre-mi",
@@ -97,6 +106,7 @@
   "imagen": "/img/mini/profe.webp",
   "fecha": "2026-11-23",
   "minutos": "4",
-  "resumen": "Quién soy y las reglas sencillas con las que uso la IA en mis clases."
+  "resumen": "Quién soy y las reglas sencillas con las que uso la IA en mis clases.",
+  "oculta": false
  }
 ]
