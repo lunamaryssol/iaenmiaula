@@ -10,7 +10,7 @@ El código está preparado en un proyecto independiente de Google Apps Script. F
 2. Apps Script guarda el borrador y las imágenes en una carpeta privada de Google Drive.
 3. Recibes en `iaenmiaula@gmail.com` un correo con el enlace privado para revisar.
 4. La vista previa no publica nada. Debes pulsar «Aprobar y publicar».
-5. El sistema sube las imágenes y la entrada a GitHub. Cada entrada conserva el formulario de acceso; el dominio principal abre el formulario y, tras confirmar el correo, conduce al Método AULA.
+5. El sistema sube las imágenes y la entrada a GitHub y añade la publicación al feed RSS (`https://iaenmiaula.com/feed.xml`) con su título, fecha, resumen y enlace. El feed no incluye el contenido completo, para conservar el formulario de acceso de cada entrada. El dominio principal abre el formulario y, tras confirmar el correo, conduce al Método AULA.
 6. Recibes un correo de confirmación con la URL publicada.
 
 La aprobación usa un token aleatorio, de un solo uso y con caducidad de siete días. Abrir el enlace solo muestra la vista previa; publicar requiere una acción dentro de esa página para evitar publicaciones accidentales por escáneres de enlaces.
@@ -19,6 +19,7 @@ La aprobación usa un token aleatorio, de un solo uso y con caducidad de siete d
 
 - `Code.gs`: automatización completa.
 - `appsscript.json`: manifiesto con los permisos necesarios.
+- Feed RSS público: [https://iaenmiaula.com/feed.xml](https://iaenmiaula.com/feed.xml).
 
 ## Configuración pendiente
 
