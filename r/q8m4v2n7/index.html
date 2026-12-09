@@ -110,21 +110,7 @@ h3{font-weight:600}
   .codigo-item{padding:15px 16px}
 }
 </style>
-<script>
-(function(){
-  var ok=false;
-  try{ok=localStorage.getItem('iaenmiaula_registro')==='ok';}catch(e){}
-  if(!ok){
-    document.documentElement.classList.add('con-muro');
-    document.addEventListener('DOMContentLoaded',function(){
-      for(var i=0,c=document.body.children;i<c.length;i++)c[i].setAttribute('inert','');
-      var m=document.createElement('div');m.className='muro';
-      m.innerHTML='<iframe src="/registro/?destino=q8m4v2n7&amp;muro=1" title="Regístrate para leer la entrada"></iframe>';
-      document.body.appendChild(m);
-    });
-  }
-})();
-</script>
+<script src="/biblioteca/muro.js?v=1"></script>
 </head>
 <body class="contenido-registro">
 <div id="appContent">
@@ -154,7 +140,7 @@ h3{font-weight:600}
     <p><strong>Una precisión importante:</strong> no son comandos oficiales ni funciones especiales de ChatGPT. Son términos descriptivos que el modelo puede interpretar como indicaciones de estilo. Funcionan con o sin la barra inicial y el resultado puede variar según la imagen, el contexto y la instrucción.</p>
   </section>
 
-  <section class="bloque" aria-labelledby="como-usar">
+  <section class="bloque" aria-labelledby="como-usar" data-muro-corte>
     <p class="label">Cómo utilizarlos</p>
     <h2 id="como-usar">Tres pasos para probarlos</h2>
     <div class="metodo-grid">
