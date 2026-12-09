@@ -234,10 +234,12 @@ a[href^="https://iaenmiaula.com/sobre-mi/"]{display:none!important;visibility:hi
   background:#FFFFFF;
   box-shadow:7px 7px 0 #4EC5C1;
 }
+#accessGate .aviso-talleres>*{position:relative;z-index:1}
 #accessGate .aviso-talleres::before{
   content:"";
   position:absolute;
-  z-index:-1;
+  z-index:0;
+  pointer-events:none;
   top:-42px;
   right:-26px;
   width:132px;
