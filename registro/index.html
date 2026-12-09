@@ -197,6 +197,7 @@ function rutaTrasRegistro(){
 </style>
 <link rel="stylesheet" href="/biblioteca/marca.css?v=neon-3">
 <link rel="stylesheet" href="/biblioteca/aviso.css?v=neon-4">
+<link rel="stylesheet" href="/biblioteca/cabecera.css?v=3">
 <style>
 /* Formulario sin imagen de vista previa */
 .gate-hero{grid-template-columns:1fr;gap:0;max-width:680px;margin:0 auto}
@@ -212,9 +213,100 @@ a[href^="https://iaenmiaula.com/sobre-mi/"]{display:none!important;visibility:hi
 </style>
 
 
+<style>
+/* Presentación editorial de la revista digital en la página de registro. */
+#accessGate .gate-wrap{
+  max-width:820px;
+  padding:26px 22px 0;
+}
+#accessGate .aviso-talleres{
+  position:relative;
+  isolation:isolate;
+  box-sizing:border-box;
+  width:100%;
+  max-width:760px;
+  margin:30px auto 24px;
+  padding:clamp(26px,5vw,44px);
+  overflow:hidden;
+  border:2px solid #000000;
+  border-radius:28px;
+  border-left:2px solid #000000;
+  background:#FFFFFF;
+  box-shadow:7px 7px 0 #4EC5C1;
+}
+#accessGate .aviso-talleres::before{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  top:-42px;
+  right:-26px;
+  width:132px;
+  height:132px;
+  border-radius:50%;
+  background:#E5E338;
+}
+#accessGate .aviso-talleres__eyebrow{
+  display:inline-block;
+  margin:0 0 16px!important;
+  padding:7px 12px;
+  border:1.5px solid #000000;
+  border-radius:999px;
+  background:#E5E338;
+  font-size:12px!important;
+  letter-spacing:1.4px;
+}
+#accessGate .aviso-talleres h2{
+  position:relative;
+  max-width:620px;
+  margin:0 0 16px!important;
+  font-size:clamp(27px,4.5vw,36px)!important;
+  line-height:1.12;
+}
+#accessGate .aviso-talleres>p:not(.aviso-talleres__eyebrow){
+  max-width:650px;
+  margin-top:10px;
+  font-size:17px;
+  line-height:1.6;
+}
+#accessGate .aviso-talleres__formulario{
+  margin-top:24px;
+  padding-top:22px;
+  border-top:1.5px solid #000000;
+}
+#accessGate footer{
+  width:100%;
+  padding:0 22px 32px;
+  font-size:13px;
+}
+#accessGate footer .wrap{
+  max-width:760px;
+}
+@media(max-width:600px){
+  #accessGate .gate-wrap{padding:18px 16px 0}
+  #accessGate .aviso-talleres{
+    margin:22px auto 20px;
+    padding:24px 19px;
+    border-radius:22px;
+    box-shadow:5px 5px 0 #4EC5C1;
+  }
+  #accessGate .aviso-talleres::before{width:92px;height:92px;top:-34px;right:-24px}
+  #accessGate .aviso-talleres__eyebrow{margin-bottom:13px!important;padding:6px 10px;font-size:10px!important}
+  #accessGate .aviso-talleres h2{font-size:clamp(25px,7vw,30px)!important}
+  #accessGate .aviso-talleres>p:not(.aviso-talleres__eyebrow){font-size:15px}
+  #accessGate .aviso-talleres__formulario{margin-top:19px;padding-top:18px}
+  #accessGate footer{padding:0 16px 26px}
+}
+</style>
+
 </head>
 <body>
-<div id="accessGate" class="access-gate" role="dialog" aria-modal="true" aria-labelledby="accessTitle">
+<div id="accessGate" class="access-gate" role="dialog" aria-modal="true" aria-labelledby="aviso-talleres-titulo">
+  <div class="ia-masthead" role="banner">
+    <div class="ia-masthead__inner">
+      <div class="ia-masthead__wordmark">IA en mi aula<span>IA PARA PROFESORES</span></div>
+      <div class="ia-masthead__right"><span class="ia-masthead__dot" aria-hidden="true"></span><span>Revista digital</span></div>
+    </div>
+  </div>
   <div class="gate-wrap">
   
   <section class="aviso-talleres" aria-labelledby="aviso-talleres-titulo">
