@@ -134,7 +134,7 @@ function enlaceCompartirRecurso(){
   else document.body.appendChild(cierre);
 })();
 
-/* Acciones flotantes comunes: WhatsApp y YouTube en todos los recursos individuales. */
+/* Acción flotante común: suscripción a YouTube en todos los recursos individuales. */
 (function(){
   if(!/^\/r\/[a-z0-9]+\/(?:index\.html)?$/.test(location.pathname))return;
   if(document.documentElement.classList.contains('con-muro'))return;
@@ -150,12 +150,7 @@ function enlaceCompartirRecurso(){
     '#youtube-suscripcion-flotante{width:64px;height:45px;border-radius:12px;background:#ff0000}'+
     '#youtube-suscripcion-flotante:hover{background:#d90000}'+
     '#youtube-suscripcion-flotante svg{display:block;width:21px;height:24px;flex:none}'+
-    '#whatsapp-compartir-flotante{width:52px;height:52px;border-radius:50%;background:#25D366}'+
-    '#whatsapp-compartir-flotante:hover{background:#1eae55}'+
-    '#whatsapp-compartir-flotante .wa-logo{display:block;width:33px;height:33px;flex:none}'+
-    '#whatsapp-compartir-flotante .wa-flecha{position:absolute;top:-5px;right:-5px;width:22px;height:22px;border-radius:50%;background:#fff;border:1.5px solid #128C4A;display:grid;place-items:center;box-shadow:0 1px 3px rgba(0,0,0,.12)}'+
-    '#whatsapp-compartir-flotante .wa-flecha svg{width:14px;height:14px;display:block}'+
-    '@media(max-width:600px){#acciones-flotantes-recurso{right:12px;bottom:12px;right:max(12px, env(safe-area-inset-right));bottom:max(12px, env(safe-area-inset-bottom))}#youtube-suscripcion-flotante{width:58px;height:44px}#whatsapp-compartir-flotante{width:48px;height:48px}}'+
+    '@media(max-width:600px){#acciones-flotantes-recurso{right:12px;bottom:12px;right:max(12px, env(safe-area-inset-right));bottom:max(12px, env(safe-area-inset-bottom))}#youtube-suscripcion-flotante{width:58px;height:44px}}'+
     '@media(prefers-reduced-motion:reduce){#acciones-flotantes-recurso a{transition:none}}'+
     '@media print{#acciones-flotantes-recurso{display:none!important}}'+
     'html.con-muro #acciones-flotantes-recurso{display:none!important}';
@@ -164,7 +159,7 @@ function enlaceCompartirRecurso(){
   var grupo=document.createElement('div');
   grupo.id='acciones-flotantes-recurso';
   grupo.setAttribute('role','group');
-  grupo.setAttribute('aria-label','Compartir y suscribirse');
+  grupo.setAttribute('aria-label','Suscribirse al canal de YouTube');
 
   function enlace(id,href,label){
     var a=document.createElement('a');
@@ -176,10 +171,6 @@ function enlaceCompartirRecurso(){
     a.title=label;
     return a;
   }
-
-  var whatsapp=enlace('whatsapp-compartir-flotante',enlaceCompartirRecurso(),'Compartir este recurso por WhatsApp');
-  whatsapp.innerHTML='<svg class="wa-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="white" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.198-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.372-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.273.297-1.04 1.016-1.04 2.479s1.065 2.875 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.262.489 1.694.626.712.227 1.36.195 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.999-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.002-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.886 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.893c0 2.096.547 4.142 1.588 5.946L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg><span class="wa-flecha" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="none" stroke="#128C4A" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 13c0-5 3-7 10-7M8 2l4 4-4 4"/></svg></span>';
-  grupo.appendChild(whatsapp);
 
   var youtube=enlace('youtube-suscripcion-flotante','https://www.youtube.com/@i.a.para.profesores?sub_confirmation=1','Suscríbete al canal de YouTube de IA en mi aula');
   youtube.innerHTML='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 21 24" aria-hidden="true" focusable="false"><path d="M2 2 L20 12 L2 22 Z" fill="white"/></svg>';
