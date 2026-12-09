@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- ESTE ARCHIVO SE GENERA con: python3 herramientas/portada.py  (no editar index.html a mano; editar revista/portada-plantilla.html y revista/portada.json) -->
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<title>IA en mi aula · Revista digital para profes</title>
+<meta name="description" content="Revista digital de IA para profesores de cualquier materia: prompts y paso a paso que ya probé para preparar mejores clases y en menos tiempo.">
+<link rel="canonical" href="https://iaenmiaula.com/">
+<link rel="icon" href="/favicon.svg?v=logo-c" type="image/svg+xml">
+<link rel="icon" href="/img/favicon-32.png?v=logo-c" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png?v=logo-c">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="IA en mi aula">
+<meta property="og:url" content="https://iaenmiaula.com/">
+<meta property="og:title" content="IA en mi aula · Revista digital para profes">
+<meta property="og:description" content="Prepara mejores clases y en menos tiempo. Prompts y paso a paso para profes de cualquier materia.">
+<meta property="og:image" content="https://iaenmiaula.com/img/vista-previa-logo.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1731">
+<meta property="og:image:height" content="909">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://iaenmiaula.com/img/vista-previa-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Poppins:wght@600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/biblioteca/marca.css?v=neon-3">
+<link rel="stylesheet" href="/biblioteca/interacciones.css?v=neon-2">
+<link rel="stylesheet" href="/biblioteca/cabecera.css?v=3">
+<link rel="stylesheet" href="/biblioteca/revista.css?v=1" data-revista>
+<link rel="stylesheet" href="/biblioteca/portada.css?v=2">
+<script src="/biblioteca/revista.js?v=1" defer></script>
+<script src="/biblioteca/portada.js?v=2" defer></script>
+<script>document.documentElement.classList.add('pt-js');</script>
+<script type="application/ld+json">{{JSONLD}}</script>
+</head>
+<body class="portada-revista">
+<div class="ia-masthead" role="banner">
+  <div class="ia-masthead__inner">
+    <div class="ia-masthead__wordmark">IA en mi aula<span>IA PARA PROFESORES</span></div>
+    <div class="ia-masthead__right"><span class="ia-masthead__dot" aria-hidden="true"></span><span>Revista digital</span></div>
+  </div>
+</div>
+
+<main class="pt">
+
+  <!-- 1. Suscripción a la vista -->
+  <section class="pt-hero" id="suscribete" aria-labelledby="pt-titulo">
+    <div class="pt-hero__txt">
+      <p class="pt-etiqueta">Revista digital para profes</p>
+      <h1 id="pt-titulo">Prepara mejores clases <span class="pt-resalte">y en menos tiempo</span></h1>
+      <p class="pt-hero__deck">Cada domingo te mando a tu correo una idea de IA que ya probé en mis clases, con el prompt listo para copiar y el paso a paso.</p>
+      <ul class="pt-beneficios">
+        <li><strong>Un prompt que puedes usar el lunes.</strong> Cambias lo que va entre corchetes y lo llevas a tu grupo.</li>
+        <li><strong>Explicado de profe a profe.</strong> Sin tecnicismos, para cualquier materia.</li>
+        <li><strong>Todas las entradas abiertas.</strong> Con tu registro lees completos todos los prompts de la revista.</li>
+      </ul>
+      <div class="pt-autora">
+        <img src="/img/mini/profe-112.webp" alt="" width="56" height="56" decoding="async">
+        <p>Escribe una profesora online de español como lengua extranjera que usa la IA para preparar sus clases. <a href="/sobre-mi/">Conoce mi historia</a></p>
+      </div>
+    </div>
+    <div class="pt-hero__form">
+      <iframe class="pt-registro" src="/registro/?destino=h9f4x2m8&amp;muro=linea&amp;vista=tarjeta" title="Formulario para recibir la revista digital" scrolling="no" height="700"></iframe>
+    </div>
+  </section>
+
+  <!-- 2. Lo más nuevo: la entrada más reciente y las 3 siguientes -->
+  <section class="pt-seccion" aria-labelledby="pt-nuevo">
+    <h2 class="pt-titulo-seccion" id="pt-nuevo">Lo más nuevo</h2>
+    <div class="pt-nuevo">
+      <article class="pt-destacada">
+        {{NUEVA_IMG}}
+        <div class="pt-destacada__txt">
+          <p class="pt-etiqueta">{{NUEVA_SECCION}}</p>
+          <h3><a href="{{NUEVA_URL}}">{{NUEVA_TITULO}}</a></h3>
+          <p class="pt-entradilla">{{NUEVA_RESUMEN}}</p>
+          <p class="pt-fecha">{{NUEVA_FECHA}}</p>
+        </div>
+      </article>
+      <ol class="pt-lista">{{LATERAL}}</ol>
+    </div>
+  </section>
+
+  <!-- 3. Empieza aquí -->
+  <section class="pt-seccion pt-empieza" aria-labelledby="pt-empieza">
+    <div class="pt-empieza__cab">
+      <h2 class="pt-titulo-seccion" id="pt-empieza">Empieza aquí</h2>
+      <p>¿Es tu primera vez con la IA? Sigue estos 3 pasos en orden y prepara tu primera clase con IA.</p>
+    </div>
+    <ol class="pt-pasos">{{PASOS}}</ol>
+  </section>
+
+  <!-- 4. Imprescindibles -->
+  <section class="pt-seccion" aria-labelledby="pt-impr">
+    <h2 class="pt-titulo-seccion" id="pt-impr">Las imprescindibles</h2>
+    <p class="pt-intro-seccion">Las entradas que más recomiendo para ahorrarte horas cada semana.</p>
+    <div class="pt-rejilla">{{IMPRESCINDIBLES}}</div>
+  </section>
+
+  <!-- 5. Segunda invitación -->
+  <aside class="pt-banda" aria-labelledby="pt-banda-titulo">
+    <div>
+      <p class="pt-etiqueta">Cada domingo</p>
+      <h2 id="pt-banda-titulo">La próxima idea llega a tu correo</h2>
+      <p>Déjame tu nombre y correo, y cada domingo tienes un prompt nuevo para preparar tus clases.</p>
+    </div>
+    <a class="btn pt-banda__btn" href="#suscribete">Quiero recibir la revista</a>
+  </aside>
+
+  <!-- 6. Todas las entradas, por secciones -->
+  <section class="pt-seccion" aria-labelledby="pt-todas">
+    <h2 class="pt-titulo-seccion" id="pt-todas">Todas las entradas <span class="pt-total">{{TOTAL}}</span></h2>
+    <div class="pt-filtros" role="group" aria-label="Filtrar por sección">{{FILTROS}}</div>
+    <div class="pt-rejilla pt-rejilla--todas">{{TODAS}}</div>
+    <div class="pt-mas"><button type="button" class="pt-mas__btn" hidden>Ver más entradas</button></div>
+  </section>
+
+</main>
+
+<a class="pt-barra-movil" href="#suscribete">Recibe la revista cada domingo</a>
+
+<footer><div class="wrap">IA en mi aula · <a href="/politica-tratamiento-datos.html">Política de Tratamiento de Datos Personales</a></div></footer>
+</body>
+</html>

@@ -6,11 +6,14 @@
 <meta name="robots" content="noindex, nofollow">
 <script>
 /* Muro de registro: dentro de una entrada (?muro=1) el formulario se ve encima de la entrada, con fondo translúcido */
-try{var modoMuro=new URLSearchParams(location.search).get('muro');if(modoMuro==='1'||modoMuro==='linea')document.documentElement.classList.add('muro');if(modoMuro==='linea')document.documentElement.classList.add('muro-linea');}catch(e){}
+try{var modoMuro=new URLSearchParams(location.search).get('muro');if(modoMuro==='1'||modoMuro==='linea')document.documentElement.classList.add('muro');if(modoMuro==='linea')document.documentElement.classList.add('muro-linea');if(modoMuro==='linea'&&new URLSearchParams(location.search).get('vista')==='tarjeta')document.documentElement.classList.add('solo-tarjeta');}catch(e){}
+/* vista=tarjeta (portada de la revista): solo la tarjeta del formulario, y avisa su alto a la portada. */
+function avisarAlto(){if(!document.documentElement.classList.contains('solo-tarjeta')||window.parent===window)return;try{window.parent.postMessage({iaRegistroAlto:Math.ceil(document.documentElement.scrollHeight)},location.origin);}catch(e){}}
+window.addEventListener('load',avisarAlto);window.addEventListener('resize',avisarAlto);document.addEventListener('DOMContentLoaded',function(){avisarAlto();if(window.ResizeObserver&&document.documentElement.classList.contains('solo-tarjeta'))new ResizeObserver(avisarAlto).observe(document.body);});
 /* muro=linea: el formulario va dentro de la entrada, debajo del primer paso. Sin cabecera, logo ni pie, y el envío abre en la ventana principal. */
 document.addEventListener('DOMContentLoaded',function(){if(!document.documentElement.classList.contains('muro-linea'))return;var f=document.getElementById('subscribe-form');if(f)f.target='_top';document.querySelectorAll('#accessGate a[href]').forEach(function(a){if(!a.target)a.target='_top';});});
 </script>
-<style>html.muro body{background:rgba(255,255,255,.8)}html.muro .access-gate{background:transparent}html.muro-linea,html.muro-linea body{background:transparent!important;height:auto;min-height:0;overflow:hidden}html.muro-linea body{margin:0}html.muro-linea .access-gate{position:static;inset:auto;overflow:visible;padding:0;background:transparent}html.muro-linea .ia-masthead,html.muro-linea .revista-logo-wrap,html.muro-linea #accessGate footer{display:none!important}html.muro-linea #accessGate .revista-layout{margin:6px auto 22px}.about-entry{margin:22px auto 0;text-align:center;font:600 15px var(--titulos);color:var(--tinta-suave)}.about-entry a{display:inline-block;color:var(--petroleo);text-decoration:underline;text-underline-offset:4px}.about-entry a:hover{color:var(--coral)}</style>
+<style>html.muro body{background:rgba(255,255,255,.8)}html.muro .access-gate{background:transparent}html.muro-linea,html.muro-linea body{background:transparent!important;height:auto;min-height:0;overflow:hidden}html.muro-linea body{margin:0}html.muro-linea .access-gate{position:static;inset:auto;overflow:visible;padding:0;background:transparent}html.muro-linea .ia-masthead,html.muro-linea .revista-logo-wrap,html.muro-linea #accessGate footer{display:none!important}html.muro-linea #accessGate .revista-layout{margin:6px auto 22px}html.solo-tarjeta #accessGate .revista-portada{display:none!important}html.solo-tarjeta #accessGate .revista-layout{display:block;max-width:none;width:auto;margin:0;padding:0 12px 14px}html.solo-tarjeta #accessGate .gate-wrap{max-width:none;padding:0;margin:0}html.solo-tarjeta #accessGate .revista-form-card{margin:0;max-width:none;width:auto}.about-entry{margin:22px auto 0;text-align:center;font:600 15px var(--titulos);color:var(--tinta-suave)}.about-entry a{display:inline-block;color:var(--petroleo);text-decoration:underline;text-underline-offset:4px}.about-entry a:hover{color:var(--coral)}</style>
 <script>
 /* La portada abre Método AULA; los enlaces individuales conservan su destino. */
 function rutaTrasRegistro(){
@@ -375,6 +378,8 @@ a[href^="https://iaenmiaula.com/sobre-mi/"]{display:none!important;visibility:hi
 }
 </style>
 
+<link rel="stylesheet" href="/biblioteca/revista.css?v=1" data-revista>
+<script src="/biblioteca/revista.js?v=1" defer></script>
 </head>
 <body>
 <div id="accessGate" class="access-gate" role="dialog" aria-modal="true" aria-labelledby="revista-titulo">
@@ -389,7 +394,7 @@ a[href^="https://iaenmiaula.com/sobre-mi/"]{display:none!important;visibility:hi
   <main class="revista-layout">
     <section class="revista-portada" aria-labelledby="revista-titulo">
       <div class="revista-logo-wrap">
-        <img class="revista-logo" src="/img/logo-iaenmiaula-3200.webp" alt="Logo de IA en mi aula" width="2048" height="2048" decoding="async">
+        <img class="revista-logo" src="/img/logo-iaenmiaula-3200.webp" alt="Logo de IA en mi aula" width="2048" height="2048" decoding="async" loading="lazy">
       </div>
       <p class="revista-eyebrow">Novedades de IA en mi aula</p>
       <h1 id="revista-titulo" class="revista-titulo">Cada domingo, una idea de IA <span class="revista-destacado">que ya probé</span> para tu aula</h1>
