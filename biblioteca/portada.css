@@ -1,0 +1,157 @@
+/* IA en mi aula · Portada de la revista digital (iaenmiaula.com).
+   Paleta «Contraste vibrante» sobre blanco, Poppins + Nunito. Sin emojis en la portada. */
+body.portada-revista{margin:0;background:#FFFFFF;color:#000000;font-family:'Nunito',system-ui,sans-serif}
+.pt{width:min(1180px,calc(100% - 48px));margin:0 auto;overflow-x:clip}
+.pt a{color:#000000}
+.pt h2,.pt h3{font-family:'Poppins',system-ui,sans-serif;color:#000000}
+
+.pt-etiqueta{
+  margin:0 0 8px;font:800 12px/1.3 'Nunito',system-ui,sans-serif;letter-spacing:1.8px;text-transform:uppercase;color:#000000;
+}
+.pt-fecha{margin:8px 0 0;font:700 13px/1.4 'Nunito',system-ui,sans-serif;color:#000000;letter-spacing:.3px}
+.pt h3 a{text-decoration:none}
+.pt h3 a:hover{text-decoration:underline;text-decoration-thickness:2px}
+
+/* ---------- 1. Portada con suscripción ---------- */
+.pt-hero{
+  display:grid;grid-template-columns:1.08fr .92fr;gap:48px;align-items:start;
+  padding:44px 0 52px;border-bottom:2px solid #000000;
+}
+.pt-hero .pt-etiqueta{display:inline-block;padding:5px 12px;background:#E5E338;border:2px solid #000000;border-radius:8px}
+.pt-hero h1{
+  margin:16px 0 18px;font:800 clamp(40px,6vw,68px)/1.02 'Poppins',system-ui,sans-serif;letter-spacing:-2px;
+}
+.pt-resalte{background:linear-gradient(transparent 66%,#E5E338 66%,#E5E338 94%,transparent 94%);-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:0 2px}
+.pt-hero__deck{margin:0 0 24px;font:400 clamp(19px,2vw,22px)/1.5 'Nunito',system-ui,sans-serif;max-width:560px}
+.pt-beneficios{list-style:none;margin:0 0 28px;padding:0;display:grid;gap:14px;max-width:560px}
+.pt-beneficios li{position:relative;padding-left:40px;font-size:17px;line-height:1.5}
+.pt-beneficios li::before{
+  content:"";position:absolute;left:0;top:2px;width:24px;height:24px;border-radius:7px;
+  background:#4EC5C1;border:2px solid #000000;box-sizing:border-box;
+}
+.pt-beneficios li::after{
+  content:"";position:absolute;left:8px;top:7px;width:6px;height:11px;
+  border:solid #000000;border-width:0 3px 3px 0;transform:rotate(45deg);
+}
+.pt-autora{display:flex;align-items:center;gap:14px;max-width:560px;padding-top:18px;border-top:1px solid #000000}
+.pt-autora img{flex:none;width:56px;height:56px;border-radius:50%;object-fit:cover;border:2px solid #000000;box-shadow:3px 3px 0 #EC576B}
+.pt-autora p{margin:0;font-size:15px;line-height:1.5}
+.pt-autora a{font-weight:800}
+.pt-hero__form{position:relative;isolation:isolate}
+.pt-hero__form::before{
+  content:"";position:absolute;z-index:-1;width:180px;height:180px;border-radius:50%;background:#EC576B;right:-34px;top:-30px;
+}
+.pt-registro{display:block;width:100%;height:700px;border:0;background:transparent;overflow:hidden}
+
+/* ---------- Títulos de sección ---------- */
+.pt-seccion{padding:52px 0 8px}
+.pt-titulo-seccion{
+  display:flex;align-items:center;gap:16px;margin:0 0 26px;
+  font:800 clamp(26px,3vw,34px)/1.1 'Poppins',system-ui,sans-serif;letter-spacing:-1px;
+}
+.pt-titulo-seccion::after{content:"";flex:1;height:4px;background:#000000}
+.pt-intro-seccion{margin:-12px 0 24px;font-size:17px}
+.pt-total{
+  display:inline-grid;place-items:center;min-width:38px;height:38px;padding:0 8px;box-sizing:border-box;
+  border:2px solid #000000;border-radius:999px;background:#4EC5C1;font-size:17px;letter-spacing:0;
+}
+
+/* ---------- 2. Lo más nuevo ---------- */
+.pt-nuevo{display:grid;grid-template-columns:1.55fr 1fr;gap:40px}
+.pt-destacada__img img,.pt-tarjeta__img img,.pt-lista__img img{
+  display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#FFFFFF;
+  border:2px solid #000000;border-radius:20px;box-sizing:border-box;
+}
+.pt-destacada__img img{box-shadow:8px 8px 0 #4EC5C1}
+.pt-destacada__txt{margin-top:24px}
+.pt-destacada h3{margin:0 0 10px;font:800 clamp(28px,3.4vw,40px)/1.1 'Poppins',system-ui,sans-serif;letter-spacing:-1.2px}
+.pt-entradilla{margin:0;font-size:19px;line-height:1.55;max-width:640px}
+.pt-lista{list-style:none;margin:0;padding:0;display:grid;gap:22px;align-content:start}
+.pt-lista li{display:grid;grid-template-columns:132px 1fr;gap:16px;align-items:start;padding-bottom:22px;border-bottom:1px solid #000000}
+.pt-lista li:last-child{border-bottom:0;padding-bottom:0}
+.pt-lista__img img{border-radius:14px}
+.pt-lista h3{margin:0;font:800 18px/1.25 'Poppins',system-ui,sans-serif;letter-spacing:-.3px}
+.pt-lista .pt-etiqueta{font-size:11px;margin-bottom:5px}
+
+/* ---------- 3. Empieza aquí ---------- */
+.pt-empieza{
+  margin-top:52px;padding:34px 36px 38px;border:2px solid #000000;border-radius:28px;box-shadow:8px 8px 0 #E5E338;
+}
+.pt-empieza__cab p{margin:-12px 0 24px;font-size:17px;max-width:640px}
+.pt-pasos{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.pt-pasos a{
+  height:100%;box-sizing:border-box;display:flex;flex-direction:column;gap:14px;padding:22px;
+  border:2px solid #000000;border-radius:20px;text-decoration:none;background:#FFFFFF;
+  transition:transform .15s ease,box-shadow .15s ease;
+}
+.pt-pasos a:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 #4EC5C1}
+.pt-paso__n{
+  display:grid;place-items:center;width:44px;height:44px;border-radius:12px;
+  background:#E5E338;border:2px solid #000000;font:800 22px/1 'Poppins',system-ui,sans-serif;
+}
+.pt-paso__txt{font-size:15.5px;line-height:1.5}
+.pt-paso__txt strong{display:block;margin-bottom:6px;font:800 18px/1.25 'Poppins',system-ui,sans-serif}
+.pt-paso__ir{margin-top:auto;font:800 22px/1 'Poppins',system-ui,sans-serif}
+
+/* ---------- Tarjetas ---------- */
+.pt-rejilla{display:grid;grid-template-columns:repeat(3,1fr);gap:34px 28px}
+.pt-tarjeta{display:flex;flex-direction:column}
+.pt-tarjeta[hidden]{display:none}
+.pt-tarjeta__img{display:block;margin-bottom:16px}
+.pt-tarjeta__img img{transition:box-shadow .15s ease,transform .15s ease}
+.pt-tarjeta:hover .pt-tarjeta__img img{transform:translate(-2px,-2px);box-shadow:6px 6px 0 #4EC5C1}
+.pt-tarjeta h3{margin:0 0 8px;font:800 20px/1.25 'Poppins',system-ui,sans-serif;letter-spacing:-.4px}
+.pt-resumen{margin:0;font-size:16px;line-height:1.55}
+
+/* ---------- 5. Banda de suscripción ---------- */
+.pt-banda{
+  margin:60px 0 8px;padding:32px 36px;display:flex;align-items:center;justify-content:space-between;gap:28px;
+  background:#4EC5C1;border:2px solid #000000;border-radius:28px;box-shadow:8px 8px 0 #000000;
+}
+.pt-banda h2{margin:0 0 8px;font:800 clamp(24px,3vw,32px)/1.15 'Poppins',system-ui,sans-serif;letter-spacing:-.8px}
+.pt-banda p{margin:0;font-size:17px;max-width:620px}
+.pt .pt-banda__btn{flex:none;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;border-radius:999px}
+
+/* ---------- 6. Filtros ---------- */
+.pt-filtros{display:flex;flex-wrap:wrap;gap:10px;margin:-6px 0 30px}
+.pt-filtro{
+  cursor:pointer;padding:8px 16px;border:2px solid #000000;border-radius:999px;background:#FFFFFF;color:#000000;
+  font:800 14px/1.2 'Nunito',system-ui,sans-serif;
+}
+.pt-filtro:hover{background:#E5E338}
+.pt-filtro[aria-pressed="true"]{background:#000000;color:#FFFFFF}
+
+/* ---------- Barra fija del celular ---------- */
+.pt-barra-movil{display:none}
+@media(max-width:760px){
+  .pt-barra-movil{
+    display:block;position:fixed;left:12px;right:12px;bottom:12px;z-index:50;
+    padding:14px 18px;text-align:center;text-decoration:none;border-radius:999px;
+    background:#EC576B;color:#FFFFFF;border:2px solid #000000;box-shadow:3px 3px 0 #000000;
+    font:800 16px/1.2 'Poppins',system-ui,sans-serif;
+    transform:translateY(150%);transition:transform .2s ease;
+  }
+  .pt-barra-movil--visible{transform:none}
+}
+
+/* ---------- Celular y tableta ---------- */
+@media(max-width:960px){
+  .pt-hero{grid-template-columns:1fr;gap:20px}
+  .pt-nuevo{grid-template-columns:1fr}
+  .pt-pasos{grid-template-columns:1fr}
+  .pt-rejilla{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:620px){
+  .pt{width:calc(100% - 32px)}
+  .pt-hero{padding:28px 0 36px}
+  .pt-hero h1{letter-spacing:-1.2px}
+  .pt-hero__form{margin:0 -16px}
+  .pt-hero__form::before{width:120px;height:120px;right:-20px;top:-16px}
+  .pt-seccion{padding-top:40px}
+  .pt-lista li{grid-template-columns:104px 1fr;gap:12px}
+  .pt-lista h3{font-size:16px}
+  .pt-empieza{padding:24px 18px 26px;box-shadow:5px 5px 0 #E5E338}
+  .pt-rejilla{grid-template-columns:1fr;gap:30px}
+  .pt-banda{flex-direction:column;align-items:flex-start;padding:24px 22px;box-shadow:5px 5px 0 #000000}
+}
+@media(prefers-reduced-motion:reduce){.pt *{transition:none!important}.pt-barra-movil{transition:none}}

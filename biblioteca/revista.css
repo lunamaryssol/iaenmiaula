@@ -153,3 +153,36 @@ html.rv .rv-progreso{
 /* ---------- Portada de la revista (formulario de registro) ---------- */
 /* El logo ya está en la cabecera: no se repite. */
 html.rv #accessGate .revista-logo-wrap{display:none}
+
+/* ---------- Enlaces de la cabecera a la portada ---------- */
+html.rv a.rv-nombre{text-decoration:none;color:#000000}
+html.rv a.rv-nombre:hover .rv-nombre__txt{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px}
+html.rv a.rv-franja__inicio{color:#000000;text-decoration:none}
+html.rv a.rv-franja__inicio:hover{text-decoration:underline}
+html.rv a.rv-nombre:hover,html.rv a.rv-franja__inicio:hover{background:none!important;box-shadow:none!important}
+
+/* ---------- Sigue leyendo: 3 entradas relacionadas ---------- */
+html.rv .rv-relacionadas{margin:64px 0 0}
+html.rv .rv-relacionadas__in{max-width:1040px;margin:0 auto;padding:0 22px}
+html.rv .rv-relacionadas h2{
+  display:flex;align-items:center;gap:16px;margin:0 0 26px;
+  font:800 clamp(26px,3vw,34px)/1.1 'Poppins',system-ui,sans-serif;letter-spacing:-1px;color:#000000;
+}
+html.rv .rv-relacionadas h2::after{content:"";flex:1;height:4px;background:#000000}
+html.rv .rv-relacionadas__rejilla{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+html.rv .rv-rel__img{display:block;margin-bottom:14px}
+html.rv .rv-rel__img img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border:2px solid #000000;border-radius:18px;box-sizing:border-box;transition:transform .15s ease,box-shadow .15s ease}
+html.rv .rv-rel:hover .rv-rel__img img{transform:translate(-2px,-2px);box-shadow:6px 6px 0 #4EC5C1}
+html.rv .rv-rel__sec{margin:0 0 6px;font:800 11.5px/1.3 'Nunito',system-ui,sans-serif;letter-spacing:1.8px;text-transform:uppercase;color:#000000}
+html.rv .rv-rel h3{margin:0 0 8px;font:800 19px/1.25 'Poppins',system-ui,sans-serif;letter-spacing:-.3px}
+html.rv .rv-rel h3 a{color:#000000;text-decoration:none}
+html.rv .rv-rel h3 a:hover{text-decoration:underline}
+html.rv .rv-rel__res{margin:0;font:400 15.5px/1.5 'Nunito',system-ui,sans-serif;color:#000000}
+html.rv .rv-relacionadas__todas{margin:28px 0 0;text-align:center}
+html.rv .rv-relacionadas__todas a{
+  display:inline-block;padding:10px 20px;border:2px solid #000000;border-radius:999px;background:#FFFFFF;
+  font:800 15px/1.2 'Poppins',system-ui,sans-serif;color:#000000;text-decoration:none;box-shadow:3px 3px 0 #4EC5C1;
+}
+html.rv .rv-relacionadas__todas a:hover{background:#E5E338!important}
+@media(max-width:760px){html.rv .rv-relacionadas__rejilla{grid-template-columns:1fr;gap:30px}}
+@media print{html.rv .rv-relacionadas{display:none}}

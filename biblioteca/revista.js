@@ -20,13 +20,13 @@
 
   var CABECERA=
     '<div class="rv-franja"><div class="rv-franja__in">'+
-      '<span>Revista digital<span class="rv-largo"> para profes</span></span>'+
+      '<a class="rv-franja__inicio" href="/">Revista digital<span class="rv-largo"> para profes</span></a>'+
       '<span class="rv-franja__der">Cada domingo, una idea nueva</span>'+
     '</div></div>'+
-    '<div class="rv-nombre">'+
+    '<a class="rv-nombre" href="/" aria-label="IA en mi aula: ir a la portada de la revista">'+
       '<span class="rv-nombre__logo" aria-hidden="true"><img src="/img/logo-iaenmiaula.png" alt="" width="64" height="64"></span>'+
       '<span class="rv-nombre__txt">IA en mi aula<small>IA para profesores</small></span>'+
-    '</div>';
+    '</a>';
 
   function cabecera(){
     var m=document.querySelector('.ia-masthead');
@@ -80,6 +80,37 @@
       '</div>';
   }
 
+  function relacionadas(){
+    // Al final de cada entrada, 3 entradas para seguir leyendo (misma sección primero, luego las más nuevas).
+    var m=location.pathname.match(/^\/r\/([a-z0-9]{8})\/?/);
+    if(!m||document.querySelector('.rv-relacionadas'))return;
+    var id=m[1];
+    fetch('/revista/entradas.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():[];}).then(function(lista){
+      var actual=null;
+      lista.forEach(function(e){if(e.id===id)actual=e;});
+      if(!actual)return;
+      var otras=lista.filter(function(e){return e.id!==id&&e.seccion!=='Sobre mí';});
+      var misma=otras.filter(function(e){return e.seccion===actual.seccion;});
+      var resto=otras.filter(function(e){return e.seccion!==actual.seccion;});
+      var tres=misma.slice(0,2).concat(resto).slice(0,3);
+      if(misma.length>2)tres=misma.slice(0,2).concat(resto.slice(0,1));
+      if(!tres.length)return;
+      function esc(t){var d=document.createElement('div');d.textContent=t||'';return d.innerHTML;}
+      var sec=document.createElement('section');
+      sec.className='rv-relacionadas';
+      sec.setAttribute('aria-labelledby','rv-rel-t');
+      sec.innerHTML='<div class="rv-relacionadas__in"><h2 id="rv-rel-t">Sigue leyendo</h2><div class="rv-relacionadas__rejilla">'+
+        tres.map(function(e){
+          return '<article class="rv-rel"><a class="rv-rel__img" href="'+esc(e.url)+'" tabindex="-1" aria-hidden="true"><img src="'+esc(e.imagen)+'" alt="" decoding="async"></a>'+
+            '<p class="rv-rel__sec">'+esc(e.seccion)+'</p><h3><a href="'+esc(e.url)+'">'+esc(e.titulo)+'</a></h3>'+
+            '<p class="rv-rel__res">'+esc(e.resumen)+'</p></article>';
+        }).join('')+
+        '</div><p class="rv-relacionadas__todas"><a href="/">Ver todas las entradas de la revista</a></p></div>';
+      var pie=document.querySelector('footer.rv-pie')||document.querySelector('body footer');
+      if(pie)pie.parentNode.insertBefore(sec,pie);else document.body.appendChild(sec);
+    }).catch(function(){});
+  }
+
   function barra(){
     if(!document.body.classList.contains('contenido-registro'))return;
     var b=document.createElement('div');
@@ -100,6 +131,7 @@
     try{firma();}catch(e){}
     try{pie();}catch(e){}
     try{barra();}catch(e){}
+    try{relacionadas();}catch(e){}
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',iniciar,{once:true});
   else iniciar();

@@ -1,0 +1,153 @@
+#!/usr/bin/env python3
+"""Genera la portada de la revista (index.html) con TODAS las entradas.
+
+Uso (desde la raíz del repositorio):  python3 herramientas/portada.py
+
+Lee cada r/<id>/index.html (título, fecha, tiempo de lectura, imagen y descripción)
+y revista/portada.json (secciones, textos cortos, «Empieza aquí» e «Imprescindibles»).
+Una entrada nueva aparece sola arriba al volver a ejecutar el script.
+"""
+import html, json, os, re, sys
+
+RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto',
+         'septiembre', 'octubre', 'noviembre', 'diciembre']
+
+
+def leer(ruta):
+    with open(os.path.join(RAIZ, ruta), encoding='utf-8') as f:
+        return f.read()
+
+
+def meta(s, patron):
+    m = re.search(patron, s, re.S)
+    return html.unescape(m.group(1)).strip() if m else ''
+
+
+def datos_de(archivo):
+    s = leer(archivo)
+    titulo = meta(s, r'<title>(.*?)</title>')
+    titulo = re.sub(r'\s*·\s*IA en mi aula\s*$', '', titulo)
+    fecha = meta(s, r'"datePublished"\s*:\s*"(\d{4}-\d{2}-\d{2})')
+    small = meta(s, r'<small>(.*?)</small>')
+    if not fecha:
+        m = re.search(r'(\d{1,2}) de (\w+) de (\d{4})', small)
+        if m and m.group(2).lower() in MESES:
+            fecha = '%s-%02d-%02d' % (m.group(3), MESES.index(m.group(2).lower()) + 1, int(m.group(1)))
+    minutos = meta(s, r'Lectura de (\d+) min')
+    imagen = meta(s, r'property="og:image" content="([^"]+)"').replace('https://iaenmiaula.com', '')
+    descripcion = meta(s, r'name="description" content="([^"]*)"')
+    return dict(titulo=titulo, fecha=fecha, minutos=minutos, imagen=imagen, resumen=descripcion)
+
+
+def fecha_larga(iso):
+    a, m, d = iso.split('-')
+    return '%d de %s de %s' % (int(d), MESES[int(m) - 1], a)
+
+
+def entradas():
+    cfg = json.loads(leer('revista/portada.json'))
+    lista = []
+    orden = list(cfg.get('entradas', {}).keys())
+    for ident in sorted(os.listdir(os.path.join(RAIZ, 'r'))):
+        archivo = 'r/%s/index.html' % ident
+        if ident in cfg.get('excluir', []) or not os.path.isfile(os.path.join(RAIZ, archivo)):
+            continue
+        d = datos_de(archivo)
+        if not d['fecha']:
+            print('Aviso: %s no tiene fecha; no entra en la portada.' % ident, file=sys.stderr)
+            continue
+        d.update(id=ident, url='/r/%s/' % ident, seccion='Novedades')
+        d.update(cfg.get('entradas', {}).get(ident, {}))
+        lista.append(d)
+    for extra in cfg.get('extra', []):
+        d = datos_de(extra['archivo'])
+        d.update(extra)
+        lista.append(d)
+    clave_orden = {i: n for n, i in enumerate(orden)}
+    lista.sort(key=lambda e: (e['fecha'], -clave_orden.get(e['id'], 0)), reverse=True)
+    return cfg, lista
+
+
+E = html.escape
+
+
+def img(e, clase, perezosa=True):
+    return ('<a class="%s" href="%s" tabindex="-1" aria-hidden="true"><img src="%s" alt=""%s></a>'
+            % (clase, E(e['url']), E(e['imagen']), ' loading="lazy"' if perezosa else ''))
+
+
+def linea_fecha(e, corta=False):
+    t = fecha_larga(e['fecha'])
+    if e.get('minutos'):
+        t += ' · %s min' % e['minutos'] if corta else ' · Lectura de %s min' % e['minutos']
+    return t
+
+
+def tarjeta(e):
+    return ('<article class="pt-tarjeta" data-seccion="%s">%s<p class="pt-etiqueta">%s</p>'
+            '<h3><a href="%s">%s</a></h3><p class="pt-resumen">%s</p><p class="pt-fecha">%s</p></article>'
+            % (E(e['seccion']), img(e, 'pt-tarjeta__img'), E(e['seccion']), E(e['url']), E(e['titulo']),
+               E(e['resumen']), linea_fecha(e, True)))
+
+
+def generar():
+    cfg, lista = entradas()
+    por_id = {e['id']: e for e in lista}
+    nueva, siguientes = lista[0], lista[1:4]
+
+    lateral = ''.join(
+        '<li><a class="pt-lista__img" href="%s" tabindex="-1" aria-hidden="true"><img src="%s" alt="" loading="lazy"></a>'
+        '<div><p class="pt-etiqueta">%s</p><h3><a href="%s">%s</a></h3><p class="pt-fecha">%s</p></div></li>'
+        % (E(e['url']), E(e['imagen']), E(e['seccion']), E(e['url']), E(e['titulo']), linea_fecha(e, True))
+        for e in siguientes)
+
+    pasos = ''.join(
+        '<li><a href="%s"><span class="pt-paso__n">%d</span><span class="pt-paso__txt"><strong>%s</strong>%s</span>'
+        '<span class="pt-paso__ir" aria-hidden="true">→</span></a></li>'
+        % (E(por_id[p['id']]['url']), n, E(por_id[p['id']]['titulo']), E(p['paso']))
+        for n, p in enumerate(cfg.get('empieza_aqui', []), 1) if p['id'] in por_id)
+
+    imprescindibles = ''.join(tarjeta(por_id[i]) for i in cfg.get('imprescindibles', []) if i in por_id)
+
+    presentes = [s for s in cfg.get('secciones', []) if any(e['seccion'] == s for e in lista)]
+    presentes += sorted({e['seccion'] for e in lista} - set(presentes) - {'Sobre mí'})
+    filtros = '<button type="button" class="pt-filtro" aria-pressed="true" data-filtro="">Todas</button>' + ''.join(
+        '<button type="button" class="pt-filtro" aria-pressed="false" data-filtro="%s">%s</button>' % (E(s), E(s))
+        for s in presentes)
+    todas = ''.join(tarjeta(e) for e in lista)
+
+    ld = {"@context": "https://schema.org", "@type": "Blog", "name": "IA en mi aula",
+          "url": "https://iaenmiaula.com/", "inLanguage": "es",
+          "description": "Revista digital de IA para profesores de cualquier materia.",
+          "blogPost": [{"@type": "BlogPosting", "headline": e['titulo'],
+                        "url": "https://iaenmiaula.com" + e['url'], "datePublished": e['fecha']} for e in lista]}
+
+    plantilla = leer('revista/portada-plantilla.html')
+    reemplazos = {
+        '{{JSONLD}}': json.dumps(ld, ensure_ascii=False),
+        '{{NUEVA_IMG}}': img(nueva, 'pt-destacada__img', perezosa=False),
+        '{{NUEVA_SECCION}}': E(nueva['seccion']),
+        '{{NUEVA_URL}}': E(nueva['url']),
+        '{{NUEVA_TITULO}}': E(nueva['titulo']),
+        '{{NUEVA_RESUMEN}}': E(nueva['resumen']),
+        '{{NUEVA_FECHA}}': linea_fecha(nueva),
+        '{{LATERAL}}': lateral,
+        '{{PASOS}}': pasos,
+        '{{IMPRESCINDIBLES}}': imprescindibles,
+        '{{FILTROS}}': filtros,
+        '{{TODAS}}': todas,
+        '{{TOTAL}}': str(len(lista)),
+    }
+    for k, v in reemplazos.items():
+        plantilla = plantilla.replace(k, v)
+    with open(os.path.join(RAIZ, 'index.html'), 'w', encoding='utf-8') as f:
+        f.write(plantilla)
+    datos = [{k: e.get(k, '') for k in ('id', 'url', 'titulo', 'seccion', 'imagen', 'fecha', 'minutos', 'resumen')} for e in lista]
+    with open(os.path.join(RAIZ, 'revista/entradas.json'), 'w', encoding='utf-8') as f:
+        json.dump(datos, f, ensure_ascii=False, indent=1)
+    print('Portada lista con %d entradas. La más nueva: %s' % (len(lista), nueva['titulo']))
+
+
+if __name__ == '__main__':
+    generar()
