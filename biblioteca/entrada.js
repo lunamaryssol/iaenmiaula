@@ -7,32 +7,142 @@
   });
 })();
 
-/* Consentimiento: solo en entradas abiertas, nunca en el formulario. */
+/* Consentimiento: aviso en entradas y cambios desde la política de privacidad. */
 (function(){
- if(window.top!==window||!/^\/r\/[a-z0-9]{8}\/(?:index\.html)?$/.test(location.pathname)||window.__iaCookieConsent)return;
- window.__iaCookieConsent=true;
- var key='iaenmiaula_cookies_v1',choice=null;
- function read(){try{var v=JSON.parse(localStorage.getItem(key));return v&&typeof v.stats==='boolean'&&Date.now()-v.date<15552000000?v:null;}catch(e){return null;}}
- function loadStats(){if(!choice||!choice.stats||document.querySelector('script[data-contador-visitas]'))return;var s=document.createElement('script');s.src='/biblioteca/contador-visitas.js?v=2';s.dataset.contadorVisitas='';document.head.appendChild(s);}
- function init(){
- if(document.documentElement.classList.contains('con-muro'))return;
- try{if(localStorage.getItem('iaenmiaula_registro')!=='ok')return;}catch(e){return;}
- if(document.getElementById('ia-cookie-panel'))return;
- choice=read();
- var css=document.createElement('style');css.textContent='#ia-cookie-panel{position:fixed;bottom:12px;left:12px;right:12px;max-width:620px;z-index:2147483647;background:#fff;color:#000;border:2px solid #000;border-radius:18px;padding:18px;box-shadow:0 5px 25px #0003;font:15px/1.45 Nunito,system-ui,sans-serif;max-height:85vh;overflow:auto}#ia-cookie-panel p{margin:8px 0}#ia-cookie-panel button,#ia-cookie-settings{font:700 14px Nunito,system-ui,sans-serif;color:#000;background:#fff;border:1.5px solid #000;border-radius:12px;padding:9px 12px;cursor:pointer}#ia-cookie-panel button:hover,#ia-cookie-settings:hover{background:#E5E338}#ia-cookie-panel button:focus-visible,#ia-cookie-settings:focus-visible{outline:3px solid #4EC5C1;outline-offset:2px}#ia-cookie-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}#ia-cookie-settings{position:fixed;bottom:8px;left:8px;z-index:10001;font-size:12px;padding:5px 9px}#ia-cookie-panel[hidden],#ia-cookie-settings[hidden],#ia-cookie-custom[hidden]{display:none!important}';
- document.head.appendChild(css);
- var panel=document.createElement('section');panel.id='ia-cookie-panel';panel.setAttribute('aria-label','Preferencias de cookies');panel.innerHTML='<strong style="font-size:19px">🍪 Cookies y privacidad</strong><p>Usamos almacenamiento necesario para recordar tu registro y preferencias. Con tu permiso, usamos estadísticas de visitas para mejorar los recursos. Puedes rechazarlas sin perder el acceso.</p><p><a href="/politica-tratamiento-datos.html" target="_blank" rel="noopener">Política de tratamiento de datos</a></p><div id="ia-cookie-custom" hidden><p><label><input type="checkbox" checked disabled> Necesarias (siempre activas)</label></p><p><label><input id="ia-cookie-stats" type="checkbox"> Estadísticas de visitas (Busuanzi)</label></p><button type="button" data-c="save">Guardar preferencias</button></div><div id="ia-cookie-actions"><button type="button" data-c="yes">Aceptar todas</button><button type="button" data-c="no">Rechazar opcionales</button><button type="button" data-c="custom">Configurar cookies</button></div>';
- var settings=document.createElement('button');settings.id='ia-cookie-settings';settings.type='button';settings.textContent='🍪 Cookies';
- document.body.append(panel,settings);
- var custom=panel.querySelector('#ia-cookie-custom'),check=panel.querySelector('#ia-cookie-stats');
- function open(){panel.hidden=false;settings.hidden=true;custom.hidden=true;check.checked=!!(choice&&choice.stats);}
- function close(){panel.hidden=true;settings.hidden=false;}
- function save(yes){var revoke=choice&&choice.stats&&!yes;choice={stats:yes,date:Date.now()};try{localStorage.setItem(key,JSON.stringify(choice));}catch(e){}close();if(revoke){location.reload();return;}loadStats();}
- panel.addEventListener('click',function(e){var b=e.target.closest('button[data-c]');if(!b)return;switch(b.dataset.c){case 'yes':save(true);break;case 'no':save(false);break;case 'custom':custom.hidden=false;check.checked=!!(choice&&choice.stats);break;case 'save':save(check.checked);break;}});
- settings.addEventListener('click',open);
- if(choice){close();loadStats();}else open();
- }
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
+  'use strict';
+  var path=location.pathname.replace(/index\\.html$/,'');
+  var isEntry=/^\\/r\\/[a-z0-9]{8}\\/?$/.test(path);
+  var isPolicy=path==='/politica-tratamiento-datos.html';
+  if(window.top!==window||(!isEntry&&!isPolicy)||window.__iaCookieConsent)return;
+  window.__iaCookieConsent=true;
+
+  var key='iaenmiaula_cookies_v1';
+  var choice=null;
+
+  function parse(raw){
+    try{
+      var value=JSON.parse(raw);
+      return value&&typeof value.stats==='boolean'&&typeof value.date==='number'&&Date.now()-value.date<15552000000?value:null;
+    }catch(e){return null;}
+  }
+  function read(){
+    try{return parse(localStorage.getItem(key));}catch(e){return null;}
+  }
+  function loadStats(){
+    if(!isEntry||!choice||!choice.stats||document.querySelector('script[data-contador-visitas]'))return;
+    var s=document.createElement('script');
+    s.src='/biblioteca/contador-visitas.js?v=2';
+    s.dataset.contadorVisitas='';
+    document.head.appendChild(s);
+  }
+
+  function init(){
+    if(isEntry){
+      if(document.documentElement.classList.contains('con-muro'))return;
+      try{if(localStorage.getItem('iaenmiaula_registro')!=='ok')return;}catch(e){return;}
+    }
+    if(document.getElementById('ia-cookie-panel'))return;
+    choice=read();
+
+    var css=document.createElement('style');
+    css.textContent=
+      '#ia-cookie-panel{position:fixed;bottom:12px;left:12px;right:12px;max-width:620px;z-index:2147483647;background:#fff;color:#000;border:2px solid #000;border-radius:18px;padding:18px;box-shadow:0 5px 25px #0003;font:15px/1.45 Nunito,system-ui,sans-serif;max-height:85vh;overflow:auto}' +
+      '#ia-cookie-panel p{margin:8px 0}' +
+      '#ia-cookie-panel button{font:700 14px Nunito,system-ui,sans-serif;color:#000;background:#fff;border:1.5px solid #000;border-radius:12px;padding:9px 12px;cursor:pointer}' +
+      '#ia-cookie-panel button:hover{background:#E5E338}' +
+      '#ia-cookie-panel button:focus-visible{outline:3px solid #4EC5C1;outline-offset:2px}' +
+      '#ia-cookie-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}' +
+      '#ia-cookie-panel[hidden],#ia-cookie-custom[hidden]{display:none!important}' +
+      '@media(max-width:560px){#ia-cookie-panel{left:8px;right:8px;bottom:8px;padding:14px}#ia-cookie-actions{gap:6px}#ia-cookie-panel button{font-size:13px}}';
+    document.head.appendChild(css);
+
+    var panel=document.createElement('section');
+    panel.id='ia-cookie-panel';
+    panel.setAttribute('aria-label','Preferencias de cookies');
+    panel.hidden=true;
+    panel.innerHTML=
+      '<strong style="font-size:19px">🍪 Cookies y privacidad</strong>' +
+      '<p>Usamos almacenamiento necesario para recordar tu registro y preferencias. Con tu permiso, usamos estadísticas de visitas para mejorar los recursos. Puedes rechazarlas sin perder el acceso.</p>' +
+      '<p><a href="/politica-tratamiento-datos.html" target="_blank" rel="noopener">Política de tratamiento de datos</a></p>' +
+      '<div id="ia-cookie-custom" hidden>' +
+        '<p><label><input type="checkbox" checked disabled> Necesarias (siempre activas)</label></p>' +
+        '<p><label><input id="ia-cookie-stats" type="checkbox"> Estadísticas de visitas (Busuanzi)</label></p>' +
+        '<button type="button" data-c="save">Guardar preferencias</button>' +
+      '</div>' +
+      '<div id="ia-cookie-actions">' +
+        '<button type="button" data-c="yes">Aceptar todas</button>' +
+        '<button type="button" data-c="no">Rechazar opcionales</button>' +
+        '<button type="button" data-c="custom">Configurar cookies</button>' +
+      '</div>';
+    document.body.appendChild(panel);
+
+    var custom=panel.querySelector('#ia-cookie-custom');
+    var check=panel.querySelector('#ia-cookie-stats');
+
+    function open(){
+      choice=read();
+      panel.hidden=false;
+      custom.hidden=true;
+      check.checked=!!(choice&&choice.stats);
+    }
+    function close(){panel.hidden=true;}
+    function save(allowStats){
+      var previous=choice;
+      choice={stats:!!allowStats,date:Date.now()};
+      try{localStorage.setItem(key,JSON.stringify(choice));}catch(e){}
+      close();
+      if(isEntry&&previous&&previous.stats&&!choice.stats){
+        location.reload();
+        return;
+      }
+      loadStats();
+    }
+
+    panel.addEventListener('click',function(e){
+      var b=e.target.closest('button[data-c]');
+      if(!b)return;
+      switch(b.dataset.c){
+        case 'yes':save(true);break;
+        case 'no':save(false);break;
+        case 'custom':
+          custom.hidden=false;
+          check.checked=!!(choice&&choice.stats);
+          break;
+        case 'save':save(check.checked);break;
+      }
+    });
+
+    var policyLink=document.getElementById('ia-cookie-open-settings');
+    if(policyLink){
+      policyLink.addEventListener('click',function(e){
+        e.preventDefault();
+        open();
+      });
+    }
+
+    if(choice){
+      close();
+      loadStats();
+    }else if(isEntry){
+      open();
+    }else{
+      close();
+    }
+  }
+
+  window.addEventListener('storage',function(e){
+    if(e.key!==key)return;
+    var previous=parse(e.oldValue);
+    choice=parse(e.newValue);
+    if(isEntry&&previous&&previous.stats&&(!choice||!choice.stats)){
+      location.reload();
+      return;
+    }
+    loadStats();
+  });
+
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});
+  else init();
 })();
 
 /* Botones «Copiar prompt» de los recursos de la biblioteca: copian el texto del recuadro que tienen encima. */
