@@ -214,48 +214,46 @@ a[href^="https://iaenmiaula.com/sobre-mi/"]{display:none!important;visibility:hi
 
 
 <style>
-/* Presentación editorial de la revista digital en la página de registro. */
+/* Portada editorial de la revista digital. */
 #accessGate .gate-wrap{
-  max-width:820px;
-  padding:26px 22px 0;
-}
-#accessGate .aviso-talleres{
-  position:relative;
-  isolation:isolate;
-  box-sizing:border-box;
   width:100%;
-  max-width:760px;
-  margin:30px auto 24px;
-  padding:clamp(26px,5vw,44px);
-  overflow:hidden;
-  border:2px solid #000000;
-  border-radius:28px;
-  border-left:2px solid #000000;
-  background:#FFFFFF;
-  box-shadow:7px 7px 0 #4EC5C1;
+  max-width:1180px;
+  margin:0 auto;
+  padding:0 28px;
 }
-#accessGate .aviso-talleres>*{position:relative;z-index:1}
-#accessGate .aviso-talleres__logo-wrap{
+#accessGate .revista-layout{
+  display:grid;
+  grid-template-columns:minmax(0,1.08fr) minmax(360px,.92fr);
+  align-items:center;
+  gap:clamp(38px,6vw,82px);
+  width:100%;
+  margin:48px auto 54px;
+}
+#accessGate .revista-portada{
+  min-width:0;
+  padding:8px 0;
+}
+#accessGate .revista-logo-wrap{
   position:relative;
   display:flex;
   align-items:center;
   justify-content:center;
-  width:112px;
-  height:112px;
-  margin:0 0 18px 8px;
+  width:144px;
+  height:144px;
+  margin:0 0 28px 10px;
 }
-#accessGate .aviso-talleres__logo-wrap::before{
+#accessGate .revista-logo-wrap::before{
   content:"";
   position:absolute;
   z-index:0;
   left:0;
   bottom:0;
-  width:88px;
-  height:88px;
+  width:112px;
+  height:112px;
   border-radius:50%;
   background:#E5E338;
 }
-#accessGate .aviso-talleres__logo{
+#accessGate .revista-logo{
   position:relative;
   z-index:1;
   display:block;
@@ -263,63 +261,115 @@ a[href^="https://iaenmiaula.com/sobre-mi/"]{display:none!important;visibility:hi
   height:100%;
   object-fit:contain;
 }
-#accessGate .aviso-talleres__eyebrow{
+#accessGate .revista-eyebrow{
   display:inline-block;
-  margin:0 0 16px!important;
-  padding:7px 12px;
-  border:1.5px solid #000000;
-  border-radius:999px;
-  background:#E5E338;
-  font-size:12px!important;
-  letter-spacing:1.4px;
+  margin:0 0 16px;
+  padding:5px 0 5px 12px;
+  border-left:4px solid #4EC5C1;
+  color:#000000;
+  font:800 12px/1.4 Poppins,system-ui,sans-serif;
+  letter-spacing:1.8px;
+  text-transform:uppercase;
 }
-#accessGate .aviso-talleres h2{
+#accessGate .revista-titulo{
+  max-width:680px;
+  margin:0 0 22px;
+  color:#000000;
+  font:800 clamp(39px,4.7vw,58px)/1.04 Poppins,system-ui,sans-serif;
+  letter-spacing:-1.6px;
+}
+#accessGate .revista-destacado{
+  box-shadow:inset 0 -0.32em #E5E338;
+}
+#accessGate .revista-portada>p:not(.revista-eyebrow){
+  max-width:600px;
+  margin:0 0 15px;
+  color:#000000;
+  font:400 18px/1.65 Nunito,system-ui,sans-serif;
+}
+#accessGate .revista-form-card{
   position:relative;
-  max-width:620px;
-  margin:0 0 16px!important;
-  font-size:clamp(27px,4.5vw,36px)!important;
-  line-height:1.12;
+  min-width:0;
+  padding:30px clamp(22px,3vw,34px) 28px;
+  border:2px solid #000000;
+  border-top:8px solid #EC576B;
+  border-radius:24px;
+  background:#FFFFFF;
+  box-shadow:8px 8px 0 #4EC5C1;
 }
-#accessGate .aviso-talleres>p:not(.aviso-talleres__eyebrow){
-  max-width:650px;
-  margin-top:10px;
-  font-size:17px;
-  line-height:1.6;
+#accessGate .revista-form-card__intro{
+  margin:0 0 18px;
+  color:#000000;
+  font:700 18px/1.45 Poppins,system-ui,sans-serif;
 }
 #accessGate .aviso-talleres__formulario{
-  margin-top:24px;
-  padding-top:22px;
+  margin:0;
+  padding:20px 0 0;
   border-top:1.5px solid #000000;
+}
+#accessGate .aviso-talleres__formulario #subscribe-form,
+#accessGate .aviso-talleres__formulario .signup-form-content{gap:15px}
+#accessGate .aviso-talleres__formulario .control-label{font-size:15px}
+#accessGate .aviso-talleres__formulario input.form-control{
+  min-height:52px;
+  border-radius:12px;
+}
+#accessGate .aviso-talleres__formulario .checkbox label{font-size:13.5px}
+#accessGate .aviso-talleres__formulario input[type="submit"]{
+  min-height:54px;
+  margin-top:3px;
+  font-size:17px;
 }
 #accessGate footer{
   width:100%;
-  padding:0 22px 32px;
+  padding:0 28px 28px;
   font-size:13px;
 }
-#accessGate footer .wrap{
-  max-width:760px;
+#accessGate footer .wrap{max-width:1120px}
+@media(max-width:860px){
+  #accessGate .revista-layout{
+    grid-template-columns:minmax(0,1fr) minmax(320px,.9fr);
+    gap:32px;
+  }
+  #accessGate .revista-titulo{font-size:clamp(36px,5.5vw,48px)}
+  #accessGate .revista-portada>p:not(.revista-eyebrow){font-size:16.5px}
+  #accessGate .revista-logo-wrap{width:124px;height:124px;margin-bottom:22px}
+  #accessGate .revista-logo-wrap::before{width:98px;height:98px}
 }
-@media(max-width:600px){
-  #accessGate .gate-wrap{padding:18px 16px 0}
-  #accessGate .aviso-talleres{
-    margin:22px auto 20px;
-    padding:24px 19px;
-    border-radius:22px;
+@media(max-width:680px){
+  #accessGate .gate-wrap{padding:0 18px}
+  #accessGate .revista-layout{
+    grid-template-columns:1fr;
+    gap:28px;
+    margin:28px auto 34px;
+  }
+  #accessGate .revista-portada{padding:0}
+  #accessGate .revista-logo-wrap{width:106px;height:106px;margin:0 0 18px 6px}
+  #accessGate .revista-logo-wrap::before{width:84px;height:84px}
+  #accessGate .revista-eyebrow{margin-bottom:12px;font-size:10px;letter-spacing:1.4px}
+  #accessGate .revista-titulo{
+    margin-bottom:16px;
+    font-size:clamp(34px,9.2vw,44px);
+    letter-spacing:-.8px;
+    line-height:1.07;
+  }
+  #accessGate .revista-portada>p:not(.revista-eyebrow){font-size:16px;line-height:1.55;margin-bottom:12px}
+  #accessGate .revista-form-card{
+    padding:24px 19px 22px;
+    border-radius:20px;
     box-shadow:5px 5px 0 #4EC5C1;
   }
-  #accessGate .aviso-talleres__logo-wrap{width:96px;height:96px;margin:0 0 15px 5px}
-  #accessGate .aviso-talleres__logo-wrap::before{width:76px;height:76px}
-  #accessGate .aviso-talleres__eyebrow{margin-bottom:13px!important;padding:6px 10px;font-size:10px!important}
-  #accessGate .aviso-talleres h2{font-size:clamp(25px,7vw,30px)!important}
-  #accessGate .aviso-talleres>p:not(.aviso-talleres__eyebrow){font-size:15px}
-  #accessGate .aviso-talleres__formulario{margin-top:19px;padding-top:18px}
-  #accessGate footer{padding:0 16px 26px}
+  #accessGate .revista-form-card__intro{font-size:17px}
+  #accessGate .aviso-talleres__formulario{padding-top:17px}
+  #accessGate .aviso-talleres__formulario .checkbox label{font-size:13px}
+  #accessGate .aviso-talleres__formulario input[type="submit"]{font-size:16px}
+  #accessGate footer{padding:0 18px 24px}
 }
 </style>
 
 </head>
 <body>
-<div id="accessGate" class="access-gate" role="dialog" aria-modal="true" aria-labelledby="aviso-talleres-titulo">
+<div id="accessGate" class="access-gate" role="dialog" aria-modal="true" aria-labelledby="revista-titulo">
   <div class="ia-masthead" role="banner">
     <div class="ia-masthead__inner">
       <div class="ia-masthead__wordmark">IA en mi aula<span>IA PARA PROFESORES</span></div>
@@ -328,16 +378,19 @@ a[href^="https://iaenmiaula.com/sobre-mi/"]{display:none!important;visibility:hi
   </div>
   <div class="gate-wrap">
   
-  <section class="aviso-talleres" aria-labelledby="aviso-talleres-titulo">
-    <div class="aviso-talleres__logo-wrap">
-      <img class="aviso-talleres__logo" src="/img/logo-iaenmiaula-3200.webp" alt="Logo de IA en mi aula" width="2048" height="2048" decoding="async">
-    </div>
-    <p class="aviso-talleres__eyebrow">Novedades de IA en mi aula</p>
-    <h2 id="aviso-talleres-titulo">¿Quieres tener cada semana una idea de IA para llevar a tu aula?</h2>
-    <p>Cada semana te envío un correo breve, de unos 10 minutos de lectura, con lo que estoy probando de IA para preparar clases, crear actividades y adaptar materiales.</p>
-    <p>Ideas y recursos que puedes revisar, adaptar y poner en práctica con tus estudiantes. Así no tienes que buscar por dónde empezar: te lo comparto directamente en tu correo.</p>
-    <p>Déjame tu nombre y correo para recibir la revista digital.</p>
-    <div class="aviso-talleres__formulario">
+  <main class="revista-layout">
+    <section class="revista-portada" aria-labelledby="revista-titulo">
+      <div class="revista-logo-wrap">
+        <img class="revista-logo" src="/img/logo-iaenmiaula-3200.webp" alt="Logo de IA en mi aula" width="2048" height="2048" decoding="async">
+      </div>
+      <p class="revista-eyebrow">Novedades de IA en mi aula</p>
+      <h1 id="revista-titulo" class="revista-titulo">¿Quieres tener <span class="revista-destacado">cada semana</span> una idea de IA para llevar a tu aula?</h1>
+      <p>Cada semana te envío un correo breve, de unos 10 minutos de lectura, con lo que estoy probando de IA para preparar clases, crear actividades y adaptar materiales.</p>
+      <p>Ideas y recursos que puedes revisar, adaptar y poner en práctica con tus estudiantes. Así no tienes que buscar por dónde empezar: te lo comparto directamente en tu correo.</p>
+    </section>
+    <section class="revista-form-card" aria-label="Formulario de suscripción a la revista digital">
+      <p class="revista-form-card__intro">Déjame tu nombre y correo para recibir la revista digital.</p>
+          <div class="aviso-talleres__formulario">
       <form class="simple_form form form-vertical" id="subscribe-form" action="https://iaenmiaula.ipzmarketing.com/f/tTE5v6-cOLU" accept-charset="UTF-8" method="post">
         <input type="text" name="anotheremail" id="anotheremail" class="access-trap" tabindex="-1" autocomplete="new-password" aria-hidden="true">
         <div class="signup-form-content">
@@ -387,7 +440,8 @@ a[href^="https://iaenmiaula.com/sobre-mi/"]{display:none!important;visibility:hi
         </div>
       </form>
     </div>
-  </section>
+    </section>
+  </main>
   </div>
   <footer><div class="wrap"> · IA en mi aula. La IA de profe a profe. · <a href="/politica-tratamiento-datos.html">Política de Tratamiento de Datos Personales</a></div></footer>
 </div>
