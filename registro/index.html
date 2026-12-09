@@ -196,131 +196,12 @@ function rutaTrasRegistro(){
   @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 <link rel="stylesheet" href="/biblioteca/marca.css?v=neon-3">
+<link rel="stylesheet" href="/biblioteca/aviso.css?v=neon-4">
 <style>
 /* Formulario sin imagen de vista previa */
 .gate-hero{grid-template-columns:1fr;gap:0;max-width:680px;margin:0 auto}
 </style>
-<style>
-/* Formulario Mailrelay adaptable y con el botón de la marca */
-.mailrelay-embed,
-.mailrelay-embed #subscribe-form,
-.mailrelay-embed .signup-form-content{
-  width:100%;
-  max-width:100%;
-  min-width:0;
-  box-sizing:border-box;
-}
-.mailrelay-embed #subscribe-form,
-.mailrelay-embed #subscribe-form *{box-sizing:border-box}
-.mailrelay-embed #subscribe-form{margin:0}
-.mailrelay-embed .mailrelay-field{width:100%;min-width:0}
-.mailrelay-embed #subscribe-form .form-group{margin:0 0 16px}
-.mailrelay-embed #subscribe-form .control-label{
-  display:block;
-  margin:0 0 6px;
-  color:#000000;
-  font:700 16px/1.4 var(--texto);
-}
-.mailrelay-embed #subscribe-form input.form-control{
-  display:block;
-  width:100%;
-  max-width:100%;
-  min-width:0;
-  padding:14px 16px;
-  border:1px solid #000000;
-  border-radius:10px;
-  background:#FFFFFF;
-  color:#000000;
-  font:600 17px/1.4 var(--texto);
-}
-.mailrelay-embed #subscribe-form input.form-control::placeholder{color:#4EC5C1;opacity:1}
-.mailrelay-embed #subscribe-form .checkbox{margin:0}
-.mailrelay-embed #subscribe-form .checkbox label{
-  display:flex;
-  align-items:flex-start;
-  gap:9px;
-  color:#000000;
-  font:400 14px/1.5 var(--texto);
-}
-.mailrelay-embed #subscribe-form .checkbox input[type="checkbox"]{
-  flex:0 0 16px;
-  width:16px;
-  height:16px;
-  margin:3px 0 0;
-  accent-color:#000000;
-}
-.mailrelay-embed #subscribe-form .custom-text-wrapper{
-  margin:0 0 16px;
-  color:#000000;
-  font:400 14px/1.5 var(--texto);
-}
-.mailrelay-embed #subscribe-form .custom-text-wrapper a{
-  color:#000000;
-  text-decoration-color:#4EC5C1;
-  text-underline-offset:3px;
-}
-.mailrelay-embed #subscribe-form .submit-wrapper{width:100%;margin-top:4px}
-.mailrelay-embed #subscribe-form input[type="submit"]{
-  display:block;
-  width:100%;
-  max-width:none;
-  min-width:0;
-  padding:15px 20px;
-  border:0;
-  border-radius:999px;
-  background:#EC576B;
-  color:#FFFFFF;
-  font:800 20px/1.25 var(--titulos);
-  white-space:normal;
-  overflow-wrap:anywhere;
-  cursor:pointer;
-  box-shadow:none;
-}
-.mailrelay-embed #subscribe-form input[type="submit"]:hover{background:#EC576B}
-.mailrelay-embed #subscribe-form input[type="submit"]:focus-visible{outline:3px solid #4EC5C1;outline-offset:2px}
-@media(max-width:760px){
-  .mailrelay-embed,
-  .mailrelay-embed #subscribe-form,
-  .mailrelay-embed .signup-form-content{width:100%;max-width:100%;min-width:0}
-  .mailrelay-embed #subscribe-form input[type="submit"]{width:100%;padding:15px 16px;font-size:18px}
-}
-</style>
 
-<style>
-/* Firma visual del formulario: logo sobre el círculo lima de la marca */
-.gate-logo-wrap{
-  position:relative;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  width:130px;
-  height:124px;
-  margin:0 auto 12px;
-}
-.gate-logo-wrap::before{
-  content:"";
-  position:absolute;
-  width:112px;
-  height:112px;
-  left:calc(50% - 45px);
-  top:7px;
-  border-radius:50%;
-  background:#E5E338;
-}
-.gate-logo{
-  position:relative;
-  z-index:1;
-  display:block;
-  width:102px;
-  height:102px;
-  object-fit:contain;
-}
-@media(max-width:760px){
-  .gate-logo-wrap{width:118px;height:112px;margin-bottom:10px}
-  .gate-logo-wrap::before{width:100px;height:100px;left:calc(50% - 40px);top:6px}
-  .gate-logo{width:92px;height:92px}
-}
-</style>
   <link rel="stylesheet" href="/biblioteca/interacciones.css?v=neon-2">
 
 <style>
@@ -330,36 +211,19 @@ a[href="/sobre-mi/"],
 a[href^="https://iaenmiaula.com/sobre-mi/"]{display:none!important;visibility:hidden!important}
 </style>
 
-<style>
-/* El contenedor exterior del formulario queda sin marco ni sombra. */
-#accessCard.access-card{
-  background:transparent;
-  border:0;
-  border-radius:0;
-  box-shadow:none;
-}
-</style>
 
 </head>
 <body>
 <div id="accessGate" class="access-gate" role="dialog" aria-modal="true" aria-labelledby="accessTitle">
   <div class="gate-wrap">
   
-  <div class="gate-hero">
-    <div class="gate-logo-wrap">
-      <img class="gate-logo" src="/img/logo-iaenmiaula.png?v=logo-c" alt="Logo de IA en mi aula" width="320" height="320" decoding="async">
-    </div>
-    <div>
-      <p class="gate-kicker">Hola, profe</p>
-      <h1 id="accessTitle" class="gate-h1">Te doy la bienvenida a la revista digital <span class="subr">IA en mi aula
-        <svg viewBox="0 0 300 14" preserveAspectRatio="none" aria-hidden="true"><path d="M3 9 C 30 2, 55 13, 85 7 S 140 3, 170 8 S 235 12, 297 5" fill="none" stroke="#EC576B" stroke-width="4" stroke-linecap="round"/></svg>
-      </span></h1>
-      <p class="gate-texto">Aquí ponemos la IA al alcance de todos los profes: te la presentamos fácil de usar y sin tecnicismos, para que prepares mejores clases en menos tiempo y recuperes tu domingo.</p>
-    </div>
-
-  </div>
-  <section class="access-card" id="accessCard">
-    <div class="mailrelay-embed">
+  <section class="aviso-talleres" aria-labelledby="aviso-talleres-titulo">
+    <p class="aviso-talleres__eyebrow">Novedades de IA en mi aula</p>
+    <h2 id="aviso-talleres-titulo">¿Quieres tener cada semana una idea de IA para llevar a tu aula?</h2>
+    <p>Cada semana te envío un correo breve, de unos 10 minutos de lectura, con lo que estoy probando de IA para preparar clases, crear actividades y adaptar materiales.</p>
+    <p>Ideas y recursos que puedes revisar, adaptar y poner en práctica con tus estudiantes. Así no tienes que buscar por dónde empezar: te lo comparto directamente en tu correo.</p>
+    <p>Déjame tu nombre y correo para recibir la revista digital.</p>
+    <div class="aviso-talleres__formulario">
       <form class="simple_form form form-vertical" id="subscribe-form" action="https://iaenmiaula.ipzmarketing.com/f/tTE5v6-cOLU" accept-charset="UTF-8" method="post">
         <input type="text" name="anotheremail" id="anotheremail" class="access-trap" tabindex="-1" autocomplete="new-password" aria-hidden="true">
         <div class="signup-form-content">
@@ -409,9 +273,9 @@ a[href^="https://iaenmiaula.com/sobre-mi/"]{display:none!important;visibility:hi
         </div>
       </form>
     </div>
-    <p class="access-foot">IA en mi aula. La IA de profe a profe.</p>
   </section>
   </div>
+  <footer><div class="wrap"> · IA en mi aula. La IA de profe a profe. · <a href="/politica-tratamiento-datos.html">Política de Tratamiento de Datos Personales</a></div></footer>
 </div>
 <script>
 (function(){
