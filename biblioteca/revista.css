@@ -1,0 +1,155 @@
+/* IA en mi aula · Diseño de revista digital (común a toda la web).
+   Paleta «Contraste vibrante»: negro, aguamarina, lima y rosa sobre blanco; solo colores sólidos.
+   Poppins (títulos) y Nunito (texto). Todo va bajo html.rv, que pone /biblioteca/revista.js,
+   así el formulario incrustado en el muro de registro no cambia. */
+
+/* ---------- Cabecera de revista ---------- */
+html.rv .ia-masthead.rv-cabecera{
+  position:relative;top:auto;z-index:5;
+  padding:0;background:#FFFFFF;
+  border-bottom:6px solid #000000;
+  box-shadow:0 4px 0 #FFFFFF,0 6px 0 #000000;
+  margin-bottom:6px;
+}
+html.rv .rv-franja{border-bottom:1px solid #000000}
+html.rv .rv-franja__in{
+  width:min(1180px,calc(100% - 48px));margin:0 auto;
+  display:flex;justify-content:space-between;align-items:center;gap:16px;
+  padding:9px 0;
+  font:800 12px/1.2 'Nunito',system-ui,sans-serif;letter-spacing:2.2px;text-transform:uppercase;color:#000000;
+}
+html.rv .rv-franja__der{display:inline-flex;align-items:center;gap:8px}
+html.rv .rv-franja__der::before{content:"";width:10px;height:10px;border-radius:50%;background:#EC576B;border:1.5px solid #000000}
+html.rv .rv-nombre{
+  display:flex;align-items:center;justify-content:center;gap:18px;
+  padding:22px 24px 18px;color:#000000;
+}
+html.rv .rv-nombre__logo{position:relative;display:block;width:64px;height:64px;flex:none}
+html.rv .rv-nombre__logo::before{
+  content:"";position:absolute;width:54px;height:54px;border-radius:50%;
+  background:#E5E338;left:-12px;bottom:-10px;z-index:0;
+}
+html.rv .rv-nombre__logo img{position:relative;z-index:1;display:block;width:64px;height:64px;border-radius:14px}
+html.rv .rv-nombre__txt{
+  display:flex;flex-direction:column;
+  font:800 clamp(30px,4.6vw,52px)/1 'Poppins',system-ui,sans-serif;letter-spacing:-1.6px;
+}
+html.rv .rv-nombre__txt small{
+  margin-top:8px;font:800 12px/1.2 'Nunito',system-ui,sans-serif;letter-spacing:4px;text-transform:uppercase;
+}
+@media(max-width:620px){
+  html.rv .rv-franja__in{width:calc(100% - 28px);font-size:10px;letter-spacing:1.3px;padding:7px 0;white-space:nowrap}
+  html.rv .rv-largo{display:none}
+  html.rv .rv-nombre{gap:12px;padding:14px 14px 12px;justify-content:flex-start}
+  html.rv .rv-nombre__logo,html.rv .rv-nombre__logo img{width:44px;height:44px}
+  html.rv .rv-nombre__logo img{border-radius:10px}
+  html.rv .rv-nombre__logo::before{width:38px;height:38px;left:-8px;bottom:-7px}
+  html.rv .rv-nombre__txt{font-size:30px;letter-spacing:-1px}
+  html.rv .rv-nombre__txt small{margin-top:5px;font-size:9px;letter-spacing:2.6px}
+  html.rv .ia-masthead.rv-cabecera{border-bottom-width:4px;box-shadow:0 3px 0 #FFFFFF,0 4px 0 #000000}
+}
+
+/* ---------- Apertura de la entrada ---------- */
+html.rv body.contenido-registro header{padding:34px 0 30px;border-bottom:2px solid #000000;margin-bottom:38px}
+html.rv header .top.rv-vacio{display:none}
+html.rv header .hero{margin-top:0;gap:44px;grid-template-columns:1.35fr 1fr}
+html.rv header .kicker{
+  display:inline-block;margin:0 0 18px;padding:5px 12px;
+  background:#E5E338;border:2px solid #000000;border-radius:8px;
+  font:800 13px/1.3 'Nunito',system-ui,sans-serif;letter-spacing:1.6px;text-transform:uppercase;color:#000000;
+}
+html.rv header h1{font-size:clamp(36px,5.6vw,60px);line-height:1.04;letter-spacing:-1.6px;margin-bottom:18px}
+html.rv header .lead{
+  font:400 clamp(19px,2vw,22px)/1.5 'Nunito',system-ui,sans-serif;color:#000000;
+  max-width:600px;margin-top:20px;padding-left:16px;border-left:4px solid #4EC5C1;
+}
+html.rv .rv-firma{
+  display:flex;align-items:center;gap:10px;margin:24px 0 0;padding-top:14px;
+  border-top:1px solid #000000;max-width:600px;
+  font:700 14px/1.4 'Nunito',system-ui,sans-serif;letter-spacing:.6px;text-transform:uppercase;color:#000000;
+}
+html.rv .rv-firma__punto{flex:none;width:12px;height:12px;border-radius:50%;background:#4EC5C1;border:1.5px solid #000000}
+
+/* Portada de la entrada: marco con sombra aguamarina y la firma de la marca (círculo rosa). */
+html.rv header .robi.portada{position:relative;isolation:isolate}
+html.rv header .robi.portada::before{
+  content:"";position:absolute;z-index:-1;border-radius:50%;background:#EC576B;
+  width:42%;aspect-ratio:1;right:-6%;top:-12%;
+}
+html.rv header .robi.portada>img:first-child{
+  border:2px solid #000000;border-radius:24px;box-shadow:8px 8px 0 #4EC5C1;background:#FFFFFF;
+}
+@media(max-width:860px){
+  html.rv header .hero{grid-template-columns:1fr;gap:26px}
+  html.rv header .robi.portada{order:2;width:calc(100% - 10px)}
+  html.rv header .robi.portada::before{width:34%;right:-3%;top:-8%}
+}
+@media(max-width:620px){
+  html.rv body.contenido-registro header{padding:24px 0 26px;margin-bottom:28px}
+  html.rv header h1{letter-spacing:-1px}
+  html.rv header .kicker{font-size:11px;letter-spacing:1.2px;margin-bottom:14px}
+  html.rv .rv-firma{font-size:12px}
+}
+
+/* ---------- Cuerpo ---------- */
+/* Letra capital en el primer párrafo, como en una revista. */
+html.rv body.contenido-registro main > .bloque:first-child h2 + p::first-letter{
+  float:left;margin:6px 12px 0 0;padding:6px 12px 4px;
+  font:800 52px/0.9 'Poppins',system-ui,sans-serif;color:#000000;
+  background:#E5E338;border:2px solid #000000;border-radius:12px;
+}
+/* Etiquetas de sección con filete. */
+html.rv main .label{
+  display:flex;align-items:center;gap:12px;
+  font:800 12.5px/1.3 'Nunito',system-ui,sans-serif;letter-spacing:2px;text-transform:uppercase;
+}
+html.rv main .label::after{content:"";flex:1;height:2px;background:#000000}
+html.rv main .bloque h2{letter-spacing:-.8px;line-height:1.12}
+html.rv main .bloque > p,html.rv main .card .uso{line-height:1.7}
+
+/* Frases destacadas como cita de revista. */
+html.rv main .frase{
+  border-left:0!important;position:relative;padding:18px 0 18px 64px!important;
+  font-family:'Poppins',system-ui,sans-serif;font-weight:600;font-size:clamp(19px,2.2vw,24px);line-height:1.35;
+}
+html.rv main .frase::before{
+  content:"“";position:absolute;left:0;top:6px;width:48px;height:48px;border-radius:50%;
+  background:#EC576B;border:2px solid #000000;color:#000000;
+  font:800 42px/62px 'Poppins',system-ui,sans-serif;text-align:center;
+}
+
+/* ---------- Pie de revista ---------- */
+html.rv footer.rv-pie{
+  margin-top:56px;padding:0 0 90px;text-align:left;
+  border-top:6px solid #000000;box-shadow:0 -4px 0 #FFFFFF,0 -6px 0 #000000;
+}
+html.rv .rv-pie__in{
+  max-width:1180px;margin:0 auto;padding:28px 22px 0;
+  display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;
+}
+html.rv .rv-pie__marca{display:flex;align-items:center;gap:14px;color:#000000}
+html.rv .rv-pie__marca img{width:48px;height:48px;border-radius:12px}
+html.rv .rv-pie__marca strong{display:block;font:800 22px/1.1 'Poppins',system-ui,sans-serif;letter-spacing:-.6px}
+html.rv .rv-pie__marca span{display:block;margin-top:4px;font:400 15px/1.4 'Nunito',system-ui,sans-serif}
+html.rv .rv-pie__enlaces{display:flex;gap:10px 22px;flex-wrap:wrap}
+html.rv .rv-pie__enlaces a{font:700 14px/1.4 'Nunito',system-ui,sans-serif;color:#000000}
+@media(max-width:620px){
+  html.rv .rv-pie__in{flex-direction:column;align-items:flex-start;padding-top:22px}
+  html.rv .rv-pie__enlaces{flex-direction:column}
+}
+
+/* ---------- Barra de lectura ---------- */
+html.rv .rv-progreso{
+  position:fixed;left:0;top:0;z-index:10000;width:100%;height:5px;
+  background:#4EC5C1;transform-origin:0 50%;transform:scaleX(0);pointer-events:none;
+}
+
+@media print{
+  html.rv .rv-franja,html.rv .rv-progreso,html.rv .rv-pie__enlaces{display:none}
+  html.rv header .robi.portada::before{display:none}
+  html.rv header .robi.portada>img:first-child{box-shadow:none}
+}
+
+/* ---------- Portada de la revista (formulario de registro) ---------- */
+/* El logo ya está en la cabecera: no se repite. */
+html.rv #accessGate .revista-logo-wrap{display:none}
