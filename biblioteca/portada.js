@@ -22,16 +22,28 @@
     piezas.forEach(function(p){p.classList.add('pt-aparece');obs.observe(p);});
   }
 
-  /* Todas las entradas: de 6 en 6 al bajar (todas siguen en el HTML para Google). */
+  /* Todas las entradas: de 6 en 6 al bajar (todas siguen en el HTML para Google).
+     El buscador encuentra también las entradas ocultas de la portada (data-oculta). */
   var tarjetas=[].slice.call(document.querySelectorAll('.pt-rejilla--todas .pt-tarjeta'));
   var boton=document.querySelector('.pt-mas__btn');
-  var filtro='';
+  var buscador=document.getElementById('pt-buscar');
+  var vacio=document.querySelector('.pt-buscador__vacio');
+  var filtro='',consulta='';
   var mostradas=TANDA;
+  function normal(t){return (t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');}
+  tarjetas.forEach(function(t){t._txt=normal(t.textContent);});
   function pintar(){
-    var lista=tarjetas.filter(function(t){return !filtro||t.getAttribute('data-seccion')===filtro;});
-    tarjetas.forEach(function(t){t.hidden=true;});
-    lista.forEach(function(t,i){t.hidden=i>=mostradas;});
-    if(boton)boton.hidden=lista.length<=mostradas;
+    var palabras=normal(consulta).split(/\s+/).filter(Boolean);
+    var lista=tarjetas.filter(function(t){
+      if(filtro&&t.getAttribute('data-seccion')!==filtro)return false;
+      if(!palabras.length)return !t.hasAttribute('data-oculta');
+      return palabras.every(function(p){return t._txt.indexOf(p)>-1;});
+    });
+    var limite=palabras.length?lista.length:mostradas;
+    tarjetas.forEach(function(t){t.hidden=true;t.classList.add('pt-visible');});
+    lista.forEach(function(t,i){t.hidden=i>=limite;});
+    if(boton)boton.hidden=lista.length<=limite;
+    if(vacio)vacio.hidden=!(palabras.length&&!lista.length);
   }
   function mas(){mostradas+=TANDA;pintar();}
   if(boton){
@@ -40,6 +52,7 @@
       if(es[0].isIntersecting&&!boton.hidden)mas();
     },{rootMargin:'0px 0px 300px 0px'}).observe(boton.parentNode);
   }
+  if(buscador)buscador.addEventListener('input',function(){consulta=buscador.value;pintar();});
   var botones=document.querySelectorAll('.pt-filtro');
   botones.forEach(function(b){
     b.addEventListener('click',function(){

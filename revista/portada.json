@@ -1,25 +1,87 @@
 {
   "_ayuda": "Configuración de la portada (iaenmiaula.com). Toda carpeta r/<id>/ con entrada aparece sola, de la más nueva a la más vieja. Aquí solo se eligen secciones, textos cortos y las listas «Empieza aquí» e «Imprescindibles». Después de publicar o cambiar una entrada: python3 herramientas/portada.py",
-  "excluir": ["b6w2r8k5", "t5k8p3w6"],
-  "secciones": ["Planificación", "Materiales", "Herramientas", "IA con criterio", "Empieza aquí"],
+  "excluir": [
+    "b6w2r8k5",
+    "t5k8p3w6"
+  ],
+  "secciones": [
+    "Planificación",
+    "Materiales",
+    "Herramientas",
+    "IA con criterio",
+    "Empieza aquí"
+  ],
   "entradas": {
-    "q8m4v2n7": {"seccion": "Herramientas", "resumen": "99 palabras clave para orientar la cámara, el encuadre, la luz y el estilo de tus imágenes."},
-    "x4c9m2f7": {"seccion": "Planificación", "resumen": "El prompt que te dice los 3 errores más comunes de cualquier tema y cómo evitarlos."},
-    "c2v7m9q4": {"seccion": "Materiales", "resumen": "Crea tu guía de estilo y tu guía de ilustraciones, y haz presentaciones de clase que se ven tuyas."},
-    "g4x9r2k7": {"seccion": "IA con criterio", "resumen": "5 prompts y una conversación de dos minutos para revisarlo con tus ojos de profe."},
-    "n3q7v5c9": {"seccion": "Planificación", "titulo": "Kit de domingo: 25 prompts para preparar tu semana de clases", "resumen": "Objetivos, actividades y materiales de toda tu semana, organizados en una tabla en 1 hora."},
-    "p8v3n6t2": {"seccion": "Empieza aquí", "resumen": "Lo que me hacía perder tiempo al preparar clases con IA y el prompt que lo evita."},
-    "k7m2q9x4": {"seccion": "Planificación", "resumen": "Plan, inicio y cierre, explicación, actividades, hoja de apoyo y ticket de salida."},
-    "h9f4x2m8": {"seccion": "Empieza aquí", "resumen": "Crea tu mapa de clase y úsalo antes de cualquier prompt para que la IA conozca a tu grupo."},
-    "w8n3f6p2": {"seccion": "Empieza aquí", "resumen": "Los 4 datos que necesita la IA para prepararte una clase, con los prompts listos para copiar."}
+    "q8m4v2n7": {
+      "seccion": "Herramientas",
+      "resumen": "99 palabras clave para orientar la cámara, el encuadre, la luz y el estilo de tus imágenes."
+    },
+    "x4c9m2f7": {
+      "seccion": "Planificación",
+      "resumen": "El prompt que te dice los 3 errores más comunes de cualquier tema y cómo evitarlos."
+    },
+    "c2v7m9q4": {
+      "seccion": "Materiales",
+      "resumen": "Crea tu guía de estilo y tu guía de ilustraciones, y haz presentaciones de clase que se ven tuyas."
+    },
+    "g4x9r2k7": {
+      "seccion": "IA con criterio",
+      "resumen": "5 prompts y una conversación de dos minutos para revisarlo con tus ojos de profe."
+    },
+    "n3q7v5c9": {
+      "seccion": "Planificación",
+      "titulo": "Kit de domingo: 25 prompts para preparar tu semana de clases",
+      "resumen": "Objetivos, actividades y materiales de toda tu semana, organizados en una tabla en 1 hora."
+    },
+    "p8v3n6t2": {
+      "seccion": "Empieza aquí",
+      "resumen": "Lo que me hacía perder tiempo al preparar clases con IA y el prompt que lo evita."
+    },
+    "k7m2q9x4": {
+      "seccion": "Planificación",
+      "resumen": "Plan, inicio y cierre, explicación, actividades, hoja de apoyo y ticket de salida."
+    },
+    "h9f4x2m8": {
+      "seccion": "Empieza aquí",
+      "resumen": "Crea tu mapa de clase y úsalo antes de cualquier prompt para que la IA conozca a tu grupo."
+    },
+    "w8n3f6p2": {
+      "seccion": "Empieza aquí",
+      "resumen": "Los 4 datos que necesita la IA para prepararte una clase, con los prompts listos para copiar."
+    }
   },
   "extra": [
-    {"id": "sobre-mi", "url": "/sobre-mi/", "archivo": "sobre-mi/index.html", "titulo": "Por qué nació IA en mi aula", "seccion": "Sobre mí", "imagen": "/img/profe.jpg", "resumen": "Quién soy y las reglas sencillas con las que uso la IA en mis clases."}
+    {
+      "id": "sobre-mi",
+      "url": "/sobre-mi/",
+      "archivo": "sobre-mi/index.html",
+      "titulo": "Por qué nació IA en mi aula",
+      "seccion": "Sobre mí",
+      "imagen": "/img/profe.jpg",
+      "resumen": "Quién soy y las reglas sencillas con las que uso la IA en mis clases."
+    }
   ],
   "empieza_aqui": [
-    {"id": "w8n3f6p2", "paso": "Tus primeros prompts, aunque nunca hayas usado la IA."},
-    {"id": "h9f4x2m8", "paso": "Tu mapa de clase: el contexto que hace que la IA conozca a tu grupo."},
-    {"id": "k7m2q9x4", "paso": "Tu primera clase completa, de principio a fin."}
+    {
+      "id": "w8n3f6p2",
+      "paso": "Tus primeros prompts, aunque nunca hayas usado la IA."
+    },
+    {
+      "id": "h9f4x2m8",
+      "paso": "Tu mapa de clase: el contexto que hace que la IA conozca a tu grupo."
+    },
+    {
+      "id": "k7m2q9x4",
+      "paso": "Tu primera clase completa, de principio a fin."
+    }
   ],
-  "imprescindibles": ["n3q7v5c9", "x4c9m2f7", "g4x9r2k7"]
+  "imprescindibles": [
+    "n3q7v5c9",
+    "x4c9m2f7",
+    "g4x9r2k7"
+  ],
+  "ocultas": [
+    "q8m4v2n7"
+  ],
+  "_ayuda_ocultas": "Entradas que no salen en la portada (ni en las relacionadas), pero sí aparecen en el buscador de la portada."
 }
