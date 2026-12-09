@@ -10,8 +10,8 @@
 /* Consentimiento: aviso en entradas y cambios desde la política de privacidad. */
 (function(){
   'use strict';
-  var path=location.pathname.replace(/index\\.html$/,'');
-  var isEntry=/^\\/r\\/[a-z0-9]{8}\\/?$/.test(path);
+  var path=location.pathname.replace(/index\.html$/,'');
+  var isEntry=/^\/r\/[a-z0-9]{8}\/?$/.test(path);
   var isPolicy=path==='/politica-tratamiento-datos.html';
   if(window.top!==window||(!isEntry&&!isPolicy)||window.__iaCookieConsent)return;
   window.__iaCookieConsent=true;
