@@ -319,7 +319,40 @@ function publicarEnGitHub_(draft) {
     "Publicar entrada: " + draft.title, true);
 
   actualizarPortada_(draft.title, description, slug, imagePaths.length ? imagePaths[0] : "");
+  actualizarFeed_(draft, slug, description);
   return PUB_CONFIG.SITE_URL + "/r/" + slug + "/";
+}
+
+
+/** Mantiene actualizado el RSS cuando se aprueba y publica una entrada nueva. */
+function actualizarFeed_(draft, slug, description) {
+  var file = githubGetFile_("feed.xml");
+  var url = PUB_CONFIG.SITE_URL + "/r/" + slug + "/";
+  var guid = "<guid isPermaLink=\"true\">" + escapeHtml_(url) + "</guid>";
+  if (file.content.indexOf(guid) !== -1) return;
+
+  var published = new Date(draft.createdAt);
+  var item = [
+    "    <item>",
+    "      <title>" + escapeHtml_(draft.title) + "</title>",
+    "      <link>" + escapeHtml_(url) + "</link>",
+    "      " + guid,
+    "      <pubDate>" + published.toUTCString() + "</pubDate>",
+    "      <description>" + escapeHtml_(description) + "</description>",
+    "      <category>IA para profesores</category>",
+    "    </item>"
+  ].join("\\n");
+
+  var now = new Date().toUTCString();
+  var updated = file.content.replace(/<lastBuildDate>[\\s\\S]*?<\\/lastBuildDate>/,
+    "<lastBuildDate>" + now + "</lastBuildDate>");
+  var firstItem = updated.indexOf("    <item>");
+  if (firstItem === -1) throw new Error("No se encontró el punto de inserción en feed.xml.");
+  updated = updated.slice(0, firstItem) + item + "\\n" + updated.slice(firstItem);
+
+  githubPutFile_("feed.xml",
+    Utilities.base64Encode(Utilities.newBlob(updated, "application/rss+xml", "feed.xml").getBytes()),
+    "Actualizar feed RSS: " + draft.title, true);
 }
 
 /** Añade la nueva entrada a la portada sin reemplazar el contenido existente. */
@@ -403,6 +436,7 @@ function buildArticleHtml_(draft, slug, description, imagePaths) {
     '<meta name="robots" content="noindex, nofollow"><title>' + escapeHtml_(draft.title) + ' · IA en mi aula</title>' +
     '<meta name="description" content="' + escapeHtml_(description) + '">' +
     '<link rel="canonical" href="' + PUB_CONFIG.SITE_URL + '/r/' + slug + '/">' +
+    '<link rel="alternate" type="application/rss+xml" title="IA en mi aula · Revista digital" href="' + PUB_CONFIG.SITE_URL + '/feed.xml">' +
     '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>' +
     '<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">' +
     '<link rel="stylesheet" href="/biblioteca/entrada.css?v=neon-2"><link rel="stylesheet" href="/biblioteca/aviso.css?v=revista-5">' +
