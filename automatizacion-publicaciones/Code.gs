@@ -405,7 +405,7 @@ function buildArticleHtml_(draft, slug, description, imagePaths) {
     '<link rel="canonical" href="' + PUB_CONFIG.SITE_URL + '/r/' + slug + '/">' +
     '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>' +
     '<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">' +
-    '<link rel="stylesheet" href="/biblioteca/entrada.css?v=neon-2"><link rel="stylesheet" href="/biblioteca/aviso.css?v=contraste-2">' +
+    '<link rel="stylesheet" href="/biblioteca/entrada.css?v=neon-2"><link rel="stylesheet" href="/biblioteca/aviso.css?v=revista-5">' +
     '<link rel="stylesheet" href="/biblioteca/marca.css?v=neon-3"><link rel="stylesheet" href="/biblioteca/cabecera.css?v=3"><link rel="stylesheet" href="/biblioteca/interacciones.css?v=neon-2">' +
     (firstImage ? '<meta property="og:image" content="' + escapeHtml_(firstImage) + '"><meta name="twitter:image" content="' + escapeHtml_(firstImage) + '">' : '') +
     '<script type="application/ld+json">' + jsonLd + '</script>' +
@@ -416,7 +416,7 @@ function buildArticleHtml_(draft, slug, description, imagePaths) {
     '</div></div></header><main class="wrap"><section class="bloque" aria-label="Contenido de la publicación">' +
     '<p class="label">Publicación</p>' + content + extraImages +
     '</section></main><footer><p>IA en mi aula. La IA de profe a profe.</p></footer></div>' +
-    '<script src="/biblioteca/entrada.js?v=revista-4"></script></body></html>';
+    '<script src="/biblioteca/entrada.js?v=revista-5"></script></body></html>';
 }
 
 /** Convierte texto plano en HTML seguro con párrafos, títulos, listas y enlaces. */
