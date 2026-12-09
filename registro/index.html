@@ -235,17 +235,33 @@ a[href^="https://iaenmiaula.com/sobre-mi/"]{display:none!important;visibility:hi
   box-shadow:7px 7px 0 #4EC5C1;
 }
 #accessGate .aviso-talleres>*{position:relative;z-index:1}
-#accessGate .aviso-talleres::before{
+#accessGate .aviso-talleres__logo-wrap{
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:112px;
+  height:112px;
+  margin:0 0 18px 8px;
+}
+#accessGate .aviso-talleres__logo-wrap::before{
   content:"";
   position:absolute;
   z-index:0;
-  pointer-events:none;
-  top:-42px;
-  right:-26px;
-  width:132px;
-  height:132px;
+  left:0;
+  bottom:0;
+  width:88px;
+  height:88px;
   border-radius:50%;
   background:#E5E338;
+}
+#accessGate .aviso-talleres__logo{
+  position:relative;
+  z-index:1;
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:contain;
 }
 #accessGate .aviso-talleres__eyebrow{
   display:inline-block;
@@ -291,7 +307,8 @@ a[href^="https://iaenmiaula.com/sobre-mi/"]{display:none!important;visibility:hi
     border-radius:22px;
     box-shadow:5px 5px 0 #4EC5C1;
   }
-  #accessGate .aviso-talleres::before{width:92px;height:92px;top:-34px;right:-24px}
+  #accessGate .aviso-talleres__logo-wrap{width:96px;height:96px;margin:0 0 15px 5px}
+  #accessGate .aviso-talleres__logo-wrap::before{width:76px;height:76px}
   #accessGate .aviso-talleres__eyebrow{margin-bottom:13px!important;padding:6px 10px;font-size:10px!important}
   #accessGate .aviso-talleres h2{font-size:clamp(25px,7vw,30px)!important}
   #accessGate .aviso-talleres>p:not(.aviso-talleres__eyebrow){font-size:15px}
@@ -312,6 +329,9 @@ a[href^="https://iaenmiaula.com/sobre-mi/"]{display:none!important;visibility:hi
   <div class="gate-wrap">
   
   <section class="aviso-talleres" aria-labelledby="aviso-talleres-titulo">
+    <div class="aviso-talleres__logo-wrap">
+      <img class="aviso-talleres__logo" src="/img/logo-iaenmiaula-3200.webp" alt="Logo de IA en mi aula" width="2048" height="2048" decoding="async">
+    </div>
     <p class="aviso-talleres__eyebrow">Novedades de IA en mi aula</p>
     <h2 id="aviso-talleres-titulo">¿Quieres tener cada semana una idea de IA para llevar a tu aula?</h2>
     <p>Cada semana te envío un correo breve, de unos 10 minutos de lectura, con lo que estoy probando de IA para preparar clases, crear actividades y adaptar materiales.</p>
