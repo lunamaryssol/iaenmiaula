@@ -176,7 +176,7 @@
    El muro de cada recurso mantiene su identificador de destino y exige registro en el navegador. */
 /* Cierre editorial común para todos los recursos: seguridad y captación de la revista digital. */
 (function(){
-  if(!/^\\/r\\/[a-z0-9]{8}\\/(?:index\\.html)?$/.test(location.pathname))return;
+  if(!/^[/]r[/][a-z0-9]{8}[/](?:index[.]html)?$/.test(location.pathname))return;
   if(document.getElementById('cierre-editorial-recurso'))return;
   if(!document.querySelector('link[href="/biblioteca/aviso.css?v=revista-5"]')){
     var css=document.createElement('link');
