@@ -167,7 +167,7 @@ html.con-muro .cierre-editorial-recurso{pointer-events:none;user-select:none}
 /* Avisos de seguridad en dos líneas compactas, sin tarjeta ni marco. */
 .cierre-editorial-recurso .reglas-comunes{
   width:100%;
-  margin:0 0 8px!important;
+  margin:0 0 14px!important;
   padding:0!important;
   border:0!important;
   border-radius:0!important;
