@@ -178,9 +178,9 @@
 (function(){
   if(!/^\/r\/[a-z0-9]{8}\/(?:index\.html)?$/.test(location.pathname))return;
   if(document.getElementById('cierre-editorial-recurso'))return;
-  if(!document.querySelector('link[href="/biblioteca/aviso.css?v=revista-3"]')){
+  if(!document.querySelector('link[href="/biblioteca/aviso.css?v=revista-4"]')){
     var css=document.createElement('link');
-    css.rel='stylesheet';css.href='/biblioteca/aviso.css?v=revista-3';
+    css.rel='stylesheet';css.href='/biblioteca/aviso.css?v=revista-4';
     document.head.appendChild(css);
   }
   var cierre=document.createElement('div');
