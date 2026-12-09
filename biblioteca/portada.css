@@ -167,3 +167,13 @@ html.pt-js .pt-aparece.pt-visible{opacity:1;transform:none}
 .pt-mas__btn:hover{background:#E5E338}
 .pt-mas__btn[hidden]{display:none}
 @media(prefers-reduced-motion:reduce){html.pt-js .pt-aparece{opacity:1;transform:none;transition:none}}
+
+/* ---------- Quien ya se registró: sin formulario ---------- */
+.pt-dentro{display:none}
+html.pt-registrada .pt-registro,html.pt-registrada .pt-banda,html.pt-registrada .pt-barra-movil{display:none!important}
+html.pt-registrada .pt-dentro{
+  display:block;padding:30px 30px 32px;background:#FFFFFF;border:2px solid #000000;border-radius:28px;box-shadow:8px 8px 0 #4EC5C1;
+}
+.pt-dentro h2{margin:6px 0 12px;font:800 clamp(24px,2.6vw,30px)/1.15 'Poppins',system-ui,sans-serif;letter-spacing:-.8px}
+.pt-dentro p{margin:0 0 20px;font-size:17px;line-height:1.5}
+.pt .pt-dentro__btn{display:inline-flex;text-decoration:none;border-radius:999px}
