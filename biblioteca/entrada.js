@@ -178,9 +178,9 @@
 (function(){
   if(!/^\/r\/[a-z0-9]{8}\/(?:index\.html)?$/.test(location.pathname))return;
   if(document.getElementById('cierre-editorial-recurso'))return;
-  if(!document.querySelector('link[href="/biblioteca/aviso.css?v=revista-2"]')){
+  if(!document.querySelector('link[href="/biblioteca/aviso.css?v=revista-3"]')){
     var css=document.createElement('link');
-    css.rel='stylesheet';css.href='/biblioteca/aviso.css?v=revista-2';
+    css.rel='stylesheet';css.href='/biblioteca/aviso.css?v=revista-3';
     document.head.appendChild(css);
   }
   var cierre=document.createElement('div');
@@ -188,13 +188,10 @@
   cierre.className='cierre-editorial-recurso';
   var reglas=document.createElement('section');
   reglas.className='reglas-comunes';
-  reglas.setAttribute('aria-labelledby','reglas');
+  reglas.setAttribute('aria-label','Advertencias de seguridad para el aula');
   reglas.innerHTML=
-    '<p class="reglas-comunes__label">Antes de llevarlo a tu clase</p>'+
-    '<h2 id="reglas">Mis 2 reglas de siempre</h2>'+
-    '<div class="reglas-comunes__grid">'+
-    '<div class="reglas-comunes__mini"><img src="/img/iconos/escudo.svg" alt="" width="72" height="72" loading="lazy"><h3>Protege a tu grupo</h3><p>Nunca pegues nombres, notas ni datos personales de tus estudiantes. Describe al grupo en general: la IA no necesita más.</p></div>'+
-    '<div class="reglas-comunes__mini"><img src="/img/iconos/revisar.svg" alt="" width="72" height="72" loading="lazy"><h3>Revisa siempre</h3><p>La IA propone y a veces se equivoca, con mucha seguridad. Tú lees, compruebas y decides qué llega a tu clase.</p></div></div>';
+    '<p class="reglas-comunes__linea"><span class="reglas-comunes__icono" aria-hidden="true">🛡️</span><span><strong>Protege a tu grupo:</strong> Nunca pegues nombres, notas ni datos personales de tus estudiantes. Describe al grupo en general: la IA no necesita más.</span></p>'+
+    '<p class="reglas-comunes__linea"><span class="reglas-comunes__icono" aria-hidden="true">✔️</span><span><strong>Revisa siempre:</strong> La IA propone y a veces se equivoca, con mucha seguridad. Tú lees, compruebas y decides qué llega a tu clase.</span></p>';
   var aviso=document.createElement('section');
   aviso.className='aviso-talleres';
   aviso.setAttribute('aria-labelledby','aviso-talleres-titulo');
