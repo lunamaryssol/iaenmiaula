@@ -1,13 +1,16 @@
 #!/usr/bin/env python3
-"""Genera la portada de la revista (index.html) con TODAS las entradas.
+"""Genera la portada de la revista (index.html) y su feed RSS con las entradas.
 
 Uso (desde la raíz del repositorio):  python3 herramientas/portada.py
 
 Lee cada r/<id>/index.html (título, fecha, tiempo de lectura, imagen y descripción)
 y revista/portada.json (secciones, textos cortos, «Empieza aquí» e «Imprescindibles»).
+También genera feed.xml para Mailrelay; las descripciones son resúmenes, no el contenido completo protegido.
 Una entrada nueva aparece sola arriba al volver a ejecutar el script.
 """
 import html, json, os, re, sys
+from datetime import datetime, timezone
+from email.utils import format_datetime
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto',
@@ -118,6 +121,49 @@ def tarjeta(e):
                E(e['resumen']), linea_fecha(e, True)))
 
 
+
+def generar_feed(lista):
+    """Genera un RSS público con resúmenes; no expone el contenido protegido."""
+    publicaciones = [
+        e for e in lista
+        if e.get('url', '').startswith('/r/') and e.get('fecha')
+    ]
+    items = []
+    for e in publicaciones:
+        url = 'https://iaenmiaula.com' + e['url']
+        fecha = datetime.strptime(e['fecha'], '%Y-%m-%d').replace(tzinfo=timezone.utc)
+        pub_date = format_datetime(fecha, usegmt=True)
+        resumen = e.get('resumen') or 'Ideas y recursos prácticos de IA para profesores.'
+        items.append('\n'.join([
+            '    <item>',
+            '      <title>%s</title>' % E(e['titulo']),
+            '      <link>%s</link>' % E(url),
+            '      <guid isPermaLink="true">%s</guid>' % E(url),
+            '      <pubDate>%s</pubDate>' % pub_date,
+            '      <description>%s</description>' % E(resumen),
+            '      <category>IA para profesores</category>',
+            '      <category>%s</category>' % E(e.get('seccion', 'Novedades')),
+            '    </item>'
+        ]))
+
+    contenido = [
+        '<?xml version="1.0" encoding="UTF-8"?>',
+        '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">',
+        '  <channel>',
+        '    <title>IA en mi aula · Revista digital</title>',
+        '    <link>https://iaenmiaula.com/</link>',
+        '    <description>Ideas prácticas de inteligencia artificial para preparar mejores clases y en menos tiempo.</description>',
+        '    <language>es-CO</language>',
+        '    <atom:link href="https://iaenmiaula.com/feed.xml" rel="self" type="application/rss+xml" />',
+        '    <lastBuildDate>%s</lastBuildDate>' % format_datetime(datetime.now(timezone.utc), usegmt=True)
+    ]
+    contenido.extend(items)
+    contenido.extend(['  </channel>', '</rss>', ''])
+    with open(os.path.join(RAIZ, 'feed.xml'), 'w', encoding='utf-8') as f:
+        f.write('\n'.join(contenido))
+    print('Feed RSS actualizado con %d publicaciones.' % len(publicaciones))
+
+
 def generar():
     cfg, lista = entradas()
     ocultas = set(cfg.get('ocultas', []))
@@ -174,6 +220,7 @@ def generar():
         plantilla = plantilla.replace(k, v)
     with open(os.path.join(RAIZ, 'index.html'), 'w', encoding='utf-8') as f:
         f.write(plantilla)
+    generar_feed(lista)
     datos = [{k: e.get(k, '') for k in ('id', 'url', 'titulo', 'seccion', 'imagen', 'fecha', 'minutos', 'resumen', 'oculta')} for e in lista]
     with open(os.path.join(RAIZ, 'revista/entradas.json'), 'w', encoding='utf-8') as f:
         json.dump(datos, f, ensure_ascii=False, indent=1)
