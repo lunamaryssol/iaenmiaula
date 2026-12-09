@@ -201,8 +201,89 @@ function rutaTrasRegistro(){
 .gate-hero{grid-template-columns:1fr;gap:0;max-width:680px;margin:0 auto}
 </style>
 <style>
-/* Botón principal del formulario */
-#accessSubmit,#accessSubmit:hover,#accessSubmit:focus-visible{color:#FFFFFF;font-size:22px;font-weight:800;line-height:1.25;padding:15px 20px}
+/* Formulario Mailrelay adaptable y con el botón de la marca */
+.mailrelay-embed,
+.mailrelay-embed #subscribe-form,
+.mailrelay-embed .signup-form-content{
+  width:100%;
+  max-width:100%;
+  min-width:0;
+  box-sizing:border-box;
+}
+.mailrelay-embed #subscribe-form,
+.mailrelay-embed #subscribe-form *{box-sizing:border-box}
+.mailrelay-embed #subscribe-form{margin:0}
+.mailrelay-embed .mailrelay-field{width:100%;min-width:0}
+.mailrelay-embed #subscribe-form .form-group{margin:0 0 16px}
+.mailrelay-embed #subscribe-form .control-label{
+  display:block;
+  margin:0 0 6px;
+  color:#000000;
+  font:700 16px/1.4 var(--texto);
+}
+.mailrelay-embed #subscribe-form input.form-control{
+  display:block;
+  width:100%;
+  max-width:100%;
+  min-width:0;
+  padding:14px 16px;
+  border:1px solid #000000;
+  border-radius:10px;
+  background:#FFFFFF;
+  color:#000000;
+  font:600 17px/1.4 var(--texto);
+}
+.mailrelay-embed #subscribe-form input.form-control::placeholder{color:#4EC5C1;opacity:1}
+.mailrelay-embed #subscribe-form .checkbox{margin:0}
+.mailrelay-embed #subscribe-form .checkbox label{
+  display:flex;
+  align-items:flex-start;
+  gap:9px;
+  color:#000000;
+  font:400 14px/1.5 var(--texto);
+}
+.mailrelay-embed #subscribe-form .checkbox input[type="checkbox"]{
+  flex:0 0 16px;
+  width:16px;
+  height:16px;
+  margin:3px 0 0;
+  accent-color:#000000;
+}
+.mailrelay-embed #subscribe-form .custom-text-wrapper{
+  margin:0 0 16px;
+  color:#000000;
+  font:400 14px/1.5 var(--texto);
+}
+.mailrelay-embed #subscribe-form .custom-text-wrapper a{
+  color:#000000;
+  text-decoration-color:#4EC5C1;
+  text-underline-offset:3px;
+}
+.mailrelay-embed #subscribe-form .submit-wrapper{width:100%;margin-top:4px}
+.mailrelay-embed #subscribe-form input[type="submit"]{
+  display:block;
+  width:100%;
+  max-width:none;
+  min-width:0;
+  padding:15px 20px;
+  border:0;
+  border-radius:999px;
+  background:#EC576B;
+  color:#FFFFFF;
+  font:800 20px/1.25 var(--titulos);
+  white-space:normal;
+  overflow-wrap:anywhere;
+  cursor:pointer;
+  box-shadow:none;
+}
+.mailrelay-embed #subscribe-form input[type="submit"]:hover{background:#EC576B}
+.mailrelay-embed #subscribe-form input[type="submit"]:focus-visible{outline:3px solid #4EC5C1;outline-offset:2px}
+@media(max-width:760px){
+  .mailrelay-embed,
+  .mailrelay-embed #subscribe-form,
+  .mailrelay-embed .signup-form-content{width:100%;max-width:100%;min-width:0}
+  .mailrelay-embed #subscribe-form input[type="submit"]{width:100%;padding:15px 16px;font-size:18px}
+}
 </style>
 
 <style>
@@ -278,8 +359,55 @@ a[href^="https://iaenmiaula.com/sobre-mi/"]{display:none!important;visibility:hi
 
   </div>
   <section class="access-card" id="accessCard">
-    <div class="mailrelay-embed" style="width:100%;min-height:680px">
-      <iframe src="https://iaenmiaula.ipzmarketing.com/f/tTE5v6-cOLU" title="Formulario de registro de IA en mi aula" width="100%" height="760" frameborder="0" scrolling="auto" loading="eager" style="border:0;display:block;width:100%;max-width:100%;"></iframe>
+    <div class="mailrelay-embed">
+      <form class="simple_form form form-vertical" id="subscribe-form" action="https://iaenmiaula.ipzmarketing.com/f/tTE5v6-cOLU" accept-charset="UTF-8" method="post">
+        <input type="text" name="anotheremail" id="anotheremail" class="access-trap" tabindex="-1" autocomplete="new-password" aria-hidden="true">
+        <div class="signup-form-content">
+          <div class="mailrelay-field">
+            <div class="form-group string optional subscriber_name">
+              <label class="control-label string optional" for="subscriber_name">Nombre</label>
+              <input class="form-control string optional" placeholder="Tu nombre" type="text" name="subscriber[name]" id="subscriber_name">
+            </div>
+          </div>
+          <div class="mailrelay-field">
+            <div class="form-group email optional subscriber_email">
+              <label class="control-label email optional" for="subscriber_email">Correo electrónico</label>
+              <input class="form-control string email optional" placeholder="Tu correo electrónico" type="email" name="subscriber[email]" id="subscriber_email" required>
+            </div>
+          </div>
+          <div class="mailrelay-field">
+            <div class="form-group boolean optional subscriber_custom_fields_2">
+              <div class="checkbox">
+                <input autocomplete="off" value="0" type="hidden" name="subscriber[custom_fields][2]">
+                <label class="boolean optional" for="subscriber_custom_fields_2">
+                  <input class="boolean optional" type="checkbox" value="1" name="subscriber[custom_fields][2]" id="subscriber_custom_fields_2" required>
+                  Autorizo el tratamiento de mi nombre y correo para gestionar mi registro y acceso a los recursos de IA en mi aula, de acuerdo con la Política de Tratamiento de Datos Personales.
+                </label>
+              </div>
+            </div>
+          </div>
+          <div class="mailrelay-field">
+            <div class="form-group boolean optional subscriber_custom_fields_1">
+              <div class="checkbox">
+                <input autocomplete="off" value="0" type="hidden" name="subscriber[custom_fields][1]">
+                <label class="boolean optional" for="subscriber_custom_fields_1">
+                  <input class="boolean optional" type="checkbox" value="1" name="subscriber[custom_fields][1]" id="subscriber_custom_fields_1">
+                  Quiero recibir por correo ideas y recursos de IA para mis clases, e información sobre los cursos y talleres en vivo y otros recursos de IA en mi aula. Puedo darme de baja cuando quiera.
+                </label>
+              </div>
+            </div>
+          </div>
+          <div class="mailrelay-field">
+            <div class="custom-text-wrapper">
+              Lee la Política de Tratamiento de Datos Personales.
+              <a href="https://iaenmiaula.com/politica-tratamiento-datos.html" target="_blank" rel="noopener">Política de Tratamiento de Datos Personales</a>
+            </div>
+          </div>
+          <div class="submit-wrapper">
+            <input type="submit" name="commit" value="Quiero recibir la revista" class="btn btn-primary" data-disable-with="Procesando">
+          </div>
+        </div>
+      </form>
     </div>
     <p class="access-foot">IA en mi aula. La IA de profe a profe.</p>
   </section>
