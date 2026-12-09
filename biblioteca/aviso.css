@@ -163,3 +163,32 @@ html.con-muro .cierre-editorial-recurso{pointer-events:none;user-select:none}
   .cierre-editorial-recurso .reglas-comunes{padding:11px 12px!important}
   .cierre-editorial-recurso .reglas-comunes__grid{grid-template-columns:1fr!important;gap:4px!important}
 }
+
+/* Avisos de seguridad en dos líneas compactas, sin tarjeta ni marco. */
+.cierre-editorial-recurso .reglas-comunes{
+  width:100%;
+  margin:0 0 8px!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+}
+.cierre-editorial-recurso .reglas-comunes__linea{
+  display:flex;
+  align-items:flex-start;
+  gap:6px;
+  width:100%;
+  margin:2px 0!important;
+  padding:0!important;
+  color:#000!important;
+  font:400 12px/1.35 Nunito,system-ui,sans-serif!important;
+}
+.cierre-editorial-recurso .reglas-comunes__icono{
+  flex:0 0 15px;
+  width:15px;
+  font-size:14px;
+  line-height:1.25;
+  text-align:center;
+}
+.cierre-editorial-recurso .reglas-comunes__linea strong{font-weight:800}
