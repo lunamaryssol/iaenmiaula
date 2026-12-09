@@ -192,60 +192,9 @@
   reglas.innerHTML=
     '<p class="reglas-comunes__linea"><span class="reglas-comunes__icono" aria-hidden="true">🛡️</span><span><strong>Protege a tu grupo:</strong> Nunca pegues nombres, notas ni datos personales de tus estudiantes. Describe al grupo en general: la IA no necesita más.</span></p>'+
     '<p class="reglas-comunes__linea"><span class="reglas-comunes__icono" aria-hidden="true">✔️</span><span><strong>Revisa siempre:</strong> La IA propone y a veces se equivoca, con mucha seguridad. Tú lees, compruebas y decides qué llega a tu clase.</span></p>';
-  var aviso=document.createElement('section');
-  aviso.className='aviso-talleres';
-  aviso.setAttribute('aria-labelledby','aviso-talleres-titulo');
-  aviso.innerHTML=
-    '<div class="aviso-talleres__editorial">'+
-      '<div class="aviso-talleres__marca">'+
-        '<span class="aviso-talleres__logo-fondo"><img class="aviso-talleres__logo" src="/img/logo-iaenmiaula-3200.webp" alt="Logo de IA en mi aula" width="96" height="96" loading="lazy"></span>'+
-        '<span class="aviso-talleres__marca-texto"><span class="aviso-talleres__marca-nombre">IA en mi aula</span><span class="aviso-talleres__marca-firma">DE MI AULA A LA TUYA</span></span>'+
-      '</div>'+
-      '<p class="aviso-talleres__eyebrow">REVISTA DIGITAL · EDICIÓN SEMANAL</p>'+
-      '<h2 id="aviso-talleres-titulo">Una idea de IA para preparar mejores clases, <span>cada semana.</span></h2>'+
-      '<p class="aviso-talleres__descripcion">Cada semana te envío una edición de unos 10 minutos de lectura con lo que estoy probando para planificar, crear actividades y adaptar materiales. Te comparto ideas y recursos que puedes ajustar a tu grupo, sin tecnicismos.</p>'+
-      '<ul class="aviso-talleres__beneficios">'+
-        '<li><span class="aviso-talleres__beneficio-icono" aria-hidden="true">💡</span><span>Ideas para preparar actividades más variadas y participativas.</span></li>'+
-        '<li><span class="aviso-talleres__beneficio-icono" aria-hidden="true">📄</span><span>Recursos que puedes adaptar a tu materia y a tu grupo.</span></li>'+
-        '<li><span class="aviso-talleres__beneficio-icono" aria-hidden="true">✔️</span><span>Criterios para revisar lo que propone la IA antes de llevarlo al aula.</span></li>'+
-      '</ul>'+
-      '<p class="aviso-talleres__firma">IA en mi aula. La IA de profe a profe.</p>'+
-    '</div>'+
-    '<div class="aviso-talleres__formulario">'+
-      '<div class="aviso-talleres__formulario-cabecera">'+
-        '<span class="aviso-talleres__sello">TU PRÓXIMA EDICIÓN</span>'+
-        '<h3>Recibe la revista en tu correo</h3>'+
-        '<p>Déjame tu nombre y correo para enviártela cada semana.</p>'+
-      '</div>'+
-      '<form class="simple_form form form-vertical" id="subscribe-form" action="https://iaenmiaula.ipzmarketing.com/f/tTE5v6-cOLU" accept-charset="UTF-8" method="post">'+
-        '<input type="text" name="anotheremail" id="anotheremail" class="access-trap" tabindex="-1" autocomplete="new-password" aria-hidden="true">'+
-        '<div class="signup-form-content">'+
-          '<div class="mailrelay-field"><div class="form-group string optional subscriber_name">'+
-            '<label class="control-label string optional" for="subscriber_name">Nombre</label>'+
-            '<input class="form-control string optional" placeholder="Tu nombre" type="text" name="subscriber[name]" id="subscriber_name" required>'+
-          '</div></div>'+
-          '<div class="mailrelay-field"><div class="form-group email optional subscriber_email">'+
-            '<label class="control-label email optional" for="subscriber_email">Correo electrónico</label>'+
-            '<input class="form-control string email optional" placeholder="Tu correo electrónico" type="email" name="subscriber[email]" id="subscriber_email" required>'+
-          '</div></div>'+
-          '<div class="mailrelay-field"><div class="form-group boolean optional subscriber_custom_fields_2"><div class="checkbox">'+
-            '<input autocomplete="off" value="0" type="hidden" name="subscriber[custom_fields][2]">'+
-            '<label class="boolean optional" for="subscriber_custom_fields_2"><input class="boolean optional" type="checkbox" value="1" name="subscriber[custom_fields][2]" id="subscriber_custom_fields_2" required> Autorizo el tratamiento de mi nombre y correo para gestionar mi registro y acceso a los recursos de IA en mi aula, de acuerdo con la Política de Tratamiento de Datos Personales.</label>'+
-          '</div></div></div>'+
-          '<div class="mailrelay-field mailrelay-field--newsletter">'+
-            '<p class="aviso-talleres__consent-title">Para recibir la revista semanal, marca esta casilla:</p>'+
-            '<div class="form-group boolean optional subscriber_custom_fields_1"><div class="checkbox">'+
-              '<input autocomplete="off" value="0" type="hidden" name="subscriber[custom_fields][1]">'+
-              '<label class="boolean optional" for="subscriber_custom_fields_1"><input class="boolean optional" type="checkbox" value="1" name="subscriber[custom_fields][1]" id="subscriber_custom_fields_1"> Quiero recibir por correo ideas y recursos de IA para mis clases, e información sobre los cursos y talleres en vivo y otros recursos de IA en mi aula. Puedo darme de baja cuando quiera.</label>'+
-            '</div></div>'+
-          '</div>'+
-          '<div class="mailrelay-field"><div class="custom-text-wrapper">Lee la Política de Tratamiento de Datos Personales. <a href="https://iaenmiaula.com/politica-tratamiento-datos.html" target="_blank" rel="noopener">Política de Tratamiento de Datos Personales</a></div></div>'+
-          '<div class="submit-wrapper"><input type="submit" name="commit" value="Quiero recibir la próxima edición" class="btn btn-primary" data-disable-with="Procesando"></div>'+
-        '</div>'+
-      '</form>'+
-      '<p class="aviso-talleres__microcopy">Una edición semanal. Sin spam. Puedes darte de baja cuando quieras.</p>'+
-    '</div>';
-  cierre.appendChild(reglas);cierre.appendChild(aviso);
+  // La suscripción a la revista se gestiona desde el formulario principal, no desde cada entrada.
+  cierre.appendChild(reglas);
+  document.querySelectorAll('.aviso-talleres').forEach(function(el){el.remove();});
   var anterior=document.querySelector('section[aria-labelledby="reglas"]');
   if(anterior)anterior.remove();
   var anteriorAviso=document.getElementById('aviso-talleres-titulo');
