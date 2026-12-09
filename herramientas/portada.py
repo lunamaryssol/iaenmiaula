@@ -40,6 +40,29 @@ def datos_de(archivo):
     return dict(titulo=titulo, fecha=fecha, minutos=minutos, imagen=imagen, resumen=descripcion)
 
 
+def miniatura(ruta):
+    """Versión ligera (640 px, WebP) de la imagen para la portada y las relacionadas."""
+    if not ruta.startswith('/img/') or ruta.endswith('.svg'):
+        return ruta
+    origen = os.path.join(RAIZ, ruta.lstrip('/'))
+    nombre = os.path.splitext(os.path.basename(ruta))[0] + '.webp'
+    destino_web = '/img/mini/' + nombre
+    destino = os.path.join(RAIZ, destino_web.lstrip('/'))
+    if os.path.isfile(destino) and os.path.getmtime(destino) >= os.path.getmtime(origen):
+        return destino_web
+    try:
+        from PIL import Image
+    except ImportError:
+        return ruta
+    if not os.path.isfile(origen):
+        return ruta
+    os.makedirs(os.path.dirname(destino), exist_ok=True)
+    im = Image.open(origen)
+    im.thumbnail((640, 640))
+    im.save(destino, 'WEBP', quality=78, method=6)
+    return destino_web
+
+
 def fecha_larga(iso):
     a, m, d = iso.split('-')
     return '%d de %s de %s' % (int(d), MESES[int(m) - 1], a)
@@ -64,6 +87,9 @@ def entradas():
         d = datos_de(extra['archivo'])
         d.update(extra)
         lista.append(d)
+    for e in lista:
+        e['original'] = e['imagen']
+        e['imagen'] = miniatura(e['imagen'])
     clave_orden = {i: n for n, i in enumerate(orden)}
     lista.sort(key=lambda e: (e['fecha'], -clave_orden.get(e['id'], 0)), reverse=True)
     return cfg, lista
@@ -73,7 +99,7 @@ E = html.escape
 
 
 def img(e, clase, perezosa=True):
-    return ('<a class="%s" href="%s" tabindex="-1" aria-hidden="true"><img src="%s" alt=""%s></a>'
+    return ('<a class="%s" href="%s" tabindex="-1" aria-hidden="true"><img src="%s" alt="" width="800" height="450" decoding="async"%s></a>'
             % (clase, E(e['url']), E(e['imagen']), ' loading="lazy"' if perezosa else ''))
 
 
@@ -97,7 +123,7 @@ def generar():
     nueva, siguientes = lista[0], lista[1:4]
 
     lateral = ''.join(
-        '<li><a class="pt-lista__img" href="%s" tabindex="-1" aria-hidden="true"><img src="%s" alt="" loading="lazy"></a>'
+        '<li><a class="pt-lista__img" href="%s" tabindex="-1" aria-hidden="true"><img src="%s" alt="" width="264" height="148" decoding="async" loading="lazy"></a>'
         '<div><p class="pt-etiqueta">%s</p><h3><a href="%s">%s</a></h3><p class="pt-fecha">%s</p></div></li>'
         % (E(e['url']), E(e['imagen']), E(e['seccion']), E(e['url']), E(e['titulo']), linea_fecha(e, True))
         for e in siguientes)
@@ -126,7 +152,7 @@ def generar():
     plantilla = leer('revista/portada-plantilla.html')
     reemplazos = {
         '{{JSONLD}}': json.dumps(ld, ensure_ascii=False),
-        '{{NUEVA_IMG}}': img(nueva, 'pt-destacada__img', perezosa=False),
+        '{{NUEVA_IMG}}': img(dict(nueva, imagen=nueva['original']), 'pt-destacada__img'),
         '{{NUEVA_SECCION}}': E(nueva['seccion']),
         '{{NUEVA_URL}}': E(nueva['url']),
         '{{NUEVA_TITULO}}': E(nueva['titulo']),

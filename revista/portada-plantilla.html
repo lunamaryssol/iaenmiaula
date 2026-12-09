@@ -29,9 +29,10 @@
 <link rel="stylesheet" href="/biblioteca/interacciones.css?v=neon-2">
 <link rel="stylesheet" href="/biblioteca/cabecera.css?v=3">
 <link rel="stylesheet" href="/biblioteca/revista.css?v=1" data-revista>
-<link rel="stylesheet" href="/biblioteca/portada.css?v=1">
+<link rel="stylesheet" href="/biblioteca/portada.css?v=2">
 <script src="/biblioteca/revista.js?v=1" defer></script>
-<script src="/biblioteca/portada.js?v=1" defer></script>
+<script src="/biblioteca/portada.js?v=2" defer></script>
+<script>document.documentElement.classList.add('pt-js');</script>
 <script type="application/ld+json">{{JSONLD}}</script>
 </head>
 <body class="portada-revista">
@@ -56,7 +57,7 @@
         <li><strong>Todas las entradas abiertas.</strong> Con tu registro lees completos todos los prompts de la revista.</li>
       </ul>
       <div class="pt-autora">
-        <img src="/img/profe.jpg" alt="" width="56" height="56">
+        <img src="/img/mini/profe-112.webp" alt="" width="56" height="56" decoding="async">
         <p>Escribe una profesora online de español como lengua extranjera que usa la IA para preparar sus clases. <a href="/sobre-mi/">Conoce mi historia</a></p>
       </div>
     </div>
@@ -113,6 +114,7 @@
     <h2 class="pt-titulo-seccion" id="pt-todas">Todas las entradas <span class="pt-total">{{TOTAL}}</span></h2>
     <div class="pt-filtros" role="group" aria-label="Filtrar por sección">{{FILTROS}}</div>
     <div class="pt-rejilla pt-rejilla--todas">{{TODAS}}</div>
+    <div class="pt-mas"><button type="button" class="pt-mas__btn" hidden>Ver más entradas</button></div>
   </section>
 
 </main>

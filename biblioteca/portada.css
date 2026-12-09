@@ -59,7 +59,7 @@ body.portada-revista{margin:0;background:#FFFFFF;color:#000000;font-family:'Nuni
 /* ---------- 2. Lo más nuevo ---------- */
 .pt-nuevo{display:grid;grid-template-columns:1.55fr 1fr;gap:40px}
 .pt-destacada__img img,.pt-tarjeta__img img,.pt-lista__img img{
-  display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#FFFFFF;
+  display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:#FFFFFF;
   border:2px solid #000000;border-radius:20px;box-sizing:border-box;
 }
 .pt-destacada__img img{box-shadow:8px 8px 0 #4EC5C1}
@@ -155,3 +155,15 @@ body.portada-revista{margin:0;background:#FFFFFF;color:#000000;font-family:'Nuni
   .pt-banda{flex-direction:column;align-items:flex-start;padding:24px 22px;box-shadow:5px 5px 0 #000000}
 }
 @media(prefers-reduced-motion:reduce){.pt *{transition:none!important}.pt-barra-movil{transition:none}}
+
+/* ---------- Carga por partes al bajar ---------- */
+html.pt-js .pt-aparece{opacity:0;transform:translateY(24px);transition:opacity .45s ease,transform .45s ease}
+html.pt-js .pt-aparece.pt-visible{opacity:1;transform:none}
+.pt-mas{display:flex;justify-content:center;margin-top:30px;min-height:1px}
+.pt-mas__btn{
+  cursor:pointer;padding:10px 22px;border:2px solid #000000;border-radius:999px;background:#FFFFFF;color:#000000;
+  font:800 15px/1.2 'Poppins',system-ui,sans-serif;box-shadow:3px 3px 0 #4EC5C1;
+}
+.pt-mas__btn:hover{background:#E5E338}
+.pt-mas__btn[hidden]{display:none}
+@media(prefers-reduced-motion:reduce){html.pt-js .pt-aparece{opacity:1;transform:none;transition:none}}
