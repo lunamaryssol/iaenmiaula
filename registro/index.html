@@ -322,6 +322,12 @@ a[href^="https://iaenmiaula.com/sobre-mi/"]{display:none!important;visibility:hi
   margin-top:3px;
   font-size:17px;
 }
+#accessGate .aviso-talleres__formulario input[type="submit"]:disabled{
+  opacity:.4;
+  cursor:not-allowed;
+  box-shadow:none;
+  transform:none;
+}
 #accessGate footer{
   width:100%;
   padding:0 28px 28px;
@@ -424,7 +430,7 @@ a[href^="https://iaenmiaula.com/sobre-mi/"]{display:none!important;visibility:hi
               <div class="checkbox">
                 <input autocomplete="off" value="0" type="hidden" name="subscriber[custom_fields][1]">
                 <label class="boolean optional" for="subscriber_custom_fields_1">
-                  <input class="boolean optional" type="checkbox" value="1" name="subscriber[custom_fields][1]" id="subscriber_custom_fields_1">
+                  <input class="boolean optional" type="checkbox" value="1" name="subscriber[custom_fields][1]" id="subscriber_custom_fields_1" required>
                   Quiero recibir por correo ideas y recursos de IA para mis clases, e información sobre los cursos y talleres en vivo y otros recursos de IA en mi aula. Puedo darme de baja cuando quiera.
                 </label>
               </div>
@@ -437,7 +443,7 @@ a[href^="https://iaenmiaula.com/sobre-mi/"]{display:none!important;visibility:hi
             </div>
           </div>
           <div class="submit-wrapper">
-            <input type="submit" name="commit" value="Quiero recibir la revista" class="btn btn-primary" data-disable-with="Procesando">
+            <input type="submit" name="commit" value="Quiero recibir la revista" class="btn btn-primary" data-disable-with="Procesando" disabled aria-disabled="true">
           </div>
         </div>
       </form>
@@ -453,6 +459,28 @@ a[href^="https://iaenmiaula.com/sobre-mi/"]{display:none!important;visibility:hi
   var destino=params.get('destino')||'';
   if(!/^[a-z0-9]{8}$/.test(destino))destino='h9f4x2m8';
   try{localStorage.setItem('iaenmiaula_pending_destino',destino);}catch(e){}
+})();
+</script>
+<script>
+/* El botón solo se activa cuando las dos casillas de permisos están marcadas. */
+(function(){
+  var form=document.getElementById('subscribe-form');
+  if(!form)return;
+  var c1=document.getElementById('subscriber_custom_fields_2');
+  var c2=document.getElementById('subscriber_custom_fields_1');
+  var btn=form.querySelector('input[type="submit"]');
+  if(!c1||!c2||!btn)return;
+  function ok(){return c1.checked&&c2.checked;}
+  function actualizar(){
+    var listo=ok();
+    btn.disabled=!listo;
+    btn.setAttribute('aria-disabled',listo?'false':'true');
+  }
+  c1.addEventListener('change',actualizar);
+  c2.addEventListener('change',actualizar);
+  form.addEventListener('submit',function(e){if(!ok()){e.preventDefault();actualizar();}});
+  window.addEventListener('pageshow',actualizar);
+  actualizar();
 })();
 </script>
 <script src="/biblioteca/metodo-aula.js?v=1" data-metodo-aula defer></script>
