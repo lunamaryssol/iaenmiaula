@@ -70,7 +70,7 @@
     panel.className='muro-panel';
     panel.innerHTML=
       '<div class="muro-panel__caja">'+
-        '<p class="muro-panel__aviso"><span>Lo mejor viene ahora.</span> Regístrate en mi revista digital y sigue con el resto de los prompts, listos para copiar y pegar.</p>'+
+        '<p class="muro-panel__aviso">Regístrate para acceder.</p>'+
         '<iframe src="/registro/?destino='+destino+'&amp;muro=linea" title="Regístrate para leer la entrada completa" scrolling="no"></iframe>'+
       '</div>';
     var fundido=document.createElement('div');
