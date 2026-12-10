@@ -1,5 +1,16 @@
 [
   {
+    "id": "v8q4m2k9",
+    "url": "/r/v8q4m2k9/",
+    "titulo": "¿Tu alumno aprendió o solamente entregó un buen trabajo hecho con IA?",
+    "seccion": "Evaluación",
+    "imagen": "/img/mini/evaluar-aprendizaje-estudiantes-ia.svg",
+    "fecha": "2026-12-10",
+    "minutos": "4",
+    "resumen": "Un prompt para preparar preguntas que comprueben lo que tus estudiantes comprendieron y pueden aplicar, más allá del trabajo entregado.",
+    "oculta": false
+  },
+  {
     "id": "m7q4v9c2",
     "url": "/r/m7q4v9c2/",
     "titulo": "Cómo hacer que la IA acompañe a tus estudiantes sin darles la respuesta",

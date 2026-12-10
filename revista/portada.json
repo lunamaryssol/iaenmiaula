@@ -9,9 +9,14 @@
     "Materiales",
     "Herramientas",
     "IA con criterio",
-    "Empieza aquí"
+    "Empieza aquí",
+    "Evaluación"
   ],
   "entradas": {
+    "v8q4m2k9": {
+      "seccion": "Evaluación",
+      "resumen": "Un prompt para preparar preguntas que comprueben lo que tus estudiantes comprendieron y pueden aplicar, más allá del trabajo entregado."
+    },
     "m7q4v9c2": {
       "seccion": "IA con criterio",
       "resumen": "Un prompt para usar la IA como tutora de jóvenes y adultos: hace preguntas, ofrece pistas y ayuda a razonar sin resolver la actividad."
