@@ -44,7 +44,7 @@ def datos_de(archivo):
 
 
 def miniatura(ruta):
-    """Versión ligera (640 px, WebP) de la imagen para la portada y las relacionadas."""
+    """Versión WebP de hasta 1280 px para tarjetas nítidas en la portada y relacionadas."""
     if not ruta.startswith('/img/') or ruta.endswith('.svg'):
         return ruta
     origen = os.path.join(RAIZ, ruta.lstrip('/'))
@@ -61,8 +61,8 @@ def miniatura(ruta):
         return ruta
     os.makedirs(os.path.dirname(destino), exist_ok=True)
     im = Image.open(origen)
-    im.thumbnail((640, 640))
-    im.save(destino, 'WEBP', quality=78, method=6)
+    im.thumbnail((1280, 1280))
+    im.save(destino, 'WEBP', quality=88, method=6)
     return destino_web
 
 
