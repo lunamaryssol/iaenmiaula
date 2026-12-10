@@ -1,5 +1,16 @@
 [
  {
+  "id": "m7q4v9c2",
+  "url": "/r/m7q4v9c2/",
+  "titulo": "Cómo hacer que la IA acompañe a tus estudiantes sin darles la respuesta",
+  "seccion": "IA con criterio",
+  "imagen": "/img/mini/tutor-ia-pistas-sin-respuestas.webp",
+  "fecha": "2026-12-09",
+  "minutos": "7",
+  "resumen": "Un prompt para usar la IA como tutora de jóvenes y adultos: hace preguntas, ofrece pistas y ayuda a razonar sin resolver la actividad.",
+  "oculta": false
+ },
+ {
   "id": "q8m4v2n7",
   "url": "/r/q8m4v2n7/",
   "titulo": "99 códigos para crear y transformar imágenes con ChatGPT",
@@ -8,7 +19,7 @@
   "fecha": "2026-12-08",
   "minutos": "10",
   "resumen": "99 palabras clave para orientar la cámara, el encuadre, la luz y el estilo de tus imágenes.",
-  "oculta": true
+  "oculta": false
  },
  {
   "id": "x4c9m2f7",

@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<script src="/biblioteca/muro.js?v=3"></script>
+<title>Cómo hacer que la IA acompañe a tus estudiantes sin darles la respuesta · IA en mi aula</title>
+<link rel="icon" href="/favicon.svg?v=logo-c" type="image/svg+xml">
+<link rel="icon" href="/img/favicon-32.png?v=logo-c" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png?v=logo-c">
+<meta name="description" content="Un prompt para usar la IA como tutora de jóvenes y adultos: hace preguntas, ofrece pistas y ayuda a razonar sin resolver la actividad.">
+<link rel="canonical" href="https://iaenmiaula.com/r/m7q4v9c2/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/biblioteca/entrada.css?v=neon-2">
+<link rel="stylesheet" href="/biblioteca/aviso.css?v=revista-5">
+<link rel="stylesheet" href="/biblioteca/marca.css?v=neon-3">
+<link rel="stylesheet" href="/biblioteca/interacciones.css?v=neon-2">
+<link rel="stylesheet" href="/biblioteca/cabecera.css?v=3">
+<link rel="stylesheet" href="/biblioteca/revista.css?v=2" data-revista>
+<style>.rv-relacionadas{display:none!important}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Cómo hacer que la IA acompañe a tus estudiantes sin darles la respuesta","description":"Un prompt para usar la IA como tutora de jóvenes y adultos: hace preguntas, ofrece pistas y ayuda a razonar sin resolver la actividad.","url":"https://iaenmiaula.com/r/m7q4v9c2/","mainEntityOfPage":"https://iaenmiaula.com/r/m7q4v9c2/","datePublished":"2026-12-09","inLanguage":"es","author":{"@type":"Organization","name":"IA en mi aula","url":"https://iaenmiaula.com/"},"publisher":{"@type":"Organization","name":"IA en mi aula","url":"https://iaenmiaula.com/"},"isAccessibleForFree":false,"hasPart":{"@type":"WebPageElement","isAccessibleForFree":false,"cssSelector":".contenido-registro"}}</script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="IA en mi aula">
+<meta property="og:url" content="https://iaenmiaula.com/r/m7q4v9c2/">
+<meta property="og:title" content="Cómo hacer que la IA acompañe a tus estudiantes sin darles la respuesta">
+<meta property="og:description" content="Un prompt para usar la IA como tutora de jóvenes y adultos: hace preguntas, ofrece pistas y ayuda a razonar sin resolver la actividad.">
+<meta property="og:image" content="https://iaenmiaula.com/img/blog/tutor-ia-pistas-sin-respuestas.webp">
+<meta property="og:image:type" content="image/webp">
+<meta property="og:image:width" content="640">
+<meta property="og:image:height" content="360">
+<meta property="og:image:alt" content="Cuaderno, portátil y herramientas de trabajo en un escritorio adulto, con globos de diálogo y una bombilla en los colores de IA en mi aula.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://iaenmiaula.com/img/blog/tutor-ia-pistas-sin-respuestas.webp">
+</head>
+<body class="contenido-registro">
+<div id="appContent">
+<div class="ia-masthead" role="banner">
+  <div class="ia-masthead__inner">
+    <div class="ia-masthead__wordmark">IA en mi aula<span>IA PARA PROFESORES</span></div>
+    <div class="ia-masthead__right"><span class="ia-masthead__dot" aria-hidden="true"></span><span>Revista digital</span></div>
+  </div>
+</div>
+<header>
+  <div class="wrap">
+    <div class="top"><div class="marca"><small>9 de diciembre de 2026 · Lectura de 7 min</small></div></div>
+    <div class="hero">
+      <div>
+        <p class="kicker">Una tutora que acompaña el razonamiento</p>
+        <h1>Cómo hacer que la IA acompañe a tus estudiantes sin darles la respuesta</h1>
+        <p class="lead">Un prompt para convertir la IA en una tutora que hace preguntas, ofrece pistas y ayuda a pensar, sin resolver los ejercicios por ellos.</p>
+      </div>
+      <div class="robi portada"><img src="/img/blog/tutor-ia-pistas-sin-respuestas.webp" alt="Escritorio de trabajo adulto con portátil, cuaderno, calculadora y globos de diálogo con una pregunta y una bombilla." width="640" height="360"></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="bloque" aria-labelledby="hola">
+    <p class="label">Antes de empezar</p>
+    <h2 id="hola">Hola, profe</h2>
+    <p>Imagina esta situación. Un estudiante de formación técnica está aprendiendo a calcular descuentos comerciales. Tiene que resolver un ejercicio sobre la compra de insumos para un pequeño negocio.</p>
+    <p>No sabe cómo continuar y abre ChatGPT. Escribe el ejercicio y recibe la solución completa, con todos los cálculos.</p>
+    <p>La tarea está resuelta. Pero ¿aprendió a resolver una situación parecida por su cuenta?</p>
+    <p>Aquí hay algo que podemos hacer: pedirle a la IA que actúe como una tutora que acompaña al estudiante mediante preguntas y pequeñas pistas, en lugar de entregarle directamente la solución.</p>
+    <p>Esta forma de acompañamiento se conoce como <strong>tutoría socrática</strong>. Dicho de manera sencilla, consiste en guiar a alguien mediante preguntas para que llegue a sus propias conclusiones.</p>
+    <p>Y podemos prepararla con un prompt.</p>
+    <p class="label" style="margin-top:30px">Lo que necesitas</p>
+    <div class="pasos">
+      <div class="mini"><img class="ico-mini" src="/img/iconos/chat.svg" alt="" width="72" height="72"><h3>Una herramienta de IA</h3><p>ChatGPT o la herramienta que ya utilices para trabajar con tus estudiantes.</p></div>
+      <div class="mini"><img class="ico-mini" src="/img/iconos/documento.svg" alt="" width="72" height="72"><h3>Tu mapa de clase — <a class="metodo-aula-link" href="/r/h9f4x2m8/">Método AULA</a></h3><p>Compártelo al inicio de la conversación para darle contexto sobre el grupo y sus objetivos.</p></div>
+      <div class="mini"><img class="ico-mini" src="/img/iconos/lista.svg" alt="" width="72" height="72"><h3>Un ejercicio real</h3><p>Elige una actividad que tus estudiantes deban resolver pensando, explicando y tomando decisiones.</p></div>
+    </div>
+  </section>
+
+  <section class="cat" id="paso-a-paso" aria-labelledby="pap-t">
+    <div class="cathead"><span class="num">6</span><div><h2 id="pap-t">El paso a paso</h2><p>Un prompt, una demostración y una actividad de 15 minutos.</p></div><span class="mins">15 min</span></div>
+
+    <article class="card" id="paso-1">
+      <div class="hd"><span class="n">1</span><h3>Decide qué debe aprender el estudiante</h3><img class="ico" src="/img/iconos/diana.svg" alt="" width="72" height="72"></div>
+      <p class="uso">Antes de abrir la IA, define qué quieres que el estudiante sea capaz de hacer al terminar. El objetivo debe ser algo que pueda explicar, demostrar o aplicar.</p>
+      <div class="metodo-grid">
+        <div class="metodo-card"><h3>Matemáticas y finanzas</h3><p>Calcular intereses, descuentos y cuotas, y explicar cómo llegó al resultado.</p></div>
+        <div class="metodo-card"><h3>Administración</h3><p>Analizar una situación de negocio y justificar una decisión.</p></div>
+        <div class="metodo-card"><h3>Historia y ciencias sociales</h3><p>Argumentar una posición utilizando fuentes y evidencias.</p></div>
+      </div>
+    </article>
+
+    <article class="card" id="paso-2">
+      <div class="hd"><span class="n">2</span><h3>Prepara a la IA para que sea una tutora</h3><img class="ico" src="/img/iconos/chat.svg" alt="" width="72" height="72" loading="lazy"></div>
+      <p class="uso">Abre una conversación nueva. Si ya tienes tu mapa de clase del <a href="/r/h9f4x2m8/">Método AULA</a>, compártelo primero para darle contexto. Después, pega este prompt y completa los espacios entre corchetes.</p>
+      <div class="prompt"><div class="barra"><i></i><i></i><i></i><span>Copia y pega</span></div><div class="txt">Actúa como una tutora de aprendizaje para jóvenes y adultos.
+
+Soy profesor de [materia] y trabajo con estudiantes de [edad o nivel educativo].
+
+Quiero que les ayudes a practicar [tema] para que aprendan a [objetivo de aprendizaje].
+
+Ten en cuenta que son jóvenes o adultos con experiencias, conocimientos previos y situaciones de vida propias. Utiliza ejemplos relacionados con sus contextos académicos, laborales y cotidianos.
+
+Este es el material que debes utilizar como referencia:
+
+[PEGA AQUÍ EL MATERIAL, EXPLICACIÓN O EJERCICIO].
+
+Tu función es acompañar el razonamiento del estudiante. Sigue estas reglas:
+
+1. No resuelvas el ejercicio ni entregues la respuesta final.
+2. Primero pregunta qué ha intentado hacer el estudiante y qué piensa que debería hacer.
+3. Haz una sola pregunta por turno y espera su respuesta antes de continuar.
+4. Si se equivoca, no le des inmediatamente la corrección. Señala qué parte debe revisar y ofrécele una pista pequeña.
+5. Si no sabe responder, formula una pregunta más sencilla que le ayude a avanzar, sin infantilizarlo.
+6. Relaciona las preguntas con situaciones académicas, laborales o cotidianas cuando sea pertinente.
+7. No inventes información. Utiliza el material proporcionado y señala cuando no sea suficiente.
+8. Cuando el estudiante llegue a una respuesta, pídele que explique con sus propias palabras por qué es correcta.
+9. Termina proponiendo un ejercicio parecido, pero con una situación diferente, para que lo resuelva sin ayuda de la IA.
+10. No pongas notas ni calificaciones. Tu función es acompañar la práctica, no evaluar al estudiante.
+
+Si el estudiante te pide directamente la solución, recuérdale que primero debe intentarlo y hazle una pregunta que le permita avanzar.
+
+Comienza preguntándole qué ha intentado hacer.</div></div>
+      <div class="acciones"><button class="btn copiar" type="button">Copiar prompt</button></div>
+      <p class="truco"><b>Consejo:</b> Ajusta el nivel de las preguntas al grupo. Una persona que ya tiene experiencia laboral puede necesitar un reto distinto al de alguien que está aprendiendo el tema por primera vez.</p>
+    </article>
+
+    <article class="card" id="paso-3">
+      <div class="hd"><span class="n">3</span><h3>Mira cómo cambia la conversación</h3><img class="ico" src="/img/iconos/conversacion.svg" alt="" width="72" height="72" loading="lazy"></div>
+      <p class="uso">Vamos a probarlo con un ejemplo de formación financiera y administrativa.</p>
+      <div class="ejemplo">
+        <p><strong>El ejercicio:</strong> Un pequeño emprendimiento compra insumos por $850.000. El proveedor ofrece un descuento del 12 % sobre el valor de la compra. ¿Cuánto debe pagar finalmente?</p>
+        <p style="margin-top:12px"><strong>El estudiante responde:</strong> «El 12 % de $850.000 es $102.000. Entonces, debe pagar $102.000».</p>
+      </div>
+      <p class="uso" style="margin-top:14px">Una IA que entrega respuestas le mostraría directamente el procedimiento correcto. La tutora que acabamos de configurar debería actuar de otra manera:</p>
+      <div class="metodo-card">
+        <p><strong>IA:</strong> Ya calculaste cuánto representa el 12 % de la compra. ¿Ese valor corresponde al descuento o al dinero que debe pagar el emprendimiento?</p>
+        <p><strong>Estudiante:</strong> Al descuento.</p>
+        <p><strong>IA:</strong> Exactamente. Entonces, ¿qué operación necesitas hacer para conocer cuánto dinero debe pagar después de aplicar ese descuento?</p>
+        <p><strong>Estudiante:</strong> Tengo que restarle los $102.000 a los $850.000.</p>
+        <p><strong>IA:</strong> Correcto. Haz esa operación y dime cuánto te da.</p>
+        <p><strong>Estudiante:</strong> $748.000.</p>
+        <p><strong>IA:</strong> Bien. Ahora imagina que el proveedor ofrece el mismo descuento, pero sobre una compra de $1.200.000. ¿Cómo calcularías el nuevo valor?</p>
+      </div>
+      <p class="uso">El estudiante ha identificado su error, corregido el procedimiento y tiene una oportunidad de aplicarlo a otra situación.</p>
+      <p class="truco"><b>Consejo:</b> Comprueba que el ejercicio de transferencia sea parecido en dificultad, pero que cambie el contexto o los datos. Así observas si el estudiante puede aplicar el procedimiento.</p>
+    </article>
+
+    <article class="card" id="paso-4">
+      <div class="hd"><span class="n">4</span><h3>Llévalo a otras materias</h3><img class="ico" src="/img/iconos/libro.svg" alt="" width="72" height="72" loading="lazy"></div>
+      <p class="uso">El mismo prompt funciona si cambias el tema y las preguntas que debe formular la tutora.</p>
+      <div class="metodo-grid">
+        <div class="metodo-card"><h3>Administración y emprendimiento</h3><p>Un estudiante debe decidir si le conviene comprar un equipo de contado o financiarlo. La IA puede preguntarle qué costos debe comparar, qué información necesita y cómo justificaría su decisión.</p></div>
+        <div class="metodo-card"><h3>Historia y ciencias sociales</h3><p>Un estudiante analiza las causas de una migración. La IA puede preguntarle qué evidencias respaldan su explicación, qué otros factores podrían intervenir y cómo defendería su interpretación.</p></div>
+        <div class="metodo-card"><h3>Ciencias</h3><p>Un estudiante interpreta los resultados de un análisis de calidad del agua. La IA puede ayudarle a relacionar los datos con los parámetros estudiados y a justificar sus conclusiones.</p></div>
+        <div class="metodo-card"><h3>Idiomas</h3><p>Un estudiante adulto está aprendiendo español y necesita preparar una entrevista laboral. La IA puede hacerle preguntas, ayudarle a identificar expresiones poco naturales y ofrecerle pistas para mejorar sus respuestas, sin redactarlas todas por él.</p></div>
+      </div>
+      <p class="truco"><b>Consejo:</b> Las preguntas deben conducir al objetivo de aprendizaje de tu clase. No basta con pedirle a la IA que haga preguntas al azar.</p>
+    </article>
+
+    <article class="card" id="paso-5">
+      <div class="hd"><span class="n">5</span><h3>Organiza una actividad de 15 minutos</h3><img class="ico" src="/img/iconos/reloj.svg" alt="" width="72" height="72" loading="lazy"></div>
+      <p class="uso">Puedes probar esta dinámica con un ejercicio que ya tengas preparado.</p>
+      <div class="metodo-grid">
+        <div class="metodo-card"><span class="paso">1</span><h3>Minutos 1–2 · Primero, sin IA</h3><p>Presenta una situación relacionada con el tema. Pide que cada estudiante escriba qué haría para resolverla y por qué. No importa si todavía no tiene la respuesta.</p></div>
+        <div class="metodo-card"><span class="paso">2</span><h3>Minutos 3–8 · Conversación guiada</h3><p>Utiliza la tutora preparada con el prompt. Puedes proyectarla en pantalla y mediar la conversación, o permitir el uso individual si las normas de tu institución y las condiciones de acceso lo permiten.</p></div>
+        <div class="metodo-card"><span class="paso">3</span><h3>Minutos 9–12 · Ahora sin ayuda</h3><p>Presenta una situación parecida, pero con datos o condiciones diferentes. Pide que la resuelvan sin consultar la IA.</p></div>
+        <div class="metodo-card"><span class="paso">4</span><h3>Minutos 13–15 · Comprueba lo aprendido</h3><p>Pide que expliquen qué error cometieron inicialmente, qué pista les ayudó y cómo resolvieron la nueva situación.</p></div>
+      </div>
+      <p class="uso">Así puedes observar algo mucho más útil que una respuesta correcta: si el estudiante puede aplicar lo aprendido por su cuenta.</p>
+    </article>
+
+    <article class="card" id="paso-6">
+      <div class="hd"><span class="n">6</span><h3>Comprueba el prompt antes de llevarlo a clase</h3><img class="ico" src="/img/iconos/revisar.svg" alt="" width="72" height="72" loading="lazy"></div>
+      <p class="uso">La IA puede ignorar alguna instrucción y terminar entregando la solución. Por eso, antes de utilizar el prompt con tus estudiantes, haz tres pruebas:</p>
+      <ul>
+        <li>Dale una respuesta equivocada y comprueba si ofrece una pista en lugar de resolver el ejercicio.</li>
+        <li>Escribe «no sé» y comprueba si formula una pregunta que te ayude a avanzar.</li>
+        <li>Pídele directamente la solución y comprueba si mantiene el acompañamiento.</li>
+      </ul>
+      <p class="uso">Si entrega las respuestas, ajusta las instrucciones o utiliza la IA de manera mediada, proyectando la conversación y decidiendo tú cuándo avanzar.</p>
+      <p class="truco"><b>Recuerda:</b> No introduzcas nombres, calificaciones ni información personal de tus estudiantes. Respeta las normas de tu institución y las condiciones de edad y acceso de cada herramienta.</p>
+    </article>
+  </section>
+
+  <section class="bloque" aria-labelledby="pregunta-final">
+    <p class="label">Una pregunta para tu próxima clase</p>
+    <h2 id="pregunta-final">¿Qué pueden hacer ahora por sí mismos?</h2>
+    <p>Cuando utilices IA con tus estudiantes, pregúntate algo:</p>
+    <p><strong>¿Al terminar la actividad pueden hacer por sí mismos algo que antes no podían hacer?</strong></p>
+    <p>Si la respuesta es sí, has conseguido que la tecnología acompañe el aprendizaje sin quitarle al estudiante su parte más importante: pensar.</p>
+  </section>
+</main>
+<footer>
+  <div class="wrap">IA en mi aula. La IA de profe a profe. · <a href="/politica-tratamiento-datos.html">Política de Tratamiento de Datos Personales</a></div>
+</footer>
+</div>
+<script src="/biblioteca/entrada.js?v=revista-6"></script>
+<script src="/biblioteca/emojis.js?v=1"></script>
+<script>
+(function(){
+  var selectors=['.rv-franja__inicio','.rv-nombre','.rv-pie__marca'];
+  function quitarEnlacesPortada(){
+    document.querySelectorAll(selectors.join(',')).forEach(function(a){
+      if(a.tagName!=='A')return;
+      var el=document.createElement(a.classList.contains('rv-nombre')?'div':'span');
+      el.className=a.className;
+      el.innerHTML=a.innerHTML;
+      a.parentNode.replaceChild(el,a);
+    });
+  }
+  quitarEnlacesPortada();
+  var observer=new MutationObserver(quitarEnlacesPortada);
+  observer.observe(document.body,{childList:true,subtree:true});
+  window.addEventListener('load',function(){
+    setTimeout(function(){observer.disconnect();quitarEnlacesPortada();},2500);
+  },{once:true});
+})();
+</script>
+</body>
+</html>
