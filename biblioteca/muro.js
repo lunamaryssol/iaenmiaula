@@ -1,9 +1,9 @@
 /* Muro de registro de las entradas (/r/<id>/).
-   Quien todavía no dejó nombre y correo ve la introducción y el primer paso (o el primer prompt completo) nítidos.
+   Quien todavía no dejó nombre y correo ve solo el encabezado (etiqueta + título) nítido.
    Justo debajo aparece el formulario de registro, encima del resto de la entrada, que sigue borrosa.
    El texto completo sigue en la página (Google lo lee, marcado como contenido para registrados).
-   Punto de corte: el elemento con data-muro-corte; si no hay, la tarjeta del primer «Copiar prompt»;
-   si no hay prompts, la primera tarjeta o la primera sección.
+   Punto de corte: el primer encabezado (h2, o h1 si no hay h2) dentro de main;
+   si una entrada no tiene encabezado, la tarjeta del primer «Copiar prompt», o si no hay, la primera tarjeta o sección.
    Se carga en el <head>, sin defer, para que el corte se haga antes de mostrar la página. */
 (function(){
   'use strict';
@@ -33,8 +33,8 @@
   document.head.appendChild(css);
 
   function puntoDeCorte(main){
-    var marcado=main.querySelector('[data-muro-corte]');
-    if(marcado)return marcado;
+    var encabezado=main.querySelector('h2')||main.querySelector('h1');
+    if(encabezado)return encabezado;
     var boton=main.querySelector('.btn.copiar');
     if(boton){
       var tarjeta=boton.closest('article.card');
