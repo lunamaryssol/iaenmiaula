@@ -212,25 +212,5 @@ Comienza preguntándole qué ha intentado hacer.</div></div>
 </div>
 <script src="/biblioteca/entrada.js?v=revista-6"></script>
 <script src="/biblioteca/emojis.js?v=1"></script>
-<script>
-(function(){
-  var selectors=['.rv-franja__inicio','.rv-nombre','.rv-pie__marca'];
-  function quitarEnlacesPortada(){
-    document.querySelectorAll(selectors.join(',')).forEach(function(a){
-      if(a.tagName!=='A')return;
-      var el=document.createElement(a.classList.contains('rv-nombre')?'div':'span');
-      el.className=a.className;
-      el.innerHTML=a.innerHTML;
-      a.parentNode.replaceChild(el,a);
-    });
-  }
-  quitarEnlacesPortada();
-  var observer=new MutationObserver(quitarEnlacesPortada);
-  observer.observe(document.body,{childList:true,subtree:true});
-  window.addEventListener('load',function(){
-    setTimeout(function(){observer.disconnect();quitarEnlacesPortada();},2500);
-  },{once:true});
-})();
-</script>
 </body>
 </html>
