@@ -21,7 +21,7 @@
   var CABECERA=
     '<div class="rv-franja"><div class="rv-franja__in">'+
       '<a class="rv-franja__inicio" href="/">Revista digital<span class="rv-largo"> para profes</span></a>'+
-      '<span class="rv-franja__der">Cada domingo, una idea nueva</span>'+
+      '<a class="rv-franja__der" href="/" aria-label="Cada domingo, una idea nueva: ir a la portada de la revista">Cada domingo, una idea nueva</a>'+
     '</div></div>'+
     '<a class="rv-nombre" href="/" aria-label="IA en mi aula: ir a la portada de la revista">'+
       '<span class="rv-nombre__logo" aria-hidden="true"><img src="/img/logo-iaenmiaula.png" alt="" width="64" height="64"></span>'+

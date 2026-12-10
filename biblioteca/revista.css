@@ -18,7 +18,7 @@ html.rv .rv-franja__in{
   padding:9px 0;
   font:800 12px/1.2 'Nunito',system-ui,sans-serif;letter-spacing:2.2px;text-transform:uppercase;color:#000000;
 }
-html.rv .rv-franja__der{display:inline-flex;align-items:center;gap:8px}
+html.rv .rv-franja__der{display:inline-flex;align-items:center;gap:8px;color:#000000;text-decoration:none}html.rv .rv-franja__der:hover{color:#E5E338}html.rv .rv-franja__der:focus-visible,html.rv .rv-franja__inicio:focus-visible,html.rv .rv-nombre:focus-visible{outline:3px solid #4EC5C1;outline-offset:4px}
 html.rv .rv-franja__der::before{content:"";width:10px;height:10px;border-radius:50%;background:#EC576B;border:1.5px solid #000000}
 html.rv .rv-nombre{
   display:flex;align-items:center;justify-content:center;gap:18px;
