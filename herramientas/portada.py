@@ -7,6 +7,7 @@ Lee cada r/<id>/index.html (título, fecha, tiempo de lectura, imagen y descripc
 y revista/portada.json (secciones, textos cortos, «Empieza aquí» e «Imprescindibles»).
 También genera feed.xml para Mailrelay; las descripciones son resúmenes, no el contenido completo protegido.
 Una entrada nueva aparece sola arriba al volver a ejecutar el script.
+Los números permanentes se conservan en revista/numeros.json.
 """
 import html, json, os, re, sys
 from datetime import datetime, timezone
@@ -83,7 +84,7 @@ def entradas():
         if not d['fecha']:
             print('Aviso: %s no tiene fecha; no entra en la portada.' % ident, file=sys.stderr)
             continue
-        d.update(id=ident, url='/r/%s/' % ident, seccion='Novedades')
+        d.update(id=ident, url='/r/%s/' % ident, seccion='Novedades', archivo=archivo)
         d.update(cfg.get('entradas', {}).get(ident, {}))
         lista.append(d)
     for extra in cfg.get('extra', []):
@@ -96,6 +97,44 @@ def entradas():
     clave_orden = {i: n for n, i in enumerate(orden)}
     lista.sort(key=lambda e: (e['fecha'], -clave_orden.get(e['id'], 0)), reverse=True)
     return cfg, lista
+
+
+def numerar(lista):
+    """Conserva el identificador aunque una entrada cambie de fecha o se oculte."""
+    ruta = 'revista/numeros.json'
+    absoluta = os.path.join(RAIZ, ruta)
+    existia = os.path.exists(absoluta)
+    numeros = json.loads(leer(ruta)) if existia else {}
+    if (any(type(n) is not int or n < 1 for n in numeros.values())
+            or len(set(numeros.values())) != len(numeros)):
+        raise ValueError('El registro contiene números de revista duplicados o inválidos.')
+    siguiente = max(numeros.values(), default=0) + 1
+    cambio = not existia
+    for e in reversed(lista):
+        if not e.get('oculta') and e['id'] not in numeros:
+            numeros[e['id']] = siguiente
+            siguiente += 1
+            cambio = True
+    for e in lista:
+        e['numero'] = numeros.get(e['id'])
+        if e['numero'] is None:
+            continue
+        # La portada y las entradas conservan sus textos y sus rutas existentes.
+        e['titulo_original'] = e['titulo']
+        e['titulo'] = '%d. %s' % (e['numero'], e['titulo'])
+        archivo = e['archivo']
+        pagina = leer(archivo)
+        patron = r'(<h1\b[^>]*>)(?:<span class="revista-numero">\d+\. </span>)?'
+        prefijo = '<span class="revista-numero">%d. </span>' % e['numero']
+        nueva, total = re.subn(patron, lambda m: m.group(1) + prefijo, pagina, count=1)
+        if total != 1:
+            raise ValueError('Falta el título H1 de ' + archivo)
+        if nueva != pagina:
+            with open(os.path.join(RAIZ, archivo), 'w', encoding='utf-8') as f:
+                f.write(nueva)
+    if cambio:
+        with open(absoluta, 'w', encoding='utf-8') as f:
+            f.write(json.dumps(numeros, ensure_ascii=False, indent=2) + '\n')
 
 
 E = html.escape
@@ -115,7 +154,8 @@ def linea_fecha(e, corta=False):
 
 def tarjeta(e):
     oculta = ' data-oculta="1" hidden' if e.get('oculta') else ''
-    return (('<article class="pt-tarjeta" data-seccion="%s"' + oculta + '>%s<p class="pt-etiqueta">%s</p>'
+    numero = ' data-numero="%d"' % e['numero'] if e.get('numero') else ''
+    return (('<article class="pt-tarjeta" data-seccion="%s"' + oculta + numero + '>%s<p class="pt-etiqueta">%s</p>'
             '<h3><a href="%s">%s</a></h3><p class="pt-resumen">%s</p><p class="pt-fecha">%s</p></article>')
             % (E(e['seccion']), img(e, 'pt-tarjeta__img'), E(e['seccion']), E(e['url']), E(e['titulo']),
                E(e['resumen']), linea_fecha(e, True)))
@@ -136,7 +176,7 @@ def generar_feed(lista):
         resumen = e.get('resumen') or 'Ideas y recursos prácticos de IA para profesores.'
         items.append('\n'.join([
             '    <item>',
-            '      <title>%s</title>' % E(e['titulo']),
+            '      <title>%s</title>' % E(e.get('titulo_original', e['titulo'])),
             '      <link>%s</link>' % E(url),
             '      <guid isPermaLink="true">%s</guid>' % E(url),
             '      <pubDate>%s</pubDate>' % pub_date,
@@ -169,6 +209,7 @@ def generar():
     ocultas = set(cfg.get('ocultas', []))
     for e in lista:
         e['oculta'] = e['id'] in ocultas
+    numerar(lista)
     por_id = {e['id']: e for e in lista if not e['oculta']}
     visibles = [e for e in lista if not e['oculta']]
     nueva, siguientes = visibles[0], visibles[1:4]
@@ -220,8 +261,9 @@ def generar():
         plantilla = plantilla.replace(k, v)
     with open(os.path.join(RAIZ, 'index.html'), 'w', encoding='utf-8') as f:
         f.write(plantilla)
-    generar_feed(lista)
-    datos = [{k: e.get(k, '') for k in ('id', 'url', 'titulo', 'seccion', 'imagen', 'fecha', 'minutos', 'resumen', 'oculta')} for e in lista]
+    if '--sin-rss' not in sys.argv:
+        generar_feed(lista)
+    datos = [{k: e.get(k, '') for k in ('id', 'url', 'titulo', 'seccion', 'imagen', 'fecha', 'minutos', 'resumen', 'oculta', 'numero')} for e in lista]
     with open(os.path.join(RAIZ, 'revista/entradas.json'), 'w', encoding='utf-8') as f:
         json.dump(datos, f, ensure_ascii=False, indent=1)
     print('Portada lista con %d entradas visibles (%d solo en el buscador). La más nueva: %s' % (len(visibles), len(lista) - len(visibles), nueva['titulo']))
