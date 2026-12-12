@@ -56,7 +56,7 @@
     },
     "h9f4x2m8": {
       "seccion": "Empieza aquí",
-      "resumen": "Crea tu mapa de clase y úsalo antes de cualquier prompt para que la IA conozca a tu grupo."
+      "resumen": "Crea la ficha de tu clase o la ficha de tu alumno y compártela antes de cualquier prompt para que la IA conozca a tus estudiantes."
     },
     "w8n3f6p2": {
       "seccion": "Empieza aquí",
@@ -81,7 +81,7 @@
     },
     {
       "id": "h9f4x2m8",
-      "paso": "Tu mapa de clase: el contexto que hace que la IA conozca a tu grupo."
+      "paso": "La ficha de tu clase o de tu alumno: el contexto que necesita la IA para conocer a tus estudiantes."
     },
     {
       "id": "k7m2q9x4",

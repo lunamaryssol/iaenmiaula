@@ -122,12 +122,12 @@
  {
   "id": "h9f4x2m8",
   "url": "/r/h9f4x2m8/",
-  "titulo": "3. Método AULA: El mapa de tu aula para que la IA se adapte a tus clases",
+  "titulo": "3. Método AULA: La ficha de tu clase o de tu alumno para que la IA se adapte a tus clases",
   "seccion": "Empieza aquí",
   "imagen": "/img/mini/ficha-de-tu-clase.webp",
   "fecha": "2026-11-25",
   "minutos": "9",
-  "resumen": "Crea tu mapa de clase y úsalo antes de cualquier prompt para que la IA conozca a tu grupo.",
+  "resumen": "Crea la ficha de tu clase o la ficha de tu alumno y compártela antes de cualquier prompt para que la IA conozca a tus estudiantes.",
   "oculta": false,
   "numero": 3
  },
