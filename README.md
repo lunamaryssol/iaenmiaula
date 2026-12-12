@@ -29,3 +29,7 @@ Antes de crear o editar cualquier publicación, portada o diseño de IA en mi au
 
 - **Ocultas y buscador (Profe, 9-dic):** las entradas de `ocultas` en `revista/portada.json` no salen en la portada ni en «Sigue leyendo», pero sí en el buscador de «Todas las entradas». Hoy: 99 códigos (q8m4v2n7).
 - **Velocidad de la portada (Profe, 9-dic):** la portada carga por partes al bajar. Las secciones y tarjetas aparecen al llegar a la pantalla, «Todas las entradas» se muestra de 6 en 6 (todas siguen en el HTML para Google) y todas las imágenes son diferidas (`loading="lazy"`). `herramientas/portada.py` crea miniaturas WebP de 640 px en `img/mini/` para la portada y las relacionadas. Favorecer siempre la velocidad de carga.
+
+### Numeración de entradas de la revista
+
+`python3 herramientas/portada.py` conserva los números en `revista/numeros.json`: una entrada pública nueva recibe el siguiente número. Guarda el registro generado junto con la publicación. No renumeres ni reutilices los números de entradas retiradas. Los enlaces y los títulos del RSS no dependen del número visible.

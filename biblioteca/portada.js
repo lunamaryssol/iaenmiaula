@@ -34,7 +34,9 @@
   tarjetas.forEach(function(t){t._txt=normal(t.textContent);});
   function pintar(){
     var palabras=normal(consulta).split(/\s+/).filter(Boolean);
+    var codigo=normal(consulta).trim().match(/^(?:(?:recurso|entrada|prompt)\s*(?:n[uú]mero\s*)?)?#?\s*(\d+)\.?$/);
     var lista=tarjetas.filter(function(t){
+      if(codigo)return t.getAttribute('data-numero')===String(Number(codigo[1]));
       if(filtro&&t.getAttribute('data-seccion')!==filtro)return false;
       if(!palabras.length)return !t.hasAttribute('data-oculta');
       return palabras.every(function(p){return t._txt.indexOf(p)>-1;});
